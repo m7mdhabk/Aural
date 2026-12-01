@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sell | AUREL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/refine.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/pro.css" />
+  </head>
+  <body>
+    <header id="nav"></header>
+    <main>
+      <section class="page-hero hero-sell">
+        <div class="container">
+          <span class="eyebrow">Sell with AUREL</span>
+          <h1>Sell Your <span class="gold">Car</span></h1>
+          <p>List your car in a few minutes and reach buyers who care about the details.</p>
+        </div>
+      </section>
+      <div class="container">
+        <form class="panel" id="sellForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label>Brand</label><input name="brand" /></div>
+            <div class="field"><label>Model</label><input name="model" /></div>
+            <div class="field">
+              <label>Year</label><input name="year" type="number" min="1990" max="2027" />
+            </div>
+            <div class="field">
+              <label>Category</label
+              ><select name="category">
+                <option value="">Choose...</option>
+                <option>SUV</option>
+                <option>Sedan</option>
+                <option>Coupe</option>
+                <option>Sports</option>
+              </select>
+            </div>
+            <div class="field"><label>Mileage (km)</label><input name="mileage" type="number" min="0" /></div>
+            <div class="field">
+              <label>Transmission</label
+              ><select name="trans">
+                <option value="">Choose...</option>
+                <option>Automatic</option>
+                <option>Manual</option>
+                <option>Dual-clutch</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Fuel Type</label
+              ><select name="fuel">
+                <option value="">Choose...</option>
+                <option>Petrol</option>
+                <option>Diesel</option>
+                <option>Hybrid</option>
+                <option>Electric</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Selling Price (USD)</label><input name="price" type="number" min="1" />
+            </div>
+            <div class="field">
+              <label>Condition</label
+              ><select name="condition">
+                <option value="">Choose...</option>
+                <option>Like new</option>
+                <option>Excellent</option>
+                <option>Good</option>
+                <option>Fair</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Color</label
+              ><select name="color">
+                <option value="">Choose...</option>
+                <option>Obsidian Black</option>
+                <option>Pearl White</option>
+                <option>Silver</option>
+                <option>Graphite Grey</option>
+                <option>Midnight Blue</option>
+                <option>Racing Red</option>
+                <option>British Green</option>
+                <option>Champagne Gold</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>Engine</label><input name="engine" placeholder="e.g. 4.0L V8 twin-turbo" /></div>
+            <div class="field"><label>Horsepower (hp)</label><input name="hp" type="number" min="0" /></div>
+            <div class="field">
+              <label>Previous Owners</label><input name="owners" type="number" min="0" max="20" />
+            </div>
+            <div class="field">
+              <label>Accident History</label
+              ><select name="accident">
+                <option value="">Choose...</option>
+                <option>No accidents</option>
+                <option>Minor repair</option>
+                <option>Major repair</option>
+              </select>
+            </div>
+            <div class="field"><label>City</label><input name="city" placeholder="e.g. Cairo" /></div>
+            <div class="field"><label>Service Records</label
+              ><select name="service">
+                <option value="">Choose...</option>
+                <option>Full service history</option>
+                <option>Partial service history</option>
+                <option>No records</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Key Features (separate with commas)</label
+              ><input name="features" placeholder="e.g. Panoramic roof, Leather seats, Night vision" />
+            </div>
+            <div class="field full"><label>Description</label><textarea name="desc" rows="4"></textarea></div>
+            <div class="field">
+              <label>Upload Car Photos (up to 4)</label><input name="image" type="file" accept="image/*" multiple />
+              <div class="previews" id="previews"></div>
+            </div>
+            <div class="field"><label>Seller Name</label><input name="seller" /></div>
+            <div class="field"><label>Email</label><input name="email" type="email" /></div>
+            <div class="field"><label>Phone</label><input name="phone" type="tel" /></div>
+          </div>
+          <div class="rules">
+            <h3><i class="fa-solid fa-scale-balanced"></i> Seller rules</h3>
+            <ul>
+              <li>You must be the owner of the car, or allowed by the owner to sell it.</li>
+              <li>All details and photos must be true and show the real car.</li>
+              <li>Listing is free. AUREL may remove a listing that breaks these rules.</li>
+              <li>Your phone number is shown to interested buyers so they can contact you.</li>
+              <li>You can edit the price or delete your listing at any time from your Profile.</li>
+            </ul>
+            <label class="check"><input type="checkbox" name="agree" /> I have read and agree to the seller rules.</label>
+          </div>
+          <div class="sell-submit"><button class="btn" type="submit">Submit Listing</button></div>
+          <div class="msg" id="sellMsg"></div>
+        </form>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Why Sell With AUREL</h2>
+            <p>A listing that looks as good as your car</p>
+          </div>
+          <div class="perks">
+            <div class="perk"><i class="fa-solid fa-gem"></i><h3>Premium showcase</h3><p>Your car is shown in the same elegant cards as our collection.</p></div>
+            <div class="perk"><i class="fa-solid fa-user-shield"></i><h3>Serious buyers</h3><p>Only people who log in can ask about your car.</p></div>
+            <div class="perk"><i class="fa-solid fa-pen-to-square"></i><h3>Edit any time</h3><p>Change your price or remove the listing from your Profile.</p></div>
+            <div class="perk"><i class="fa-solid fa-percent"></i><h3>No listing fee</h3><p>Listing your car is free.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-title">
+            <h2>Tips for a Great Listing</h2>
+            <p>Better listings get more attention</p>
+          </div>
+          <div class="steps">
+            <div class="step"><span class="step-number">1</span><h3>Use a bright photo</h3><p>Pick a clear side or front photo with a clean background.</p></div>
+            <div class="step"><span class="step-number">2</span><h3>Be honest and specific</h3><p>Write the mileage, service history and any small marks.</p></div>
+            <div class="step"><span class="step-number">3</span><h3>Price it fairly</h3><p>Compare with similar cars on the Explore page before you set the price.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container narrow">
+          <div class="section-title"><span class="eyebrow">FAQ</span><h2>Seller Questions</h2><p>Clear answers to the questions we hear most</p></div>
+          <details class="faq-item"><summary>How do I change the price later?</summary><p>Open Profile, My Listings and press Edit price.</p></details>
+          <details class="faq-item"><summary>Who sees my phone number?</summary><p>It is saved with your listing so interested buyers can reach you. You can delete the listing at any time from your Profile.</p></details>
+        </div>
+      </section>
+    </main>
+    <footer id="foot"></footer>
+    <script src="js/cars-data.js"></script>
+    <script src="js/offer.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/colors.js"></script>
+    <script src="js/sell.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/polish.js"></script>
+  </body>
+</html>

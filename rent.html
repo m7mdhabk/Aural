@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rent | AUREL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/refine.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/pro.css" />
+  </head>
+  <body>
+    <header id="nav"></header>
+    <main>
+      <section class="page-hero hero-rent">
+        <div class="container">
+          <span class="eyebrow">Car rental</span>
+          <h1>Rent a <span class="gold">Luxury Car</span></h1>
+          <p>Pick a car, choose your dates and drive away. Insurance and daily mileage are included.</p>
+        </div>
+      </section>
+      <div class="container">
+        <div class="grid" id="rentGrid"></div>
+        <section class="panel booking-panel" id="book">
+          <h2 class="booking-title">Booking Details</h2>
+          <p class="booking-selected">Selected car: <b class="gold" id="selCar">none yet</b></p>
+          <form id="rentForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label>Customer Name</label><input name="cname" /></div>
+              <div class="field"><label>Email</label><input name="email" type="email" /></div>
+              <div class="field">
+                <label>Phone</label><input name="phone" type="tel" placeholder="+20 100 000 0000" />
+              </div>
+              <div class="field"><label>Pick-up Date</label><input name="pickup" type="date" /></div>
+              <div class="field"><label>Return Date</label><input name="ret" type="date" /></div>
+              <div class="field full">
+                <label>Choose a Color</label>
+                <div class="color-picker" id="rentColors"><small class="color-hint">Choose a car first to pick its color.</small></div>
+              </div>
+              <div class="field">
+                <label>Days / Total</label>
+                <div class="total"><span id="days">0</span> day(s) &middot; <span id="total">$0</span></div>
+              </div>
+            </div>
+<div class="rules">
+              <h3><i class="fa-solid fa-scale-balanced"></i> Rental rules</h3>
+              <ul>
+                <li>The driver must be at least 21 years old and hold a valid driving licence for 2 years or more.</li>
+                <li>A refundable deposit is taken at pick-up. Bring your ID and licence.</li>
+                <li>200 km per day are included. Extra kilometres are charged per km.</li>
+                <li>Return the car with the same fuel level. A late return counts as one more day.</li>
+                <li>Free changes or cancellation up to 24 hours before pick-up.</li>
+                <li>No smoking, no racing and no driving outside the agreed area.</li>
+              </ul>
+              <label class="check"><input type="checkbox" name="agree" /> I have read and agree to the rental rules.</label>
+            </div>
+            <div class="rent-submit"><button class="btn" type="submit">Confirm Booking</button></div>
+            <div class="msg" id="rentMsg"></div>
+          </form>
+        </section>
+      </div>
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-title">
+            <h2>How Renting Works</h2>
+            <p>From choosing a car to the keys in your hand</p>
+          </div>
+          <div class="steps">
+            <div class="step"><span class="step-number">1</span><h3>Choose a car</h3><p>Pick any car with a daily rate from the list above.</p></div>
+            <div class="step"><span class="step-number">2</span><h3>Pick your dates</h3><p>The total updates by itself as you change pick-up and return dates.</p></div>
+            <div class="step"><span class="step-number">3</span><h3>Confirm</h3><p>Send the booking. It is saved in your Profile under My Rentals.</p></div>
+            <div class="step"><span class="step-number">4</span><h3>Enjoy the drive</h3><p>We deliver the car to you, cleaned and fuelled.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Included With Every Rental</h2>
+            <p>No surprises in the price</p>
+          </div>
+          <div class="perks">
+            <div class="perk"><i class="fa-solid fa-shield-halved"></i><h3>Full insurance</h3><p>Comprehensive cover is part of the daily rate.</p></div>
+            <div class="perk"><i class="fa-solid fa-road"></i><h3>Mileage included</h3><p>200 km a day, then a small fee per km.</p></div>
+            <div class="perk"><i class="fa-solid fa-rotate"></i><h3>Free changes</h3><p>Change your dates up to 24 hours before pick-up.</p></div>
+            <div class="perk"><i class="fa-solid fa-headset"></i><h3>24/7 support</h3><p>A real person on the phone if you need help.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container narrow">
+          <div class="section-title"><span class="eyebrow">FAQ</span><h2>Rental Questions</h2><p>Clear answers to the questions we hear most</p></div>
+          <details class="faq-item"><summary>What do I need to rent a car?</summary><p>A valid driving licence, an ID and a card for the deposit. The booking form only asks for your contact details; you show the documents at pick-up.</p></details>
+          <details class="faq-item"><summary>Can someone else drive the car?</summary><p>Yes, extra drivers can be added at pick-up with their licence.</p></details>
+        </div>
+      </section>
+    </main>
+    <footer id="foot"></footer>
+    <script src="js/cars-data.js"></script>
+    <script src="js/offer.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/colors.js"></script>
+    <script src="js/rental.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/polish.js"></script>
+  </body>
+</html>

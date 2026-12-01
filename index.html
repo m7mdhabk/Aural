@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AUREL | Driven by Passion. Defined by Luxury.</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/intro.css" />
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <img
+        class="intro-car"
+        id="carImg"
+        src="assets/images/landing-intro.jpg"
+        alt="A luxury car's headlights cutting through drifting smoke"
+      />
+      <div class="flare intro-flare"></div>
+      <div class="smoke-layer intro-smoke"></div>
+      <div class="smoke-layer intro-smoke rot"></div>
+      <div class="smoke-layer surge-smoke" id="surgeSmoke"></div>
+      <div class="glow-burst" id="glowBurst"></div>
+      <div class="light-sweep" id="lightSweep"></div>
+      <div class="rays" id="rays"><i></i><i></i><i></i></div>
+      <div class="streak" id="streak"><span></span></div>
+      <canvas class="sparks" id="sparks"></canvas>
+      <div class="bg-vignette"></div>
+      <div class="film-grain"></div>
+      <div class="ink-veil" id="veil"></div>
+
+      <div class="bar bar-top"></div>
+      <div class="bar bar-bottom"></div>
+
+      <p class="start-hint" id="startHint">Move your mouse to start the engine</p>
+
+      <div class="center">
+        <h1 class="intro-logo" id="logo">AUREL</h1>
+        <p class="intro-label" id="label">LUXURY AUTOMOTIVE PLATFORM</p>
+        <span class="gold-rule" id="rule"></span>
+        <p class="intro-tag" id="tag">&ldquo;Driven by Passion. Defined by Luxury.&rdquo;</p>
+        <div class="intro-cta" id="cta">
+          <a class="gold-btn" id="exploreBtn" href="login.html"
+            >Explore Now
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              width="18"
+              height="18"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <button class="sound-btn" id="soundBtn" aria-label="Mute sound">
+        <span class="sound-ring" id="soundRing">
+          <svg
+            id="iconOn"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            width="16"
+            height="16"
+          >
+            <path
+              d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
+            />
+            <path d="M16 9a5 5 0 0 1 0 6" />
+            <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+          </svg>
+          <svg
+            id="iconOff"
+            style="display: none"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            width="16"
+            height="16"
+          >
+            <path
+              d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
+            />
+            <line x1="22" x2="16" y1="9" y2="15" />
+            <line x1="16" x2="22" y1="9" y2="15" />
+          </svg>
+        </span>
+        <span class="sound-txt" id="soundTxt">Sound on</span>
+      </button>
+
+      <button class="skip-btn" id="skipBtn">
+        Skip Intro
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          width="14"
+          height="14"
+        >
+          <path d="M21 4v16" />
+          <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />
+        </svg>
+      </button>
+    </main>
+    <div class="sound-prompt" id="soundPrompt"></div>
+    <script src="js/engine-envelope.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/intro.js"></script>
+  </body>
+</html>

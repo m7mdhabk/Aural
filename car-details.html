@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Car Details | AUREL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/refine.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/pro.css" />
+  </head>
+  <body>
+    <header id="nav"></header>
+    <main>
+      <div class="container" id="detail"></div>
+      <div class="container">
+        <section class="panel buy-panel" id="buyPanel">
+          <h2 class="booking-title">Buy This Car</h2>
+          <p class="booking-selected">Selected car: <b class="gold" id="buyCar"></b></p>
+          <form id="buyForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label>Customer Name</label><input name="cname" /></div>
+              <div class="field"><label>Email</label><input name="email" type="email" /></div>
+              <div class="field">
+                <label>Phone</label><input name="phone" type="tel" placeholder="+20 100 000 0000" />
+              </div>
+              <div class="field">
+                <label>Payment Method</label>
+                <select name="payment">
+                  <option value="">Choose...</option>
+                  <option value="Cash">Cash</option>
+                  <option value="Bank transfer">Bank transfer</option>
+                  <option value="Installments">Installments</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label>Choose a Color</label>
+                <div class="color-picker" id="buyColors"><small class="color-hint"></small></div>
+              </div>
+            </div>
+            <div class="rules">
+              <h3><i class="fa-solid fa-scale-balanced"></i> Buying rules</h3>
+              <ul>
+                <li>The price shown is the car price. Taxes, registration and delivery are added in the final invoice.</li>
+                <li>Your order holds the car for 7 days. A team member contacts you to confirm the details and the payment.</li>
+                <li>You can cancel the order for free before the payment is made.</li>
+                <li>Every car is sold with its service history and a 1-year warranty.</li>
+                <li>The color you pick is confirmed with you at the final invoice.</li>
+              </ul>
+              <label class="check"><input type="checkbox" name="agree" /> I have read and agree to the buying rules.</label>
+            </div>
+            <div class="rent-submit"><button class="btn" type="submit">Confirm Purchase</button></div>
+            <div class="msg" id="buyMsg"></div>
+          </form>
+        </section>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Finance Calculator</h2>
+            <p>Estimate your monthly payment (5% yearly interest)</p>
+          </div>
+          <div class="panel finance" id="finance"></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Why Buy With AUREL</h2>
+            <p>Every car comes with</p>
+          </div>
+          <div class="perks">
+            <div class="perk"><i class="fa-solid fa-shield-halved"></i><h3>Verified car</h3><p>Checked and described honestly.</p></div>
+            <div class="perk"><i class="fa-solid fa-file-lines"></i><h3>Full history</h3><p>Service records included.</p></div>
+            <div class="perk"><i class="fa-solid fa-truck-fast"></i><h3>Insured delivery</h3><p>Brought to your door.</p></div>
+            <div class="perk"><i class="fa-solid fa-award"></i><h3>1-year warranty</h3><p>Peace of mind after you buy.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="foot"></footer>
+    <div class="compare-bar" id="cmpBar">
+      <span></span><a class="btn sm" href="compare.html">Compare now</a>
+    </div>
+    <script src="js/cars-data.js"></script>
+    <script src="js/offer.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/colors.js"></script>
+    <script src="js/car-details.js"></script>
+    <script src="js/finance.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/polish.js"></script>
+  </body>
+</html>

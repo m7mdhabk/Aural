@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explore | AUREL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/refine.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/pro.css" />
+  </head>
+  <body>
+    <header id="nav"></header>
+    <main>
+      <section class="page-hero hero-explore">
+        <div class="container">
+          <span class="eyebrow">The collection</span>
+          <h1>Explore the <span class="gold">Collection</span></h1>
+          <p id="count"></p>
+        </div>
+      </section>
+      <div class="container">
+        <div class="toolbar">
+          <div class="field"><input id="q" type="search" placeholder="Search by brand or model..." /></div>
+          <div class="field"><select id="brand"></select></div>
+          <div class="field">
+            <select id="type">
+              <option value="">All types</option>
+              <option>SUV</option>
+              <option>Sedan</option>
+              <option>Coupe</option>
+              <option>Sports</option>
+            </select>
+          </div>
+          <div class="field">
+            <select id="price">
+              <option value="">Any price</option>
+              <option value="100000">Up to $100k</option>
+              <option value="150000">Up to $150k</option>
+              <option value="250000">Up to $250k</option>
+              <option value="400000">Up to $400k</option>
+            </select>
+          </div>
+          <div class="field"><select id="year"></select></div>
+          <div class="field">
+            <select id="sort">
+              <option value="name">Sort: Name</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="reset-row">
+          <button class="btn sm outline" id="reset">Clear filters</button>
+        </div>
+        <div class="grid" id="carGrid"></div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Why Buy With AUREL</h2>
+            <p>Every car in the collection comes with the same promise</p>
+          </div>
+          <div class="perks">
+            <div class="perk"><i class="fa-solid fa-shield-halved"></i><h3>Verified cars</h3><p>Each car is checked and described honestly before it is listed.</p></div>
+            <div class="perk"><i class="fa-solid fa-file-lines"></i><h3>Full history</h3><p>Service records and ownership history are shown for every car.</p></div>
+            <div class="perk"><i class="fa-solid fa-truck-fast"></i><h3>Delivery</h3><p>We can deliver your new car to your door, insured.</p></div>
+            <div class="perk"><i class="fa-solid fa-headset"></i><h3>Personal advisor</h3><p>Ask us anything before you decide. We answer within a day.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container narrow">
+          <div class="section-title"><span class="eyebrow">FAQ</span><h2>Buying Questions</h2><p>Clear answers to the questions we hear most</p></div>
+          <details class="faq-item"><summary>Can I see the car before I buy it?</summary><p>Yes. Use Compare to put up to three cars side by side first, then contact us to arrange a private viewing.</p></details>
+          <details class="faq-item"><summary>Can I pay in installments?</summary><p>Yes. Choose Installments on the Buy Now form. On each car page the finance calculator shows the monthly payment.</p></details>
+          <details class="faq-item"><summary>Are the pictures real photos?</summary><p>The studio pictures are AI-generated renders of each model in the AUREL style. Small details such as logos or wheels can differ slightly from the real car.</p></details>
+        </div>
+      </section>
+    </main>
+    <footer id="foot"></footer>
+    <div class="compare-bar" id="cmpBar">
+      <span></span><a class="btn sm" href="compare.html">Compare now</a>
+    </div>
+    <script src="js/cars-data.js"></script>
+    <script src="js/offer.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/explore.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/polish.js"></script>
+  </body>
+</html>

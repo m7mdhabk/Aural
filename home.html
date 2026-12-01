@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home | AUREL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/refine.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/pro.css" />
+  </head>
+  <body>
+    <header id="nav"></header>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div>
+            <span class="eyebrow">Welcome to AUREL</span>
+            <h1>Drive the <span class="gold">extraordinary</span></h1>
+            <p>Discover, compare, rent and sell the world's most desirable cars in one elegant place.</p>
+            <a class="btn" href="explore.html">Explore Collection</a>
+          </div>
+          <img id="heroImg" alt="Luxury sports car" />
+        </div>
+      </section>
+      <section class="section offer-section">
+        <div class="container" id="offer"></div>
+      </section>
+      <section class="stats-band">
+        <div class="container" id="statsBand"></div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Featured Cars</h2>
+            <p>Hand-picked from our collection</p>
+          </div>
+          <div class="grid" id="featured"></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>New Arrivals</h2>
+            <p>The newest models in the collection</p>
+          </div>
+          <div class="grid" id="arrivals"></div>
+        </div>
+      </section>
+      <section class="section section-alt" id="finder">
+        <div class="container">
+          <div class="section-title">
+            <h2>Find Your Perfect Car</h2>
+            <p>Tell us what matters and we will score every car for you</p>
+          </div>
+          <form class="panel" id="finderForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Budget</label
+                ><select name="budget">
+                  <option value="100000">Up to $100,000</option>
+                  <option value="150000" selected>Up to $150,000</option>
+                  <option value="250000">Up to $250,000</option>
+                  <option value="400000">Up to $400,000</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Car Type</label
+                ><select name="type">
+                  <option value="any">Any type</option>
+                  <option>SUV</option>
+                  <option>Sedan</option>
+                  <option>Coupe</option>
+                  <option>Sports</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Priority</label
+                ><select name="priority">
+                  <option value="performance">Performance</option>
+                  <option value="luxury">Luxury</option>
+                  <option value="comfort">Comfort</option>
+                  <option value="economy">Economy</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Usage</label
+                ><select name="usage">
+                  <option value="daily">Daily driving</option>
+                  <option value="family">Family</option>
+                  <option value="business">Business</option>
+                  <option value="track">Track</option>
+                  <option value="weekend">Weekend</option>
+                  <option value="city">City</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Preferred Brand</label
+                ><select name="brand"></select>
+              </div>
+              <div class="field field-end">
+                <button class="btn" type="submit">Find My Car</button>
+              </div>
+            </div>
+          </form>
+          <div id="finderOut"></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-title"><h2>Categories</h2></div>
+          <div class="cats" id="cats"></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Our Brands</h2>
+            <p>Tap a brand to see its cars</p>
+          </div>
+          <div class="brands-strip" id="brandsStrip"></div>
+        </div>
+      </section>
+      <section class="section section-alt">
+        <div class="container about">
+          <div>
+            <h2 class="about-title">About <span class="gold">AUREL</span></h2>
+            <p>
+              AUREL is a luxury automotive platform built for people who care about the details. Explore the
+              finest cars, see them side by side, rent one for the weekend or list your own for sale.
+            </p>
+            <p class="about-note">
+              Browse, compare, rent and list luxury cars in one place, with every detail laid out clearly.
+            </p>
+            <div class="stats">
+              <div><b>28</b>Cars</div>
+              <div><b>4</b>Categories</div>
+              <div><b>24/7</b>Browse</div>
+            </div>
+          </div>
+          <img id="aboutImg" class="about-image" alt="" />
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>What Our Clients Say</h2>
+            <p>Words from AUREL members</p>
+          </div>
+          <div class="grid testimonials">
+            <blockquote class="quote">
+              <p>"Comparing three cars side by side made the choice easy. The rent calculator is a great touch."</p>
+              <cite>Omar K., Cairo</cite>
+            </blockquote>
+            <blockquote class="quote">
+              <p>"I listed my coupe in two minutes and the page looks as good as the cars on the big sites."</p>
+              <cite>Salma R., Alexandria</cite>
+            </blockquote>
+            <blockquote class="quote">
+              <p>"The Find Your Perfect Car tool picked a model I had not even looked at. It was spot on."</p>
+              <cite>Youssef M., Giza</cite>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="foot"></footer>
+    <div class="compare-bar" id="cmpBar">
+      <span></span><a class="btn sm" href="compare.html">Compare now</a>
+    </div>
+    <script src="js/cars-data.js"></script>
+    <script src="js/offer.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/smart-finder.js"></script>
+    <script src="js/home-extra.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/polish.js"></script>
+  </body>
+</html>

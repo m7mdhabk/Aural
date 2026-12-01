@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login | AUREL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/refine.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/pro.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-bg">
+      <div class="bg-fallback">
+        <div class="lights">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+        <img class="bgcar" id="bgcar" alt="" />
+      </div>
+      <video
+        id="bgVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="assets/videos/login-poster.jpg"
+      >
+        <source src="assets/videos/login-bg.mp4" type="video/mp4" />
+      </video>
+      <div class="bg-overlay"></div>
+    </div>
+    <div class="auth-wrap">
+      <header id="nav"></header>
+      <main>
+        <div class="container">
+          <div class="page-head page-head-tight">
+            <h1>Welcome to <span class="gold">AUREL</span></h1>
+            <p id="already" style="display: none">
+              You are already signed in. <a class="gold" href="profile.html">Go to profile</a> or
+              <a
+                class="gold"
+                href="#"
+                onclick="
+                  Auth.logout();
+                  return false;
+                "
+                >log out</a
+              >.
+            </p>
+          </div>
+          <div class="auth-center">
+            <div class="auth-card">
+              <div class="auth-tabs">
+                <button type="button" class="on" data-t="signupForm">Sign Up</button
+                ><button type="button" data-t="loginForm">Login</button>
+              </div>
+              <form class="pane on" id="signupForm" novalidate>
+                <div class="field">
+                  <label>Full Name</label
+                  ><input name="fullname" placeholder="Your full name" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label>Email</label
+                  ><input name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+                </div>
+                <div class="field">
+                  <label>Password</label
+                  ><input
+                    name="password"
+                    type="password"
+                    placeholder="At least 6 characters"
+                    autocomplete="new-password"
+                  />
+                </div>
+                <div class="field">
+                  <label>Confirm Password</label
+                  ><input
+                    name="confirm"
+                    type="password"
+                    placeholder="Repeat password"
+                    autocomplete="new-password"
+                  />
+                </div>
+                <button class="btn" type="submit">Create Account</button>
+                <div class="msg" id="signupMsg"></div>
+              </form>
+              <form class="pane" id="loginForm" novalidate>
+                <div class="field">
+                  <label>Email</label
+                  ><input name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+                </div>
+                <div class="field">
+                  <label>Password</label
+                  ><input
+                    name="password"
+                    type="password"
+                    placeholder="Your password"
+                    autocomplete="current-password"
+                  />
+                </div>
+                <label class="check field"><input type="checkbox" name="remember" /> Remember me</label>
+                <button class="btn" type="submit">Login</button>
+                <div class="msg" id="loginMsg"></div>
+              </form>
+              <p class="guest-link">
+                <a class="gold" href="home.html">Continue as guest <i class="fa-solid fa-arrow-right"></i></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer id="foot"></footer>
+    </div>
+    <script src="js/cars-data.js"></script>
+    <script src="js/offer.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/cars.js"></script>
+
+    <script src="js/login.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/polish.js"></script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profile | AUREL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/refine.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/pro.css" />
+  </head>
+  <body>
+    <header id="nav"></header>
+    <main>
+      <section class="page-hero hero-profile">
+        <div class="container">
+          <span class="eyebrow">My account</span>
+          <h1>Your <span class="gold">Garage</span></h1>
+          <p>Favorites, rentals, orders, listings and saved comparisons in one place.</p>
+        </div>
+      </section>
+      <div class="container" id="dash">
+        <div class="page-head page-head-left">
+          <div class="who who-spread">
+            <div class="who">
+              <span class="avatar" id="uav"></span>
+              <div>
+                <h1 class="profile-name" id="uname"></h1>
+                <span id="uemail"></span><br /><small id="umeta"></small>
+              </div>
+            </div>
+            <button class="btn outline sm" id="logout">Log out</button>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="tab on" id="t-overview" data-tab="overview">Overview</button
+          ><button class="tab" id="t-favorites" data-tab="favorites">Favorites</button
+          ><button class="tab" id="t-rentals" data-tab="rentals">My Rentals</button
+          ><button class="tab" id="t-orders" data-tab="orders">My Orders</button
+          ><button class="tab" id="t-listings" data-tab="listings">My Listings</button
+          ><button class="tab" id="t-comparisons" data-tab="comparisons">Comparisons</button
+          ><button class="tab" id="t-details" data-tab="details">My Details</button>
+        </div>
+        <div class="pane on" id="p-overview">
+          <div class="counts">
+            <div class="panel"><b id="cFav">0</b>Favorites</div>
+            <div class="panel"><b id="cRent">0</b>Rentals</div>
+            <div class="panel"><b id="cList">0</b>Listings</div>
+            <div class="panel"><b id="cCmp">0</b>Comparisons</div>
+          </div>
+          <h3 class="activity-heading">Recent Activity</h3>
+          <ul class="list" id="activity"></ul>
+        </div>
+        <div class="pane" id="p-favorites"><div id="pFav"></div></div>
+        <div class="pane" id="p-rentals"><div id="pRent"></div></div>
+        <div class="pane" id="p-orders"><div id="pOrders"></div></div>
+        <div class="pane" id="p-listings"><div id="pList"></div></div>
+        <div class="pane" id="p-comparisons"><div id="pCmp"></div></div>
+        <div class="pane" id="p-details">
+          <form class="panel details-form" id="detailsForm" novalidate>
+            <div class="photo-edit">
+              <span class="avatar avatar-big" id="photoAvatar"></span>
+              <div class="photo-buttons">
+                <label class="btn outline sm" for="photoInput"><i class="fa-solid fa-camera"></i> Upload photo</label>
+                <input id="photoInput" type="file" accept="image/*" hidden />
+                <button class="btn sm danger" id="photoRemove" type="button">Remove photo</button>
+                <small>JPG or PNG. The photo is saved on this device.</small>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>Full Name</label><input name="fullname" autocomplete="name" /></div>
+              <div class="field"><label>Email</label><input name="email" type="email" autocomplete="email" /></div>
+              <div class="field"><label>Phone</label><input name="phone" type="tel" placeholder="+20 100 000 0000" /></div>
+              <div class="field"><label>City</label><input name="city" placeholder="e.g. Cairo" /></div>
+              <div class="field full"><label>About You</label><textarea name="bio" rows="4" maxlength="300" placeholder="A few words about you and the cars you love"></textarea></div>
+            </div>
+            <div class="rent-submit"><button class="btn" type="submit">Save changes</button></div>
+            <div class="msg" id="detailsMsg"></div>
+          </form>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Member Benefits</h2>
+            <p>What comes with your AUREL account</p>
+          </div>
+          <div class="perks">
+            <div class="perk"><i class="fa-solid fa-heart"></i><h3>Favorites</h3><p>Save the cars you love and find them here.</p></div>
+            <div class="perk"><i class="fa-solid fa-scale-balanced"></i><h3>Saved comparisons</h3><p>Keep your best comparisons for later.</p></div>
+            <div class="perk"><i class="fa-solid fa-key"></i><h3>Quick booking</h3><p>Your details are ready for the next rental.</p></div>
+            <div class="perk"><i class="fa-solid fa-bell"></i><h3>Offers</h3><p>The limited-time offer is shown on the Home page.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="foot"></footer>
+    <script src="js/cars-data.js"></script>
+    <script src="js/offer.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/polish.js"></script>
+  </body>
+</html>
