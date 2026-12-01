@@ -1,0 +1,8 @@
+CAR PICTURES: AI-GENERATED
+All pictures in this folder (brand-model-1.jpg to -4.jpg) were generated with an AI image tool
+in November 2026 for this university project. They are NOT real photos and not photos of real cars for sale.
+Each car has 4 pictures: 1 front 3/4 (card picture), 2 side, 3 rear 3/4, 4 interior.
+The paint colors follow the colorName in js/cars-data.js. Some small details (badges, wheels, interior)
+can differ from the real model.
+Other files: assets/videos/login-bg.mp4 (video supplied by the project owner), assets/audio (engine clip: university use only).
+If you show the project, say that the car pictures are AI-generated.

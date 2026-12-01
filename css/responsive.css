@@ -1,0 +1,43 @@
+/* responsive.css
+   Changes for small screens (phones and tablets). */
+
+/* Extra responsive tweaks (loaded after style.css) */
+@media (max-width: 1100px) {
+  .nav-links a {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cat {
+    height: 150px;
+  }
+
+  .compare-bar {
+    width: 92%;
+    border-radius: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav .container {
+    height: 64px;
+  }
+
+  .nav-links {
+    top: 64px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+}
