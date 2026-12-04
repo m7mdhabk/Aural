@@ -8,6 +8,32 @@ var rentCars = [];       // cars that can be rented
 var selectedCar = null;  // the car the user chose
 var today = "";          // today's date as text, e.g. "2026-11-29"
 
+// Small line under the specs for cars that users listed: when the car can be rented.
+function availabilityHtml(car) {
+  if (!car.owner) {
+    return "";
+  }
+  var text = "Listed by an owner. Available ";
+  if (car.availFrom && car.availTo) {
+    text += car.availFrom + " to " + car.availTo;
+  } else if (car.availFrom) {
+    text += "from " + car.availFrom;
+  } else if (car.availTo) {
+    text += "until " + car.availTo;
+  } else {
+    text += "any day";
+  }
+  return '<div class="reason">' + AUREL.esc(text) + "</div>";
+}
+
+// The first and last day a car can be picked up / returned (empty text = no limit).
+function firstDayFor(car) {
+  if (car.availFrom && car.availFrom > today) {
+    return car.availFrom;
+  }
+  return today;
+}
+
 // One card of the "cars for rent" grid.
 function rentCard(car) {
   var buttonClass = "";
@@ -24,10 +50,11 @@ function rentCard(car) {
     "<h3>" + AUREL.esc(car.brand + " " + car.model) + "</h3>" +
     '<div class="price">' + AUREL.money(car.rent) + ' <small class="per-day">/ day</small></div>' +
     '<div class="specs">' +
-    '<span><i class="fa-solid fa-bolt"></i>' + car.hp + " hp</span>" +
-    '<span><i class="fa-solid fa-gauge-high"></i>' + car.top + " km/h</span>" +
-    '<span><i class="fa-solid fa-gas-pump"></i>' + car.fuel + "</span>" +
+    '<span><i class="fa-solid fa-bolt"></i>' + (car.hp ? car.hp + " hp" : "N/A") + "</span>" +
+    '<span><i class="fa-solid fa-gauge-high"></i>' + (car.top ? car.top + " km/h" : "N/A") + "</span>" +
+    '<span><i class="fa-solid fa-gas-pump"></i>' + AUREL.esc(car.fuel) + "</span>" +
     "</div>" +
+    availabilityHtml(car) +
     '<div class="actions">' +
     '<button class="btn sm ' + buttonClass + '" data-rent="' + car.id + '">' + buttonText + "</button>" +
     '<a class="btn sm outline" href="car-details.html?id=' + car.id + '">Details</a>' +
@@ -37,6 +64,7 @@ function rentCard(car) {
   );
 }
 
+// Draw the cars that can be rented.
 function showRentCars() {
   var html = "";
   for (var i = 0; i < rentCars.length; i++) {
@@ -85,11 +113,16 @@ function chooseCar(carId) {
   }
 
   selectedCar = found;
+
+  // The dates must be inside the days the owner offers the car
+  rentForm.pickup.min = firstDayFor(found);
+  rentForm.ret.min = firstDayFor(found);
+  rentForm.pickup.max = found.availTo || "";
+  rentForm.ret.max = found.availTo || "";
   document.getElementById("selCar").textContent =
     selectedCar.brand + " " + selectedCar.model + " (" + AUREL.money(selectedCar.rent) + "/day)";
   showRentCars();
   showTotal();
-  renderColorPicker("rentColors", selectedCar);
   document.getElementById("book").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -113,6 +146,8 @@ function rentFormIsValid(days) {
     pickupError = "Choose a pick-up date.";
   } else if (form.pickup.value < today) {
     pickupError = "Pick-up cannot be in the past.";
+  } else if (selectedCar && selectedCar.availFrom && form.pickup.value < selectedCar.availFrom) {
+    pickupError = "This car is available from " + selectedCar.availFrom + ".";
   }
   if (!fieldErr(form.pickup, pickupError)) {
     allGood = false;
@@ -123,6 +158,8 @@ function rentFormIsValid(days) {
     returnError = "Choose a return date.";
   } else if (days < 0) {
     returnError = "Return date cannot be before pick-up.";
+  } else if (selectedCar && selectedCar.availTo && form.ret.value > selectedCar.availTo) {
+    returnError = "This car is available until " + selectedCar.availTo + ".";
   }
   if (!fieldErr(form.ret, returnError)) {
     allGood = false;
@@ -139,7 +176,25 @@ function confirmBooking(days) {
   var form = rentForm;
   var carName = selectedCar.brand + " " + selectedCar.model;
   var total = selectedCar.rent * days;
-  var color = chosenColor(form) || selectedCar.colorName;
+
+  // A car listed by another user is not booked at once: the owner gets a request and answers it.
+  var request = null;
+  if (selectedCar.owner) {
+    request = Store.addRequest({
+      type: "rent",
+      carId: selectedCar.id,
+      carName: carName,
+      ownerEmail: selectedCar.owner,
+      fromEmail: AUREL.user().email,
+      fromName: form.cname.value.trim(),
+      phone: form.phone.value.trim(),
+      pickup: form.pickup.value,
+      ret: form.ret.value,
+      days: days,
+      total: total,
+      note: ""
+    });
+  }
 
   var data = AUREL.data();
   data.rentals.push({
@@ -149,21 +204,32 @@ function confirmBooking(days) {
     pickup: form.pickup.value,
     ret: form.ret.value,
     days: days,
-    color: color,
     total: total,
-    status: "Confirmed"
+    requestId: request ? request.id : "",
+    status: request ? "Pending" : "Confirmed"
   });
   AUREL.save(data);
-  AUREL.log("Booked " + carName + " for " + days + " day(s)");
+  AUREL.log((request ? "Sent a rent request for " : "Booked ") + carName + " for " + days + " day(s)");
+
+  if (request) {
+    showMsg(
+      "rentMsg",
+      "ok",
+      "Request sent to the owner of the " + carName + ": " + days + " day(s), total " + AUREL.money(total) +
+        ". Follow its status in Profile, Requests."
+    );
+    return;
+  }
 
   showMsg(
     "rentMsg",
     "ok",
-    "Booking confirmed: " + carName + " in " + color + ", " + days + " day(s), total " + AUREL.money(total) +
+    "Booking confirmed: " + carName + ", " + days + " day(s), total " + AUREL.money(total) +
       ". You can see it in Profile, My Rentals."
   );
 }
 
+// Runs when the Rent form is sent: check the dates and save the rental.
 function onRentFormSubmit(event) {
   event.preventDefault();
 
@@ -181,9 +247,14 @@ function onRentFormSubmit(event) {
   if (!AUREL.requireLogin("confirm a rental")) {
     return;
   }
+  if (selectedCar.owner === AUREL.user().email) {
+    showMsg("rentMsg", "bad", "This is your own car. You cannot rent it.");
+    return;
+  }
   confirmBooking(days);
 }
 
+// When the page is ready: draw the rent cars and connect the form (only on the rent page).
 document.addEventListener("DOMContentLoaded", function () {
   var grid = document.getElementById("rentGrid");
   if (!grid) {
@@ -194,9 +265,8 @@ document.addEventListener("DOMContentLoaded", function () {
   today = new Date().toISOString().slice(0, 10);
 
   // Only cars with a daily rent price can be rented
-  rentCars = CARS.filter(function (car) {
-    return car.rent > 0;
-  });
+  // (the built-in cars and the cars users listed for rent on the Sell page)
+  rentCars = Cars.forRent();
 
   // Dates in the past cannot be chosen
   rentForm.pickup.min = today;

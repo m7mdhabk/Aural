@@ -71,6 +71,7 @@ function priceHtml(car) {
 
 // ---------- The offer section on the home page ----------
 
+// Write a number with two digits (5 becomes 05) for the countdown.
 function twoDigits(number) {
   return number < 10 ? "0" + number : String(number);
 }
@@ -88,6 +89,7 @@ function setNumber(id, value) {
   }
 }
 
+// Update the countdown numbers (hours, minutes, seconds) every second.
 function showCountdown() {
   var left = timeLeft();
   setNumber("offerDays", left.days);
@@ -96,6 +98,7 @@ function showCountdown() {
   setNumber("offerSeconds", left.seconds);
 }
 
+// Draw the 50% offer box on the home page and start its countdown.
 function showOffer(container) {
   var car = offerCar();
   if (!car) {
@@ -126,6 +129,7 @@ function showOffer(container) {
   setInterval(showCountdown, 1000);
 }
 
+// When the page is ready: draw the offer if the offer box exists.
 document.addEventListener("DOMContentLoaded", function () {
   var container = document.getElementById("offer");
   if (container) {

@@ -4,22 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Profile | AUREL</title>
+    <!-- Fonts (Google Fonts) and icons (Font Awesome), loaded from the internet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- theme.js runs first in the head, so the saved dark or light mode is applied before the page shows -->
     <script src="js/theme.js"></script>
+    <!-- Style files. The order matters: later files change the earlier ones (style.css is the base, extras.css is last) -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/refine.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/pro.css" />
+    <link rel="stylesheet" href="css/extras.css" />
   </head>
   <body>
+    <!-- Navbar: empty here, js/main.js draws it (logo, links, login button, theme and music buttons) -->
     <header id="nav"></header>
+    <!-- Main content of this page -->
     <main>
+      <!-- Hero banner: Your Garage (class "page-hero hero-profile") -->
       <section class="page-hero hero-profile">
         <div class="container">
           <span class="eyebrow">My account</span>
@@ -45,6 +52,7 @@
           ><button class="tab" id="t-favorites" data-tab="favorites">Favorites</button
           ><button class="tab" id="t-rentals" data-tab="rentals">My Rentals</button
           ><button class="tab" id="t-orders" data-tab="orders">My Orders</button
+          ><button class="tab" id="t-requests" data-tab="requests">Requests <span class="badge" id="reqBadge" style="display: none">0</span></button
           ><button class="tab" id="t-listings" data-tab="listings">My Listings</button
           ><button class="tab" id="t-comparisons" data-tab="comparisons">Comparisons</button
           ><button class="tab" id="t-details" data-tab="details">My Details</button>
@@ -57,14 +65,23 @@
             <div class="panel"><b id="cCmp">0</b>Comparisons</div>
           </div>
           <h3 class="activity-heading">Recent Activity</h3>
+          <!-- Box "activity" (filled or changed by JavaScript) -->
           <ul class="list" id="activity"></ul>
         </div>
+        <!-- Box "p-favorites" (filled or changed by JavaScript) -->
         <div class="pane" id="p-favorites"><div id="pFav"></div></div>
+        <!-- Box "p-rentals" (filled or changed by JavaScript) -->
         <div class="pane" id="p-rentals"><div id="pRent"></div></div>
+        <!-- Box "p-orders" (filled or changed by JavaScript) -->
         <div class="pane" id="p-orders"><div id="pOrders"></div></div>
+        <!-- Box "p-requests" (filled or changed by JavaScript) -->
+        <div class="pane" id="p-requests"><div id="pRequests"></div></div>
+        <!-- Box "p-listings" (filled or changed by JavaScript) -->
         <div class="pane" id="p-listings"><div id="pList"></div></div>
+        <!-- Box "p-comparisons" (filled or changed by JavaScript) -->
         <div class="pane" id="p-comparisons"><div id="pCmp"></div></div>
         <div class="pane" id="p-details">
+          <!-- Form "detailsForm". Its code is in the page script at the bottom -->
           <form class="panel details-form" id="detailsForm" novalidate>
             <div class="photo-edit">
               <span class="avatar avatar-big" id="photoAvatar"></span>
@@ -83,10 +100,12 @@
               <div class="field full"><label>About You</label><textarea name="bio" rows="4" maxlength="300" placeholder="A few words about you and the cars you love"></textarea></div>
             </div>
             <div class="rent-submit"><button class="btn" type="submit">Save changes</button></div>
+            <!-- Box "detailsMsg" (filled or changed by JavaScript) -->
             <div class="msg" id="detailsMsg"></div>
           </form>
         </div>
       </div>
+      <!-- Section: Member Benefits (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
@@ -101,19 +120,50 @@
           </div>
         </div>
       </section>
+      <!-- Section: Profile Questions (class "section") -->
+      <section class="section">
+        <div class="container narrow">
+          <div class="section-title"><span class="eyebrow">FAQ</span><h2>Profile Questions</h2><p>Clear answers to the questions we hear most</p></div>
+          <details class="faq-item"><summary>Where do I see requests for my cars?</summary><p>In the Requests tab. Requests sent to you can be accepted or rejected there.</p></details>
+          <details class="faq-item"><summary>What do Pending, Accepted and Rejected mean?</summary><p>Pending: the owner has not answered yet. Accepted: the owner agreed. Rejected: the owner said no.</p></details>
+          <details class="faq-item"><summary>How do I edit or delete a listing?</summary><p>Open My Listings. Edit price changes the sale and rent prices, Delete removes the listing from Explore and Rent.</p></details>
+          <details class="faq-item"><summary>What happens if I change my email?</summary><p>Your listings, favorites and requests move to the new email so nothing is lost.</p></details>
+          <details class="faq-item"><summary>Why is my data gone on another device?</summary><p>Everything is saved in this browser only. A different browser or device starts empty.</p></details>
+        </div>
+      </section>
     </main>
+    <!-- Footer: empty here, js/main.js draws it -->
     <footer id="foot"></footer>
+    <!-- Scripts. The order matters: shared files first (data, helpers, effects), then the script of this page -->
+    <!-- cars-data.js: the list of cars -->
     <script src="js/cars-data.js"></script>
+    <!-- offer.js: the 50% offer box with the countdown -->
     <script src="js/offer.js"></script>
+    <!-- main.js: shared helpers: saved data, login session, toast messages, navbar, footer -->
     <script src="js/main.js"></script>
+    <!-- store.js: saved data (listings, requests) in LocalStorage -->
+    <script src="js/store.js"></script>
+    <!-- auth.js: login and sign up helpers -->
     <script src="js/auth.js"></script>
+    <!-- favorites.js: the heart (favorite) button -->
     <script src="js/favorites.js"></script>
+    <!-- compare.js: the compare list and the compare table -->
     <script src="js/compare.js"></script>
+    <!-- cars.js: finding cars, the car card, featured cars, categories -->
     <script src="js/cars.js"></script>
+    <!-- profile.js: the profile dashboard and its tabs -->
     <script src="js/profile.js"></script>
+    <!-- fx.js: scroll reveal and the page fade -->
     <script src="js/fx.js"></script>
+    <!-- music.js: background music and the navbar music button -->
     <script src="js/music.js"></script>
+    <!-- particles.js: floating gold dots -->
     <script src="js/particles.js"></script>
+    <!-- polish.js: card tilt, counters, button ripple, scroll bar -->
     <script src="js/polish.js"></script>
+    <!-- notifications.js: the notification bell in the navbar (logged in users only) -->
+    <script src="js/notifications.js"></script>
+    <!-- extras.js: back to top button and recently viewed cars -->
+    <script src="js/extras.js"></script>
   </body>
 </html>

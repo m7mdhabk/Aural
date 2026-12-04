@@ -14,6 +14,7 @@ var reducedMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: re
 var scrollBar = document.createElement("div");
 scrollBar.className = "scroll-bar";
 
+// Update the thin scroll progress bar and decide if the navbar gets its shadow.
 function onScroll() {
   var page = document.documentElement;
 
@@ -32,10 +33,12 @@ function onScroll() {
   }
 }
 
+// When the page is ready: add the scroll bar to the page.
 document.addEventListener("DOMContentLoaded", function () {
   document.body.appendChild(scrollBar);
   onScroll();
 });
+// Update the scroll bar every time the page is scrolled.
 window.addEventListener("scroll", onScroll, { passive: true });
 
 // ---------- 2. Card tilt and glow ----------
@@ -91,6 +94,7 @@ if ("IntersectionObserver" in window) {
   );
 }
 
+// Prepare the cards: add the tilt and glow effect that follows the mouse.
 function prepareCards() {
   var cards = document.querySelectorAll(".grid > .card, .grid > a");
   for (var i = 0; i < cards.length; i++) {
@@ -162,6 +166,7 @@ function prepareCounters() {
   }
 }
 
+// Look for cards and counters that were added to the page later and prepare them too.
 function prepareNewElements() {
   if (!cardObserver) {
     return;

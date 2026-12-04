@@ -2,7 +2,7 @@
 // The Profile page: a dashboard with tabs
 // (overview, favorites, rentals, orders, listings, comparisons).
 
-var TAB_NAMES = ["overview", "favorites", "rentals", "orders", "listings", "comparisons", "details"];
+var TAB_NAMES = ["overview", "favorites", "rentals", "orders", "requests", "listings", "comparisons", "details"];
 
 var profileUser; // the logged in user
 
@@ -23,12 +23,16 @@ function addButtonsToCard(cardHtml, buttonsHtml) {
   return cardHtml.replace("</div></div></article>", buttonsHtml + "</div></div></article>");
 }
 
-// " - Color: Pearl White" for orders and rentals that have a color
-function colorText(color) {
-  if (!color) {
-    return "";
+// The status of an order or a rental. When it was sent to the owner of a listing as a request,
+// the status is the owner's answer (Pending, Accepted or Rejected).
+function statusOf(item) {
+  if (item.requestId) {
+    var request = Store.findRequest(item.requestId);
+    if (request) {
+      return request.status;
+    }
   }
-  return " - Color: " + AUREL.esc(color);
+  return item.status;
 }
 
 // The round avatar: the profile photo when there is one, otherwise the first letter of the name.
@@ -103,6 +107,7 @@ function onPhotoChosen(event) {
   event.target.value = "";
 }
 
+// Remove the profile photo and go back to the default picture.
 function removePhoto() {
   var details = AUREL.profile();
   delete details.photo;
@@ -123,13 +128,24 @@ function moveAccountData(oldEmail, newEmail) {
       localStorage.removeItem(keys[i] + oldEmail);
     }
   }
-  var listings = Cars.listings();
+  var listings = Store.getListings();
   for (var j = 0; j < listings.length; j++) {
     if (listings[j].owner === oldEmail) {
       listings[j].owner = newEmail;
     }
   }
-  AUREL.write("aurel_listings", listings);
+  Store.saveListings(listings);
+
+  var requests = Store.getRequests();
+  for (var k = 0; k < requests.length; k++) {
+    if (requests[k].ownerEmail === oldEmail) {
+      requests[k].ownerEmail = newEmail;
+    }
+    if (requests[k].fromEmail === oldEmail) {
+      requests[k].fromEmail = newEmail;
+    }
+  }
+  Store.saveRequests(requests);
 }
 
 // Save the name and email in the account list and in the current login.
@@ -151,6 +167,7 @@ function updateAccount(name, email) {
   }
 }
 
+// Runs when the profile details form is sent: check and save the name, email and phone.
 function onDetailsSubmit(event) {
   event.preventDefault();
   var form = event.target;
@@ -202,6 +219,7 @@ function onDetailsSubmit(event) {
 
 // ---------- The tabs ----------
 
+// Draw the Overview tab (numbers about favorites, rentals and listings).
 function showOverview(data, listings) {
   document.getElementById("uname").textContent = profileUser.name;
   document.getElementById("uemail").textContent = profileUser.email;
@@ -224,6 +242,7 @@ function showOverview(data, listings) {
   document.getElementById("activity").innerHTML = html;
 }
 
+// Draw the Favorites tab.
 function showFavorites(data) {
   var cars = data.favorites.map(Cars.find).filter(Boolean);
   var box = document.getElementById("pFav");
@@ -241,6 +260,7 @@ function showFavorites(data) {
   box.innerHTML = html + "</div>";
 }
 
+// Draw the Rentals tab.
 function showRentals(data) {
   var box = document.getElementById("pRent");
 
@@ -261,9 +281,9 @@ function showRentals(data) {
     html +=
       "<li>" +
       '<div><b class="activity-title">' + AUREL.esc(rental.car) + "</b><br>" +
-      "<small>" + rental.pickup + " to " + rental.ret + " (" + dayText + ")" + colorText(rental.color) + "</small></div>" +
+      "<small>" + rental.pickup + " to " + rental.ret + " (" + dayText + ")</small></div>" +
       '<div class="price">' + AUREL.money(rental.total) + "</div>" +
-      '<span class="tag tag-inline">' + rental.status + "</span>" +
+      '<span class="tag tag-inline status-' + statusOf(rental).toLowerCase() + '">' + statusOf(rental) + "</span>" +
       "</li>";
   }
   box.innerHTML = html + "</ul>";
@@ -286,14 +306,16 @@ function showOrders(data) {
     html +=
       "<li>" +
       '<div><b class="activity-title">' + AUREL.esc(order.car) + "</b><br>" +
-      "<small>Payment: " + AUREL.esc(order.payment) + colorText(order.color) + "</small></div>" +
-      '<div class="price">' + AUREL.money(order.price) + "</div>" +
-      '<span class="tag tag-inline">' + order.status + "</span>" +
+      "<small>Payment: " + AUREL.esc(order.payment) +
+        (order.fee ? " - includes the 1% fee (" + AUREL.money(order.fee) + ")" : "") + "</small></div>" +
+      '<div class="price">' + AUREL.money(order.total || order.price) + "</div>" +
+      '<span class="tag tag-inline status-' + statusOf(order).toLowerCase() + '">' + statusOf(order) + "</span>" +
       "</li>";
   }
   box.innerHTML = html + "</ul>";
 }
 
+// Draw the My Listings tab.
 function showListings(listings) {
   var box = document.getElementById("pList");
 
@@ -307,12 +329,93 @@ function showListings(listings) {
     var car = listings[i];
     var buttons =
       '<button class="btn sm outline" data-edit="' + car.id + '">Edit price</button>' +
-      '<button class="btn sm danger" data-del="' + car.id + '">Delete</button>';
+      '<button class="btn sm danger" data-del="' + car.id + '">Delete</button>' +
+      (car.mode !== "rent" && car.price > 0 ?
+        '<small class="fee-hint">You receive ' + AUREL.money(AUREL.sellerNet(car.price)) + " after the 1% fee</small>" : "");
     html += addButtonsToCard(Cars.card(car), buttons);
   }
   box.innerHTML = html + "</div>";
 }
 
+// ---------- The Requests tab ----------
+
+// One line of a request: who, what, how much.
+function requestText(request, forOwner) {
+  var verb = request.type === "buy" ? "buy" : "rent";
+  var details = "";
+  if (request.type === "rent") {
+    details = request.pickup + " to " + request.ret + " (" + request.days + " day" + (request.days > 1 ? "s" : "") + ")";
+  } else {
+    details = "Payment: " + AUREL.esc(request.payment || "-");
+  }
+  var who = forOwner ?
+    "<b>" + AUREL.esc(request.fromName) + "</b> wants to " + verb + " your <b>" + AUREL.esc(request.carName) + "</b>" :
+    "You asked to " + verb + " the <b>" + AUREL.esc(request.carName) + "</b>";
+  var contact = "";
+  if (forOwner) {
+    contact = "<br><small>Contact: " + AUREL.esc(request.phone) + " - " + AUREL.esc(request.fromEmail) + "</small>";
+  }
+  var feeNote = "";
+  if (request.type === "buy" && request.price) {
+    feeNote = forOwner ?
+      "<br><small>You receive " + AUREL.money(AUREL.sellerNet(request.price)) + " after the 1% fee</small>" :
+      "<br><small>Total with the 1% fee: " + AUREL.money(request.total) + "</small>";
+  }
+  return (
+    "<div>" + who + "<br><small>" + details + " - " + AUREL.money(request.total) + " - " +
+    new Date(request.at).toLocaleDateString() + "</small>" + contact + feeNote + "</div>"
+  );
+}
+
+// Buttons (only for pending requests I received) or the status tag.
+function requestEnd(request, forOwner) {
+  var tag = '<span class="tag tag-inline status-' + request.status.toLowerCase() + '">' + request.status + "</span>";
+  if (forOwner && request.status === "Pending") {
+    return (
+      '<div><button class="btn sm" data-accept="' + request.id + '">Accept</button> ' +
+      '<button class="btn sm danger" data-reject="' + request.id + '">Reject</button></div>'
+    );
+  }
+  return tag;
+}
+
+// Make a list of requests (for the Requests tab) with an empty message if there are none.
+function requestList(requests, forOwner, emptyText) {
+  if (requests.length === 0) {
+    return emptyMessage(emptyText);
+  }
+  var html = '<ul class="list">';
+  for (var i = 0; i < requests.length; i++) {
+    html += "<li>" + requestText(requests[i], forOwner) + requestEnd(requests[i], forOwner) + "</li>";
+  }
+  return html + "</ul>";
+}
+
+// Draw the Requests tab (requests you sent and requests on your cars).
+function showRequests() {
+  var incoming = Store.requestsToMe(profileUser.email);
+  var mine = Store.requestsFromMe(profileUser.email);
+
+  document.getElementById("pRequests").innerHTML =
+    '<h3 class="activity-heading">Requests on my cars</h3>' +
+    requestList(incoming, true, "Nobody asked about your cars yet. Requests to buy or rent your listings appear here.") +
+    '<h3 class="activity-heading">My requests</h3>' +
+    requestList(mine, false, "You have not sent any request yet. Buy or rent a car that another user listed.");
+
+  // The number on the tab: requests waiting for my answer
+  var waiting = incoming.filter(function (request) {
+    return request.status === "Pending";
+  }).length;
+  var badge = document.getElementById("reqBadge");
+  badge.textContent = waiting;
+  badge.style.display = waiting > 0 ? "" : "none";
+
+  if (AUREL.refreshBell) {
+    AUREL.refreshBell();
+  }
+}
+
+// Draw the Comparisons tab (saved comparisons).
 function showComparisons(data) {
   var box = document.getElementById("pCmp");
 
@@ -344,6 +447,7 @@ function showDashboard() {
   showFavorites(data);
   showRentals(data);
   showOrders(data);
+  showRequests();
   showListings(listings);
   showComparisons(data);
   fillDetailsForm();
@@ -357,6 +461,14 @@ function showTab(name) {
     document.getElementById("p-" + TAB_NAMES[i]).classList.toggle("on", isThisTab);
   }
   history.replaceState(null, "", "#" + name);
+
+  // Looking at the Requests tab marks the notifications as read
+  if (name === "requests") {
+    Store.markSeen(profileUser.email);
+    if (AUREL.refreshBell) {
+      AUREL.refreshBell();
+    }
+  }
 }
 
 // ---------- Buttons inside the tabs ----------
@@ -384,28 +496,31 @@ function deleteListing(carId) {
   if (!confirm("Delete this listing?")) {
     return false;
   }
-  var remaining = Cars.listings().filter(function (car) {
-    return car.id !== carId;
-  });
-  AUREL.write("aurel_listings", remaining);
+  Store.removeListing(carId);
   AUREL.log("Deleted a listing");
   return true;
 }
 
 // "Edit price" on one of my listings. Returns false if nothing changed.
 function editListingPrice(carId) {
-  var listings = Cars.listings();
+  var listings = Store.getListings();
   var car = listings.filter(function (item) {
     return item.id === carId;
   })[0];
 
-  var answer = prompt("New selling price (USD):", car.price);
+  // A car that is only for rent has a price per day, not a selling price
+  var forRentOnly = car.mode === "rent";
+  var answer = prompt(forRentOnly ? "New price per day (USD):" : "New selling price (USD):", forRentOnly ? car.rent : car.price);
   if (answer === null || !(+answer > 0)) {
     return false;
   }
 
-  car.price = +answer;
-  AUREL.write("aurel_listings", listings);
+  if (forRentOnly) {
+    car.rent = +answer;
+  } else {
+    car.price = +answer;
+  }
+  Store.saveListings(listings);
   AUREL.log("Updated price of " + car.brand + " " + car.model);
   return true;
 }
@@ -417,7 +532,13 @@ function onDashboardClick(event) {
     return;
   }
 
-  if (button.dataset.unfav) {
+  if (button.dataset.accept) {
+    Store.answerRequest(button.dataset.accept, "Accepted");
+    AUREL.toast("Request accepted. The buyer was notified.");
+  } else if (button.dataset.reject) {
+    Store.answerRequest(button.dataset.reject, "Rejected");
+    AUREL.toast("Request rejected.");
+  } else if (button.dataset.unfav) {
     removeFavorite(button.dataset.unfav);
   } else if (button.dataset.delcmp) {
     deleteComparison(button.dataset.delcmp);
@@ -436,6 +557,7 @@ function onDashboardClick(event) {
   showDashboard();
 }
 
+// When the page is ready: draw the dashboard and its tabs (only on the profile page).
 document.addEventListener("DOMContentLoaded", function () {
   var dashboard = document.getElementById("dash");
   if (!dashboard) {
@@ -466,6 +588,9 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("photoRemove").addEventListener("click", removePhoto);
 
   showDashboard();
+  if (AUREL.refreshBell) {
+    AUREL.refreshBell();
+  }
 
   // Open the tab from the address (profile.html#favorites), or "overview"
   var tabFromAddress = location.hash.slice(1);

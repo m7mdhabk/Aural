@@ -81,6 +81,7 @@ function opensAnotherPage(link) {
   return true;
 }
 
+// When the page is ready: find the elements that fade in on scroll. Cars are drawn a little later, so we look again twice.
 document.addEventListener("DOMContentLoaded", function () {
   prepareRevealElements();
   // Cars are drawn a moment later, so we look again
@@ -94,7 +95,7 @@ new MutationObserver(prepareRevealElements).observe(document.documentElement, {
   subtree: true
 });
 
-// Fade the page out (0.26 s) before opening the clicked link.
+// Fade the page out (0.4 s) before opening the clicked link.
 document.addEventListener("click", function (event) {
   var link = event.target.closest && event.target.closest("a[href]");
   if (!link || !opensAnotherPage(link)) {
@@ -102,8 +103,16 @@ document.addEventListener("click", function (event) {
   }
 
   event.preventDefault();
+  // The page fades out (css/extras.css), then the next page opens
   document.body.classList.add("leaving");
+  document.documentElement.classList.add("leaving");
   setTimeout(function () {
     location.href = link.getAttribute("href");
-  }, 260);
+  }, 380);
+});
+
+// Coming back with the browser's Back button: the page can still be in the "leaving" state, so open it again.
+window.addEventListener("pageshow", function () {
+  document.body.classList.remove("leaving");
+  document.documentElement.classList.remove("leaving");
 });

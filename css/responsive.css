@@ -3,21 +3,26 @@
 
 /* Extra responsive tweaks (loaded after style.css) */
 @media (max-width: 1100px) {
+  /* Style for .nav-links a: inner spacing, font size. */
   .nav-links a {
     padding: 8px 9px;
     font-size: 12px;
   }
 }
 
+/* Rules that only apply when: (max-width: 480px). */
 @media (max-width: 480px) {
+  /* Style for .cats: grid columns. */
   .cats {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* Style for .cat: height. */
   .cat {
     height: 150px;
   }
 
+  /* Style for .compare-bar: width, rounded corners, horizontal alignment. */
   .compare-bar {
     width: 92%;
     border-radius: 12px;
@@ -25,18 +30,22 @@
     justify-content: center;
   }
 
+  /* Style for .nav .container: height. */
   .nav .container {
     height: 64px;
   }
 
+  /* Style for .nav-links: position. */
   .nav-links {
     top: 64px;
   }
 
+  /* Style for .logo: font size. */
   .logo {
     font-size: 22px;
   }
 
+  /* Style for .toolbar: grid columns. */
   .toolbar {
     grid-template-columns: 1fr;
   }

@@ -4,22 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Explore | AUREL</title>
+    <!-- Fonts (Google Fonts) and icons (Font Awesome), loaded from the internet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- theme.js runs first in the head, so the saved dark or light mode is applied before the page shows -->
     <script src="js/theme.js"></script>
+    <!-- Style files. The order matters: later files change the earlier ones (style.css is the base, extras.css is last) -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/refine.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/pro.css" />
+    <link rel="stylesheet" href="css/extras.css" />
   </head>
   <body>
+    <!-- Navbar: empty here, js/main.js draws it (logo, links, login button, theme and music buttons) -->
     <header id="nav"></header>
+    <!-- Main content of this page -->
     <main>
+      <!-- Hero banner: Explore the Collection (class "page-hero hero-explore") -->
       <section class="page-hero hero-explore">
         <div class="container">
           <span class="eyebrow">The collection</span>
@@ -61,8 +68,10 @@
         <div class="reset-row">
           <button class="btn sm outline" id="reset">Clear filters</button>
         </div>
+        <!-- Box "carGrid" (filled or changed by JavaScript) -->
         <div class="grid" id="carGrid"></div>
       </div>
+      <!-- Section: Why Buy With AUREL (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
@@ -77,30 +86,53 @@
           </div>
         </div>
       </section>
+      <!-- Section: Buying Questions (class "section") -->
       <section class="section">
         <div class="container narrow">
           <div class="section-title"><span class="eyebrow">FAQ</span><h2>Buying Questions</h2><p>Clear answers to the questions we hear most</p></div>
-          <details class="faq-item"><summary>Can I see the car before I buy it?</summary><p>Yes. Use Compare to put up to three cars side by side first, then contact us to arrange a private viewing.</p></details>
+          <details class="faq-item"><summary>How do I buy a car?</summary><p>Open a car and press Buy Now. Your request goes to the seller, who can accept or reject it. You can follow the status in Profile, Requests.</p></details>
           <details class="faq-item"><summary>Can I pay in installments?</summary><p>Yes. Choose Installments on the Buy Now form. On each car page the finance calculator shows the monthly payment.</p></details>
-          <details class="faq-item"><summary>Are the pictures real photos?</summary><p>The studio pictures are AI-generated renders of each model in the AUREL style. Small details such as logos or wheels can differ slightly from the real car.</p></details>
+          <details class="faq-item"><summary>Why do I see cars from other users?</summary><p>Cars listed on the Sell page appear here next to the AUREL cars, with a tag that shows who listed them.</p></details>
+          <details class="faq-item"><summary>How do I compare cars?</summary><p>Press Compare on a card to add it, and press it again to remove it. You can compare up to three cars.</p></details>
+          <details class="faq-item"><summary>Are the pictures real photos?</summary><p>The studio pictures are AI-generated renders of each model. Small details such as logos or wheels can differ from the real car.</p></details>
         </div>
       </section>
     </main>
+    <!-- Footer: empty here, js/main.js draws it -->
     <footer id="foot"></footer>
     <div class="compare-bar" id="cmpBar">
       <span></span><a class="btn sm" href="compare.html">Compare now</a>
     </div>
+    <!-- Scripts. The order matters: shared files first (data, helpers, effects), then the script of this page -->
+    <!-- cars-data.js: the list of cars -->
     <script src="js/cars-data.js"></script>
+    <!-- offer.js: the 50% offer box with the countdown -->
     <script src="js/offer.js"></script>
+    <!-- main.js: shared helpers: saved data, login session, toast messages, navbar, footer -->
     <script src="js/main.js"></script>
+    <!-- store.js: saved data (listings, requests) in LocalStorage -->
+    <script src="js/store.js"></script>
+    <!-- auth.js: login and sign up helpers -->
     <script src="js/auth.js"></script>
+    <!-- favorites.js: the heart (favorite) button -->
     <script src="js/favorites.js"></script>
+    <!-- compare.js: the compare list and the compare table -->
     <script src="js/compare.js"></script>
+    <!-- cars.js: finding cars, the car card, featured cars, categories -->
     <script src="js/cars.js"></script>
+    <!-- explore.js: search, filters and sorting on Explore -->
     <script src="js/explore.js"></script>
+    <!-- fx.js: scroll reveal and the page fade -->
     <script src="js/fx.js"></script>
+    <!-- music.js: background music and the navbar music button -->
     <script src="js/music.js"></script>
+    <!-- particles.js: floating gold dots -->
     <script src="js/particles.js"></script>
+    <!-- polish.js: card tilt, counters, button ripple, scroll bar -->
     <script src="js/polish.js"></script>
+    <!-- notifications.js: the notification bell in the navbar (logged in users only) -->
+    <script src="js/notifications.js"></script>
+    <!-- extras.js: back to top button and recently viewed cars -->
+    <script src="js/extras.js"></script>
   </body>
 </html>

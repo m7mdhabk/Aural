@@ -4,22 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Home | AUREL</title>
+    <!-- Fonts (Google Fonts) and icons (Font Awesome), loaded from the internet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- theme.js runs first in the head, so the saved dark or light mode is applied before the page shows -->
     <script src="js/theme.js"></script>
+    <!-- Style files. The order matters: later files change the earlier ones (style.css is the base, extras.css is last) -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/refine.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/pro.css" />
+    <link rel="stylesheet" href="css/extras.css" />
+    <link rel="stylesheet" href="css/first-edition.css" />
   </head>
   <body>
+    <!-- Navbar: empty here, js/main.js draws it (logo, links, login button, theme and music buttons) -->
     <header id="nav"></header>
+    <!-- Main content of this page -->
     <main>
+      <!-- Hero banner: Drive the extraordinary (class "hero") -->
       <section class="hero">
         <div class="container">
           <div>
@@ -31,36 +39,46 @@
           <img id="heroImg" alt="Luxury sports car" />
         </div>
       </section>
+      <!-- Section: Featured Cars (class "section offer-section") -->
       <section class="section offer-section">
+        <!-- Box "offer" (filled or changed by JavaScript) -->
         <div class="container" id="offer"></div>
       </section>
+      <!-- Section: Featured Cars (class "stats-band") -->
       <section class="stats-band">
+        <!-- Box "statsBand" (filled or changed by JavaScript) -->
         <div class="container" id="statsBand"></div>
       </section>
+      <!-- Section: Featured Cars (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
             <h2>Featured Cars</h2>
             <p>Hand-picked from our collection</p>
           </div>
+          <!-- Box "featured" (filled or changed by JavaScript) -->
           <div class="grid" id="featured"></div>
         </div>
       </section>
+      <!-- Section: New Arrivals (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
             <h2>New Arrivals</h2>
             <p>The newest models in the collection</p>
           </div>
+          <!-- Box "arrivals" (filled or changed by JavaScript) -->
           <div class="grid" id="arrivals"></div>
         </div>
       </section>
+      <!-- Section: Find Your Perfect Car (class "section section-alt") -->
       <section class="section section-alt" id="finder">
         <div class="container">
           <div class="section-title">
             <h2>Find Your Perfect Car</h2>
             <p>Tell us what matters and we will score every car for you</p>
           </div>
+          <!-- Form "finderForm". Its code is in the page script at the bottom -->
           <form class="panel" id="finderForm">
             <div class="form-grid">
               <div class="field">
@@ -111,24 +129,30 @@
               </div>
             </div>
           </form>
+          <!-- Box "finderOut" (filled or changed by JavaScript) -->
           <div id="finderOut"></div>
         </div>
       </section>
+      <!-- Section: Categories (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title"><h2>Categories</h2></div>
+          <!-- Box "cats" (filled or changed by JavaScript) -->
           <div class="cats" id="cats"></div>
         </div>
       </section>
+      <!-- Section: Our Brands (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
             <h2>Our Brands</h2>
             <p>Tap a brand to see its cars</p>
           </div>
+          <!-- Box "brandsStrip" (filled or changed by JavaScript) -->
           <div class="brands-strip" id="brandsStrip"></div>
         </div>
       </section>
+      <!-- Section: About AUREL (class "section section-alt") -->
       <section class="section section-alt">
         <div class="container about">
           <div>
@@ -149,6 +173,7 @@
           <img id="aboutImg" class="about-image" alt="" />
         </div>
       </section>
+      <!-- Section: What Our Clients Say (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
@@ -171,23 +196,57 @@
           </div>
         </div>
       </section>
+      <!-- Section: Good to know before you start (class "section") -->
+      <section class="section">
+        <div class="container narrow">
+          <div class="section-title"><span class="eyebrow">FAQ</span><h2>Good to know before you start</h2><p>Quick answers before you start</p></div>
+          <details class="faq-item"><summary>Is AUREL a real dealership?</summary><p>No. AUREL is a demo project. The cars, prices and sellers are sample data, so nothing you book or buy here is a real deal.</p></details>
+          <details class="faq-item"><summary>How do I find a car that fits me?</summary><p>Use the Smart Finder on this page. Pick your budget, body type and what matters to you, and it lists the best matches.</p></details>
+          <details class="faq-item"><summary>What is the difference between Explore and Rent?</summary><p>Explore shows cars for sale. Rent shows cars you can book by the day. A car listed for both appears on both pages.</p></details>
+          <details class="faq-item"><summary>Do I need an account?</summary><p>You can browse and compare without one. To buy, rent, sell, save favorites or get notifications you need to sign up.</p></details>
+          <details class="faq-item"><summary>Where is my data saved?</summary><p>Only in your own browser (LocalStorage). Nothing is sent to a server, so clearing your browser data removes your account and listings.</p></details>
+        </div>
+      </section>
     </main>
+    <!-- Footer: empty here, js/main.js draws it -->
     <footer id="foot"></footer>
     <div class="compare-bar" id="cmpBar">
       <span></span><a class="btn sm" href="compare.html">Compare now</a>
     </div>
+    <!-- Scripts. The order matters: shared files first (data, helpers, effects), then the script of this page -->
+    <!-- cars-data.js: the list of cars -->
     <script src="js/cars-data.js"></script>
+    <!-- offer.js: the 50% offer box with the countdown -->
     <script src="js/offer.js"></script>
+    <!-- main.js: shared helpers: saved data, login session, toast messages, navbar, footer -->
     <script src="js/main.js"></script>
+    <!-- store.js: saved data (listings, requests) in LocalStorage -->
+    <script src="js/store.js"></script>
+    <!-- auth.js: login and sign up helpers -->
     <script src="js/auth.js"></script>
+    <!-- favorites.js: the heart (favorite) button -->
     <script src="js/favorites.js"></script>
+    <!-- compare.js: the compare list and the compare table -->
     <script src="js/compare.js"></script>
+    <!-- cars.js: finding cars, the car card, featured cars, categories -->
     <script src="js/cars.js"></script>
+    <!-- smart-finder.js: the "Find Your Perfect Car" form -->
     <script src="js/smart-finder.js"></script>
+    <!-- home-extra.js: home page extras: stats, brands, new arrivals, testimonials -->
     <script src="js/home-extra.js"></script>
+    <!-- fx.js: scroll reveal and the page fade -->
     <script src="js/fx.js"></script>
+    <!-- music.js: background music and the navbar music button -->
     <script src="js/music.js"></script>
+    <!-- particles.js: floating gold dots -->
     <script src="js/particles.js"></script>
+    <!-- polish.js: card tilt, counters, button ripple, scroll bar -->
     <script src="js/polish.js"></script>
+    <!-- notifications.js: the notification bell in the navbar (logged in users only) -->
+    <script src="js/notifications.js"></script>
+    <!-- extras.js: back to top button and recently viewed cars -->
+    <script src="js/extras.js"></script>
+    <!-- first-edition.js: the Home "First Edition" section (one car, the speedometer, the engine rev) -->
+    <script src="js/first-edition.js"></script>
   </body>
 </html>

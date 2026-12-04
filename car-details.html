@@ -4,27 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Car Details | AUREL</title>
+    <!-- Fonts (Google Fonts) and icons (Font Awesome), loaded from the internet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- theme.js runs first in the head, so the saved dark or light mode is applied before the page shows -->
     <script src="js/theme.js"></script>
+    <!-- Style files. The order matters: later files change the earlier ones (style.css is the base, extras.css is last) -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/refine.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/pro.css" />
+    <link rel="stylesheet" href="css/extras.css" />
   </head>
   <body>
+    <!-- Navbar: empty here, js/main.js draws it (logo, links, login button, theme and music buttons) -->
     <header id="nav"></header>
+    <!-- Main content of this page -->
     <main>
+      <!-- Box "detail" (filled or changed by JavaScript) -->
       <div class="container" id="detail"></div>
       <div class="container">
+        <!-- Section: Buy This Car (class "panel buy-panel") -->
         <section class="panel buy-panel" id="buyPanel">
           <h2 class="booking-title">Buy This Car</h2>
           <p class="booking-selected">Selected car: <b class="gold" id="buyCar"></b></p>
+          <!-- Box "buyFee": the price with the 1% AUREL fee (filled by car-details.js) -->
+          <div class="fee-box" id="buyFee"></div>
+          <!-- Form "buyForm". Its code is in the page script at the bottom -->
           <form id="buyForm" novalidate>
             <div class="form-grid">
               <div class="field"><label>Customer Name</label><input name="cname" /></div>
@@ -41,36 +52,47 @@
                   <option value="Installments">Installments</option>
                 </select>
               </div>
-              <div class="field full">
-                <label>Choose a Color</label>
-                <div class="color-picker" id="buyColors"><small class="color-hint"></small></div>
-              </div>
             </div>
             <div class="rules">
               <h3><i class="fa-solid fa-scale-balanced"></i> Buying rules</h3>
               <ul>
-                <li>The price shown is the car price. Taxes, registration and delivery are added in the final invoice.</li>
+                <li>The price shown is the car price. A 1% AUREL service fee is added at checkout; taxes, registration and delivery are added in the final invoice.</li>
                 <li>Your order holds the car for 7 days. A team member contacts you to confirm the details and the payment.</li>
                 <li>You can cancel the order for free before the payment is made.</li>
                 <li>Every car is sold with its service history and a 1-year warranty.</li>
-                <li>The color you pick is confirmed with you at the final invoice.</li>
               </ul>
               <label class="check"><input type="checkbox" name="agree" /> I have read and agree to the buying rules.</label>
             </div>
             <div class="rent-submit"><button class="btn" type="submit">Confirm Purchase</button></div>
+            <!-- Box "buyMsg" (filled or changed by JavaScript) -->
             <div class="msg" id="buyMsg"></div>
           </form>
         </section>
       </div>
+      <!-- Section: Yearly Ownership Cost (filled by car-details.js) -->
+      <section class="section">
+        <div class="container">
+          <div class="section-title">
+            <span class="eyebrow">Estimated</span>
+            <h2>Yearly Ownership Cost</h2>
+            <p>What this car asks from you every year (15,000 km, estimates)</p>
+          </div>
+          <!-- Box "costBox" (filled or changed by JavaScript) -->
+          <div class="panel cost-panel" id="costBox"></div>
+        </div>
+      </section>
+      <!-- Section: Finance Calculator (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
             <h2>Finance Calculator</h2>
             <p>Estimate your monthly payment (5% yearly interest)</p>
           </div>
+          <!-- Box "finance" (filled or changed by JavaScript) -->
           <div class="panel finance" id="finance"></div>
         </div>
       </section>
+      <!-- Section: Why Buy With AUREL (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
@@ -85,24 +107,54 @@
           </div>
         </div>
       </section>
+      <!-- Section: About This Car (class "section") -->
+      <section class="section">
+        <div class="container narrow">
+          <div class="section-title"><span class="eyebrow">FAQ</span><h2>About This Car</h2><p>Answers for the car you are looking at</p></div>
+          <details class="faq-item"><summary>What does the finance calculator show?</summary><p>A monthly payment estimate from the price, your down payment and the number of months. It is an estimate, not a bank offer.</p></details>
+          <details class="faq-item"><summary>What happens after I press Buy Now or Book?</summary><p>The owner gets a notification and can accept or reject. The status shows in your Profile under Requests.</p></details>
+          <details class="faq-item"><summary>Can I see the car in person?</summary><p>In a real dealership, yes. Here, use the contact details in the request form to arrange a viewing with the seller.</p></details>
+          <details class="faq-item"><summary>Is the price final?</summary><p>Prices are sample data. Any offer or discount you see is applied to the price on this page.</p></details>
+        </div>
+      </section>
     </main>
+    <!-- Footer: empty here, js/main.js draws it -->
     <footer id="foot"></footer>
     <div class="compare-bar" id="cmpBar">
       <span></span><a class="btn sm" href="compare.html">Compare now</a>
     </div>
+    <!-- Scripts. The order matters: shared files first (data, helpers, effects), then the script of this page -->
+    <!-- cars-data.js: the list of cars -->
     <script src="js/cars-data.js"></script>
+    <!-- offer.js: the 50% offer box with the countdown -->
     <script src="js/offer.js"></script>
+    <!-- main.js: shared helpers: saved data, login session, toast messages, navbar, footer -->
     <script src="js/main.js"></script>
+    <!-- store.js: saved data (listings, requests) in LocalStorage -->
+    <script src="js/store.js"></script>
+    <!-- auth.js: login and sign up helpers -->
     <script src="js/auth.js"></script>
+    <!-- favorites.js: the heart (favorite) button -->
     <script src="js/favorites.js"></script>
+    <!-- compare.js: the compare list and the compare table -->
     <script src="js/compare.js"></script>
+    <!-- cars.js: finding cars, the car card, featured cars, categories -->
     <script src="js/cars.js"></script>
-    <script src="js/colors.js"></script>
+    <!-- car-details.js: the car details page and the Buy Now form -->
     <script src="js/car-details.js"></script>
+    <!-- finance.js: the monthly payment calculator -->
     <script src="js/finance.js"></script>
+    <!-- fx.js: scroll reveal and the page fade -->
     <script src="js/fx.js"></script>
+    <!-- music.js: background music and the navbar music button -->
     <script src="js/music.js"></script>
+    <!-- particles.js: floating gold dots -->
     <script src="js/particles.js"></script>
+    <!-- polish.js: card tilt, counters, button ripple, scroll bar -->
     <script src="js/polish.js"></script>
+    <!-- notifications.js: the notification bell in the navbar (logged in users only) -->
+    <script src="js/notifications.js"></script>
+    <!-- extras.js: back to top button and recently viewed cars -->
+    <script src="js/extras.js"></script>
   </body>
 </html>

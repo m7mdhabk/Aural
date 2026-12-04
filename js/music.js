@@ -7,10 +7,10 @@
 var MUSIC_KEY = "aurel_music";
 var NORMAL_VOLUME = 0.3;
 
-// To use your own song, put an mp3 here (this is the only line you need to change).
-var MUSIC_FILE = "assets/audio/ambient.mp3";
-// A built-in loop that plays if the file above is missing.
-var FALLBACK_MUSIC_FILE = "assets/audio/ambient-loop.mp3";
+// The site music: the full "Arab Nights" by Arulo (about 1:45), played in a loop.
+// Source and licence are in the README.
+// To use another song, put an mp3 in assets/audio/ and change this one line.
+var MUSIC_FILE = "assets/audio/arab-nights.mp3";
 
 var musicState = loadMusicState();     // { on: true/false, t: seconds, at: time saved }
 var audio = new Audio(MUSIC_FILE);
@@ -24,6 +24,7 @@ audio.volume = 0;
 
 // ---------- Saved state ----------
 
+// Read the saved music choice (on/off and position) from LocalStorage.
 function loadMusicState() {
   try {
     return JSON.parse(localStorage.getItem(MUSIC_KEY)) || {};
@@ -43,6 +44,7 @@ function saveMusicState() {
   }
 }
 
+// Is the music muted by the user? Gives true or false.
 function isMuted() {
   return musicState.on === false;
 }
@@ -101,6 +103,7 @@ function tryToPlay() {
     .catch(waitForFirstClick);
 }
 
+// Wait for the first click, key press or touch, then try to play the music again.
 function waitForFirstClick() {
   if (waitingForClick) {
     return;
@@ -128,6 +131,7 @@ function waitForFirstClick() {
 
 var Music = {};
 
+// Is the music on? Gives true or false.
 Music.isOn = function () {
   return musicState.on === true;
 };
@@ -154,6 +158,7 @@ Music.setOn = function (turnOn) {
   }
 };
 
+// Switch the music on if it is off, and off if it is on.
 Music.toggle = function () {
   Music.setOn(!musicState.on);
 };
@@ -186,6 +191,7 @@ Music.unduck = function (milliseconds) {
 
 // ---------- The music button in the navbar ----------
 
+// Update the navbar music button (icon and tooltip) to match on or off.
 function updateMusicButton() {
   var button = document.getElementById("musicBtn");
   if (!button) {
@@ -203,6 +209,7 @@ function updateMusicButton() {
   button.classList.toggle("off", !isOn);
 }
 
+// Add the music button to the navbar if it is not there yet.
 function addMusicButton() {
   var navList = document.querySelector(".nav-links");
   if (!navList || document.getElementById("musicBtn")) {
@@ -218,14 +225,7 @@ function addMusicButton() {
 
 // ---------- Start ----------
 
-// If the file is missing, use the built-in loop.
-audio.addEventListener("error", function () {
-  if (audio.src.indexOf("ambient-loop") < 0) {
-    audio.src = FALLBACK_MUSIC_FILE;
-    audio.load();
-  }
-});
-
+// When the file is loaded: jump to where the last page stopped and play if the music is on.
 audio.addEventListener("loadedmetadata", function () {
   continueFromSavedPosition();
   if (musicState.on) {
@@ -233,6 +233,7 @@ audio.addEventListener("loadedmetadata", function () {
   }
 });
 
+// When the page is ready: add the music button to the navbar.
 document.addEventListener("DOMContentLoaded", function () {
   addMusicButton();
   updateMusicButton();
@@ -244,6 +245,7 @@ setInterval(function () {
     saveMusicState();
   }
 }, 500);
+// When the page closes, save the music position.
 window.addEventListener("pagehide", saveMusicState);
 
 if (audio.readyState >= 1) {

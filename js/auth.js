@@ -53,6 +53,7 @@ Auth.login = function (email, password, remember) {
   return null;
 };
 
+// Log the user out: forget the saved login and go back to the login page.
 Auth.logout = function () {
   localStorage.removeItem("aurel_session");
   sessionStorage.removeItem("aurel_session");
@@ -85,6 +86,7 @@ function fieldErr(input, errorText) {
 
 // ---------- Login form ----------
 
+// Make the Login form work: check the fields, then log the user in.
 function setupLoginForm(form) {
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -120,6 +122,7 @@ function setupLoginForm(form) {
 
 // ---------- Sign up form ----------
 
+// Make the Sign Up form work: check the fields, create the account and log in.
 function setupSignupForm(form) {
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -165,6 +168,7 @@ function setupSignupForm(form) {
 
 // ---------- Start (only on the login page) ----------
 
+// When the page is ready: set up the login and sign-up forms (only on the login page).
 document.addEventListener("DOMContentLoaded", function () {
   var loginForm = document.getElementById("loginForm");
   var signupForm = document.getElementById("signupForm");

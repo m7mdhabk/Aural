@@ -8,6 +8,7 @@
   display: block;
 }
 
+/* Style for .scene: position, background, overflow, stacking order. */
 .scene {
   position: fixed;
   inset: 0;
@@ -17,10 +18,12 @@
   transition: opacity 1.2s;
 }
 
+/* Style for .scene.done: transparency. */
 .scene.done {
   opacity: 0;
 }
 
+/* Style for .road-glow: position, height, background. */
 .road-glow {
   position: absolute;
   left: 0;
@@ -37,10 +40,12 @@
   border-top: 1px solid rgba(198, 161, 91, 0.25);
 }
 
+/* Style for .scene.run .road-glow: animation. */
 .scene.run .road-glow {
   animation: roadmove 1s linear infinite;
 }
 
+/* Animation steps called roadmove. */
 @keyframes roadmove {
   to {
     background-position:
@@ -49,6 +54,7 @@
   }
 }
 
+/* Style for .drift-car: position, width, movement/size. */
 .drift-car {
   position: absolute;
   bottom: 9%;
@@ -59,10 +65,12 @@
   transform-origin: 50% 85%;
 }
 
+/* Style for .scene.run .drift-car: animation. */
 .scene.run .drift-car {
   animation: drift 4.2s cubic-bezier(0.25, 0.6, 0.3, 1) 0.1s forwards;
 }
 
+/* Animation steps called drift. */
 @keyframes drift {
   0% {
     transform: translateX(-120vw) rotate(0);
@@ -89,10 +97,12 @@
   }
 }
 
+/* Style for .drift-car img: visual filter. */
 .drift-car img {
   filter: drop-shadow(0 0 40px rgba(198, 161, 91, 0.45));
 }
 
+/* Style for .smoke-layer i: position, rounded corners, background, visual filter. */
 .smoke-layer i {
   position: fixed;
   border-radius: 50%;
@@ -107,6 +117,7 @@
   pointer-events: none;
 }
 
+/* Animation steps called puff. */
 @keyframes puff {
   0% {
     opacity: 0;
@@ -123,6 +134,7 @@
   }
 }
 
+/* Style for .smoke-wall: position, background, transparency, click behavior. */
 .smoke-wall {
   position: absolute;
   inset: -20%;
@@ -137,10 +149,12 @@
   filter: blur(30px);
 }
 
+/* Style for .smoke-wall.go: animation. */
 .smoke-wall.go {
   animation: wall 2.8s ease-in-out forwards;
 }
 
+/* Animation steps called wall. */
 @keyframes wall {
   0% {
     opacity: 0;
@@ -158,6 +172,7 @@
   }
 }
 
+/* Style for .gate: position, stacking order, layout, flex direction. */
 .gate {
   position: absolute;
   inset: 0;
@@ -172,15 +187,18 @@
   transition: opacity 0.6s;
 }
 
+/* Style for .gate.hide: transparency, click behavior. */
 .gate.hide {
   opacity: 0;
   pointer-events: none;
 }
 
+/* Style for .gate .btn: animation. */
 .gate .btn {
   animation: pulse 1.6s infinite;
 }
 
+/* Animation steps called pulse. */
 @keyframes pulse {
   0% {
     box-shadow: 0 0 0 0 rgba(198, 161, 91, 0.55);
@@ -191,16 +209,19 @@
   }
 }
 
+/* Style for .gate-note: font size. */
 .gate-note {
   font-size: 13px;
 }
 
+/* Style for .skip-link: font size, text color. */
 .skip-link {
   font-size: 13px;
   text-decoration: underline;
   color: var(--silver);
 }
 
+/* Style for .skip-top: position, stacking order. */
 .skip-top {
   position: absolute;
   top: 20px;
@@ -208,21 +229,25 @@
   z-index: 6;
 }
 
+/* Style for .scene .sound: stacking order. */
 .scene .sound {
   z-index: 6;
 }
 
+/* Style for .intro-logo.show: transparency, animation. */
 .intro-logo.show {
   opacity: 1;
   animation: none;
   margin-top: 0;
 }
 
+/* Style for .intro-logo.big: animation. */
 .intro-logo.big {
   animation: logoin 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   text-shadow: 0 0 40px rgba(198, 161, 91, 0.35);
 }
 
+/* Animation steps called logoin. */
 @keyframes logoin {
   from {
     opacity: 0;
@@ -253,40 +278,49 @@
   padding: 20px;
 }
 
+/* Style for .landing.show: transparency. */
 .landing.show {
   opacity: 1;
   visibility: visible;
 }
 
+/* Style for .landing-in > *: transparency, movement/size. */
 .landing-in > * {
   opacity: 0;
   transform: translateY(26px);
 }
 
+/* Style for .landing.show .landing-in > *: animation. */
 .landing.show .landing-in > * {
   animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
+/* Style for .landing.show .landing-in > :nth-child(1). */
 .landing.show .landing-in > :nth-child(1) {
   animation-delay: 0.1s;
 }
 
+/* Style for .landing.show .landing-in > :nth-child(2). */
 .landing.show .landing-in > :nth-child(2) {
   animation-delay: 0.6s;
 }
 
+/* Style for .landing.show .landing-in > :nth-child(3). */
 .landing.show .landing-in > :nth-child(3) {
   animation-delay: 0.9s;
 }
 
+/* Style for .landing.show .landing-in > :nth-child(4). */
 .landing.show .landing-in > :nth-child(4) {
   animation-delay: 1.2s;
 }
 
+/* Style for .landing.show .landing-in > :nth-child(5). */
 .landing.show .landing-in > :nth-child(5) {
   animation-delay: 1.5s;
 }
 
+/* Animation steps called rise. */
 @keyframes rise {
   to {
     opacity: 1;
@@ -294,6 +328,7 @@
   }
 }
 
+/* Style for .landing .landing-tag: text color, letter spacing, letter case, font size. */
 .landing .landing-tag {
   color: var(--gold);
   letter-spacing: 6px;
@@ -302,11 +337,13 @@
   margin-top: 10px;
 }
 
+/* Style for .landing .lead: max width, outer spacing. */
 .landing .lead {
   max-width: 520px;
   margin: 20px auto;
 }
 
+/* Style for .chips: layout, spacing between items, horizontal alignment. */
 .chips {
   display: flex;
   gap: 10px;
@@ -315,6 +352,7 @@
   margin-bottom: 28px;
 }
 
+/* Style for .chips span: border, inner spacing, rounded corners, font size. */
 .chips span {
   border: 1px solid var(--line);
   padding: 8px 16px;
@@ -324,29 +362,35 @@
   animation: float 3.5s ease-in-out infinite;
 }
 
+/* Style for .chips span:nth-child(2). */
 .chips span:nth-child(2) {
   animation-delay: 0.5s;
 }
 
+/* Style for .chips span:nth-child(3). */
 .chips span:nth-child(3) {
   animation-delay: 1s;
 }
 
+/* Style for .chips span:nth-child(4). */
 .chips span:nth-child(4) {
   animation-delay: 1.5s;
 }
 
+/* Style for .chips i: text color. */
 .chips i {
   color: var(--gold);
   margin-right: 6px;
 }
 
+/* Animation steps called float. */
 @keyframes float {
   50% {
     transform: translateY(-6px);
   }
 }
 
+/* Style for .intro-btns2: layout, spacing between items, horizontal alignment. */
 .intro-btns2 {
   display: flex;
   gap: 14px;
@@ -354,6 +398,7 @@
   flex-wrap: wrap;
 }
 
+/* Style for .streaks i: position, height, width, background. */
 .streaks i {
   position: absolute;
   height: 2px;
@@ -363,36 +408,43 @@
   animation: streak 3.4s linear infinite;
 }
 
+/* Style for .streaks i:nth-child(1): position. */
 .streaks i:nth-child(1) {
   top: 18%;
   animation-delay: 0s;
 }
 
+/* Style for .streaks i:nth-child(2): position. */
 .streaks i:nth-child(2) {
   top: 32%;
   animation-delay: 0.8s;
 }
 
+/* Style for .streaks i:nth-child(3): position. */
 .streaks i:nth-child(3) {
   top: 55%;
   animation-delay: 1.6s;
 }
 
+/* Style for .streaks i:nth-child(4): position. */
 .streaks i:nth-child(4) {
   top: 70%;
   animation-delay: 0.4s;
 }
 
+/* Style for .streaks i:nth-child(5): position. */
 .streaks i:nth-child(5) {
   top: 82%;
   animation-delay: 2.2s;
 }
 
+/* Style for .streaks i:nth-child(6): position. */
 .streaks i:nth-child(6) {
   top: 44%;
   animation-delay: 2.8s;
 }
 
+/* Animation steps called streak. */
 @keyframes streak {
   0% {
     left: -35vw;
@@ -414,6 +466,7 @@
   overflow-x: hidden;
 }
 
+/* Style for .auth-bg: position, stacking order, overflow, background. */
 .auth-bg {
   position: fixed;
   inset: 0;
@@ -422,6 +475,7 @@
   background: radial-gradient(ellipse at 50% 100%, #2a2418, #0a0a0b 70%);
 }
 
+/* Style for .auth-bg .road: position, height, background. */
 .auth-bg .road {
   position: absolute;
   left: 0;
@@ -439,6 +493,7 @@
     linear-gradient(transparent, rgba(198, 161, 91, 0.1));
 }
 
+/* Style for .auth-bg .road::after: generated content, position, height, background (decorative extra element). */
 .auth-bg .road::after {
   content: "";
   position: absolute;
@@ -454,12 +509,14 @@
   animation: lane 1.2s linear infinite;
 }
 
+/* Animation steps called lane. */
 @keyframes lane {
   to {
     background-position: -140px 0;
   }
 }
 
+/* Style for .auth-bg .bgcar: position, width, transparency, animation. */
 .auth-bg .bgcar {
   position: absolute;
   bottom: 9%;
@@ -470,6 +527,7 @@
   filter: drop-shadow(0 0 30px rgba(198, 161, 91, 0.4));
 }
 
+/* Style for .auth-bg .bgcar2: position, width, transparency, movement/size. */
 .auth-bg .bgcar2 {
   bottom: 20%;
   width: min(300px, 45vw);
@@ -480,6 +538,7 @@
   transform: scaleX(-1);
 }
 
+/* Animation steps called cruise. */
 @keyframes cruise {
   from {
     left: -40vw;
@@ -490,6 +549,7 @@
   }
 }
 
+/* Style for .auth-bg .lights i: position, width, height, rounded corners (light mode). */
 .auth-bg .lights i {
   position: absolute;
   top: 12%;
@@ -501,23 +561,27 @@
   animation: tw 3s ease-in-out infinite;
 }
 
+/* Animation steps called tw. */
 @keyframes tw {
   50% {
     opacity: 0.15;
   }
 }
 
+/* Style for .auth-wrap: position, stacking order. */
 .auth-wrap {
   position: relative;
   z-index: 1;
 }
 
+/* Style for .auth-center: layout, horizontal alignment, inner spacing. */
 .auth-center {
   display: flex;
   justify-content: center;
   padding: 60px 0 90px;
 }
 
+/* Style for .auth-card: width, background, blur behind, border. */
 .auth-card {
   width: min(440px, 100%);
   background: rgba(20, 21, 23, 0.82);
@@ -529,6 +593,7 @@
   animation: cardin 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* Animation steps called cardin. */
 @keyframes cardin {
   from {
     opacity: 0;
@@ -536,6 +601,7 @@
   }
 }
 
+/* Style for .auth-card form: layout, flex direction, spacing between items, background. */
 .auth-card form {
   display: flex;
   flex-direction: column;
@@ -545,12 +611,14 @@
   padding: 0;
 }
 
+/* Style for .auth-tabs: layout. */
 .auth-tabs {
   display: flex;
   margin-bottom: 22px;
   border-bottom: 1px solid var(--line);
 }
 
+/* Style for .auth-tabs button: background, border, text color, inner spacing. */
 .auth-tabs button {
   flex: 1;
   background: none;
@@ -565,20 +633,24 @@
   transition: 0.3s;
 }
 
+/* Style for .auth-tabs button.on: text color. */
 .auth-tabs button.on {
   color: var(--gold);
   border-color: var(--gold);
 }
 
+/* Style for .auth-card form.pane: layout. */
 .auth-card form.pane {
   display: none;
 }
 
+/* Style for .auth-card form.pane.on: layout, animation. */
 .auth-card form.pane.on {
   display: flex;
   animation: rise 0.5s both;
 }
 
+/* Style for .auth-card h2: layout. */
 .auth-card h2 {
   display: none;
 }
@@ -588,6 +660,7 @@ body:not(.intro-body) {
   animation: pagein 0.7s ease both;
 }
 
+/* Animation steps called pagein. */
 @keyframes pagein {
   from {
     opacity: 0;
@@ -595,12 +668,14 @@ body:not(.intro-body) {
   }
 }
 
+/* Style for body.leaving: transparency, movement/size, smooth change. */
 body.leaving {
   opacity: 0;
   transform: translateY(-10px);
   transition: 0.28s;
 }
 
+/* Style for .reveal: transparency, movement/size, smooth change. */
 .reveal {
   opacity: 0;
   transform: translateY(34px);
@@ -609,25 +684,30 @@ body.leaving {
     transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Style for .reveal.in: transparency, movement/size. */
 .reveal.in {
   opacity: 1;
   transform: none;
 }
 
+/* Style for .page-head h1: animation. */
 .page-head h1 {
   animation: rise 0.8s both;
 }
 
+/* Style for .nav: animation. */
 .nav {
   animation: navin 0.8s both;
 }
 
+/* Animation steps called navin. */
 @keyframes navin {
   from {
     transform: translateY(-100%);
   }
 }
 
+/* Style for .btn: smooth change. */
 .btn {
   transition:
     transform 0.25s,
@@ -635,11 +715,13 @@ body.leaving {
     background 0.25s;
 }
 
+/* Style for .btn:hover: movement/size, shadow (when the mouse is over it). */
 .btn:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 26px rgba(198, 161, 91, 0.3);
 }
 
+/* Style for .car-card (and 4 more selectors): smooth change. */
 .car-card,
 .cat,
 .panel,
@@ -651,6 +733,7 @@ body.leaving {
     border-color 0.35s;
 }
 
+/* Style for .car-card:hover (and 1 more selector): movement/size, shadow (when the mouse is over it). */
 .car-card:hover,
 .cat:hover {
   transform: translateY(-8px) scale(1.015);
@@ -659,25 +742,31 @@ body.leaving {
     0 0 0 1px rgba(198, 161, 91, 0.4);
 }
 
+/* Style for .car-card img: smooth change. */
 .car-card img {
   transition: transform 0.6s;
 }
 
+/* Style for .car-card:hover img: movement/size (when the mouse is over it). */
 .car-card:hover img {
   transform: scale(1.07) translateX(4px);
 }
 
+/* Style for .hero img: animation. */
 .hero img {
   animation: float 5s ease-in-out infinite;
 }
 
+/* Rules that only apply when: (prefers-reduced-motion: reduce). */
 @media (prefers-reduced-motion: reduce) {
+  /* Style for *. */
   * {
     animation-duration: 0.01s !important;
     transition-duration: 0.01s !important;
   }
 }
 
+/* Style for .auth-bg .bgcar: position, width, transparency. */
 .auth-bg .bgcar {
   bottom: auto;
   top: 30%;
@@ -685,6 +774,7 @@ body.leaving {
   opacity: 1;
 }
 
+/* Style for .auth-bg .bgcar2: position, width, transparency. */
 .auth-bg .bgcar2 {
   top: 16%;
   bottom: auto;
@@ -692,10 +782,12 @@ body.leaving {
   opacity: 0.45;
 }
 
+/* Style for .auth-bg .road: layout. */
 .auth-bg .road {
   display: none;
 }
 
+/* Style for .auth-bg::after: generated content, position, height, background (decorative extra element). */
 .auth-bg::after {
   content: "";
   position: absolute;
@@ -711,6 +803,7 @@ body.leaving {
   animation: lane 1s linear infinite;
 }
 
+/* Style for .auth-bg .bgcar. */
 .auth-bg .bgcar {
   mix-blend-mode: lighten;
   -webkit-mask-image: radial-gradient(
@@ -736,20 +829,24 @@ body.leaving {
   transition: opacity 1s;
 }
 
+/* Style for #bgVideo.ok: transparency. */
 #bgVideo.ok {
   opacity: 1;
 }
 
+/* Style for .bg-fallback: position, layout. */
 .bg-fallback {
   position: absolute;
   inset: 0;
   display: none;
 }
 
+/* Style for .bg-fallback.on: layout. */
 .bg-fallback.on {
   display: block;
 }
 
+/* Style for .bg-overlay: position, background, shadow. */
 .bg-overlay {
   position: absolute;
   inset: 0;
@@ -763,14 +860,17 @@ body.leaving {
   box-shadow: inset 0 0 0 100vmax rgba(198, 161, 91, 0.04);
 }
 
+/* Style for .auth-bg::after: layout (decorative extra element). */
 .auth-bg::after {
   display: none;
 }
 
+/* Style for .auth-card: background. */
 .auth-card {
   background: rgba(14, 15, 17, 0.78);
 }
 
+/* Style for .bg-overlay: background. */
 .bg-overlay {
   background: radial-gradient(
     ellipse at 50% 50%,
@@ -779,6 +879,7 @@ body.leaving {
   );
 }
 
+/* Style for .auth-card: background. */
 .auth-card {
   background: rgba(14, 15, 17, 0.72);
 }
@@ -795,14 +896,17 @@ body.leaving {
   background: #000;
 }
 
+/* Style for #introVideo.on: transparency. */
 #introVideo.on {
   opacity: 1;
 }
 
+/* Style for .scene: background. */
 .scene {
   background: #000;
 }
 
+/* Style for .smoke-wall: background. */
 .smoke-wall {
   background: radial-gradient(
     ellipse at 50% 60%,
@@ -812,6 +916,7 @@ body.leaving {
   );
 }
 
+/* Style for .smoke-layer i: background. */
 .smoke-layer i {
   background: radial-gradient(
     circle,
@@ -821,6 +926,7 @@ body.leaving {
   );
 }
 
+/* Style for .music-btn: background, border, text color, width. */
 .music-btn {
   background: none;
   border: 1px solid var(--line);
@@ -833,10 +939,12 @@ body.leaving {
   transition: 0.25s;
 }
 
+/* Style for .music-btn:hover: background (when the mouse is over it). */
 .music-btn:hover {
   background: rgba(198, 161, 91, 0.15);
 }
 
+/* Style for .music-btn.off: text color. */
 .music-btn.off {
   color: var(--silver);
 }
@@ -853,11 +961,13 @@ body.leaving {
   transition: opacity 0.6s;
 }
 
+/* Style for #introBg.on (and 1 more selector): transparency. */
 #introBg.on,
 .scene.run #introBg {
   opacity: 1;
 }
 
+/* Style for #introVideo: image fit, background, stacking order, shadow. */
 #introVideo {
   object-fit: contain;
   background: transparent;
@@ -865,11 +975,14 @@ body.leaving {
   box-shadow: 0 0 80px rgba(0, 0, 0, 0.6);
 }
 
+/* Rules that only apply when: (max-aspect-ratio: 1/1). */
 @media (max-aspect-ratio: 1/1) {
+  /* Style for #introVideo: image fit. */
   #introVideo {
     object-fit: cover;
   }
 
+  /* Style for #introBg: layout. */
   #introBg {
     display: none;
   }
@@ -886,11 +999,13 @@ body.leaving {
   );
 }
 
+/* Style for .smoke-layer: stacking order, position. */
 .smoke-layer {
   z-index: 2;
   position: relative;
 }
 
+/* Style for .smoke-layer i: background. */
 .smoke-layer i {
   background: radial-gradient(
     circle,
@@ -900,12 +1015,14 @@ body.leaving {
   );
 }
 
+/* Style for .gate (and 2 more selectors): stacking order. */
 .gate,
 .sound,
 .skip-top {
   z-index: 6;
 }
 
+/* Style for .smoke-wall: background. */
 .smoke-wall {
   background: radial-gradient(
     ellipse at 50% 55%,
@@ -925,6 +1042,7 @@ body.leaving {
   );
 }
 
+/* Style for .smoke-layer i: background. */
 .smoke-layer i {
   background: radial-gradient(
     circle,
@@ -934,18 +1052,21 @@ body.leaving {
   );
 }
 
+/* Style for #introBg: visual filter. */
 #introBg {
   filter: blur(28px) brightness(0.6) saturate(1.2);
 }
 
 /* wide screens: video fills the screen, car kept in the middle of the crop (tweak the 2nd % to move the crop up/down) */
 @media (min-aspect-ratio: 1/1) {
+  /* Style for #introVideo: image fit, shadow. */
   #introVideo {
     object-fit: cover;
     object-position: 50% 54%;
     box-shadow: none;
   }
 
+  /* Style for #introBg: layout. */
   #introBg {
     display: none;
   }
@@ -960,11 +1081,13 @@ body.leaving {
   padding: 6px 12px;
 }
 
+/* Style for .scene.run.hint .sound (and 1 more selector): transparency. */
 .scene.run.hint .sound,
 .scene.run.hint .skip-top {
   opacity: 0.45;
 }
 
+/* Style for .scene.run.hint .sound:hover (and 1 more selector): transparency (when the mouse is over it). */
 .scene.run.hint .sound:hover,
 .scene.run.hint .skip-top:hover {
   opacity: 0.9;
@@ -976,6 +1099,7 @@ body.leaving {
   --cut: 4s;
 }
 
+/* Style for .beam: position, width, height, visual filter. */
 .beam {
   position: absolute;
   top: 50%;
@@ -986,6 +1110,7 @@ body.leaving {
   pointer-events: none;
 }
 
+/* Style for .beam.beam-left: position, background, movement/size. */
 .beam.beam-left {
   left: -6vw;
   background: linear-gradient(
@@ -997,6 +1122,7 @@ body.leaving {
   transform: translate(-20vw, -50%);
 }
 
+/* Style for .beam.beam-right: position, background, movement/size. */
 .beam.beam-right {
   right: -6vw;
   background: linear-gradient(
@@ -1008,6 +1134,7 @@ body.leaving {
   transform: translate(20vw, -50%);
 }
 
+/* Style for .headlight: position, width, height, rounded corners. */
 .headlight {
   position: absolute;
   top: 50%;
@@ -1027,28 +1154,34 @@ body.leaving {
   pointer-events: none;
 }
 
+/* Style for .headlight-left: position. */
 .headlight-left {
   left: 3vw;
 }
 
+/* Style for .headlight-right: position. */
 .headlight-right {
   right: 3vw;
 }
 
+/* Style for .scene.run .beam-left: animation. */
 .scene.run .beam-left {
   animation: beamL calc(var(--cut) * 0.7) cubic-bezier(0.3, 0.1, 0.3, 1)
     forwards;
 }
 
+/* Style for .scene.run .beam-right: animation. */
 .scene.run .beam-right {
   animation: beamR calc(var(--cut) * 0.7) cubic-bezier(0.3, 0.1, 0.3, 1)
     forwards;
 }
 
+/* Style for .scene.run .headlight: animation. */
 .scene.run .headlight {
   animation: hlOn calc(var(--cut) * 0.5) ease-out forwards;
 }
 
+/* Animation steps called beamL. */
 @keyframes beamL {
   0% {
     opacity: 0;
@@ -1061,6 +1194,7 @@ body.leaving {
   }
 }
 
+/* Animation steps called beamR. */
 @keyframes beamR {
   0% {
     opacity: 0;
@@ -1073,6 +1207,7 @@ body.leaving {
   }
 }
 
+/* Animation steps called hlOn. */
 @keyframes hlOn {
   0% {
     opacity: 0;
@@ -1083,6 +1218,7 @@ body.leaving {
   }
 }
 
+/* Style for .word: position, text alignment, font, font size. */
 .word {
   position: absolute;
   left: 0;
@@ -1099,15 +1235,18 @@ body.leaving {
   pointer-events: none;
 }
 
+/* Style for .word span: text color. */
 .word span {
   color: #fff;
 }
 
+/* Style for .scene.run .word: animation. */
 .scene.run .word {
   animation: wordIn calc(var(--cut) * 0.45) calc(var(--cut) * 0.38) ease-out
     forwards;
 }
 
+/* Animation steps called wordIn. */
 @keyframes wordIn {
   0% {
     opacity: 0;
@@ -1122,6 +1261,7 @@ body.leaving {
   }
 }
 
+/* Style for .gauge: position, width, transparency, click behavior. */
 .gauge {
   position: absolute;
   left: 50%;
@@ -1132,16 +1272,19 @@ body.leaving {
   pointer-events: none;
 }
 
+/* Style for .scene.run .gauge: animation. */
 .scene.run .gauge {
   animation: gIn 1s calc(var(--cut) * 0.12) forwards;
 }
 
+/* Animation steps called gIn. */
 @keyframes gIn {
   to {
     opacity: 1;
   }
 }
 
+/* Style for .gauge-number. */
 .gauge-number {
   fill: #e9d9b0;
   font:
@@ -1149,6 +1292,7 @@ body.leaving {
     sans-serif;
 }
 
+/* Style for .gauge-unit: letter spacing. */
 .gauge-unit {
   fill: #c6a15b;
   font:
@@ -1157,15 +1301,18 @@ body.leaving {
   letter-spacing: 1px;
 }
 
+/* Style for .needle: movement/size. */
 .needle {
   transform-origin: 130px 130px;
   transform: rotate(-120deg);
 }
 
+/* Style for .scene.run .needle: animation. */
 .scene.run .needle {
   animation: rev var(--cut) linear forwards;
 }
 
+/* Animation steps called rev. */
 @keyframes rev {
   0% {
     transform: rotate(-120deg);
@@ -1188,6 +1335,7 @@ body.leaving {
   }
 }
 
+/* Style for .flash: position, stacking order, background, transparency. */
 .flash {
   position: absolute;
   inset: 0;
@@ -1204,10 +1352,12 @@ body.leaving {
   pointer-events: none;
 }
 
+/* Style for .flash.go: animation. */
 .flash.go {
   animation: flare 1.1s ease-in forwards;
 }
 
+/* Animation steps called flare. */
 @keyframes flare {
   0% {
     opacity: 0;
@@ -1230,6 +1380,7 @@ body.leaving {
   }
 }
 
+/* Style for .scene.run .sound (and 1 more selector): transparency, smooth change, font size, inner spacing. */
 .scene.run .sound,
 .scene.run .skip-top {
   opacity: 0;
@@ -1238,21 +1389,25 @@ body.leaving {
   padding: 6px 12px;
 }
 
+/* Style for .scene.run.hint .sound (and 1 more selector): transparency. */
 .scene.run.hint .sound,
 .scene.run.hint .skip-top {
   opacity: 0.45;
 }
 
+/* Style for .beam.beam-left. */
 .beam.beam-left {
   -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 96%);
   mask-image: linear-gradient(90deg, #000 40%, transparent 96%);
 }
 
+/* Style for .beam.beam-right. */
 .beam.beam-right {
   -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent 96%);
   mask-image: linear-gradient(270deg, #000 40%, transparent 96%);
 }
 
+/* Style for .flash: background. */
 .flash {
   background: radial-gradient(
     circle closest-side at 50% 50%,
@@ -1263,6 +1418,7 @@ body.leaving {
   );
 }
 
+/* Animation steps called flare. */
 @keyframes flare {
   0% {
     opacity: 0;
@@ -1290,6 +1446,7 @@ body.leaving {
   display: none;
 }
 
+/* Style for .scene::after: generated content, position, background, transparency (decorative extra element). */
 .scene::after {
   content: "";
   position: absolute;
@@ -1300,10 +1457,12 @@ body.leaving {
   pointer-events: none;
 }
 
+/* Style for .scene.off::after: animation (decorative extra element). */
 .scene.off::after {
   animation: lightsOff 0.4s ease-in forwards;
 }
 
+/* Animation steps called lightsOff. */
 @keyframes lightsOff {
   from {
     opacity: 0;
@@ -1314,6 +1473,7 @@ body.leaving {
   }
 }
 
+/* Style for .scene.done: smooth change. */
 .scene.done {
   transition: opacity 0.6s;
 }
@@ -1327,15 +1487,18 @@ body.leaving {
   pointer-events: none;
 }
 
+/* Style for .dots-canvas.fixed: position, stacking order. */
 .dots-canvas.fixed {
   position: fixed;
   z-index: 0;
 }
 
+/* Style for .landing .dots-canvas: stacking order. */
 .landing .dots-canvas {
   z-index: 0;
 }
 
+/* Style for .streaks (and 1 more selector): layout. */
 .streaks,
 .road-glow {
   display: none;
@@ -1350,18 +1513,22 @@ body.leaving {
   background: rgba(0, 0, 0, 0.35);
 }
 
+/* Style for html[data-theme="light"] .theme-fixed: background (light mode). */
 html[data-theme="light"] .theme-fixed {
   background: rgba(255, 250, 235, 0.7);
 }
 
+/* Style for .theme-btn:hover: background (when the mouse is over it). */
 .theme-btn:hover {
   background: rgba(198, 161, 91, 0.2);
 }
 
+/* Style for .section.section-alt: background. */
 .section.section-alt {
   background: #17181a;
 }
 
+/* Style for .landing: background. */
 .landing {
   background: var(
     --landing-bg,
@@ -1369,6 +1536,7 @@ html[data-theme="light"] .theme-fixed {
   );
 }
 
+/* Style for .scene: theme variables. */
 .scene {
   --black: #111214;
   --gray: #242629;
@@ -1390,18 +1558,22 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 
+/* Style for html[data-theme="light"] body: background (light mode). */
 html[data-theme="light"] body {
   background: var(--black);
 }
 
+/* Style for html[data-theme="light"] .nav: background (light mode). */
 html[data-theme="light"] .nav {
   background: rgba(242, 226, 176, 0.93);
 }
 
+/* Style for html[data-theme="light"] .section.section-alt: background (light mode). */
 html[data-theme="light"] .section.section-alt {
   background: #ead598;
 }
 
+/* Style for html[data-theme="light"] .hero: background (light mode). */
 html[data-theme="light"] .hero {
   background:
     radial-gradient(
@@ -1412,6 +1584,7 @@ html[data-theme="light"] .hero {
     linear-gradient(120deg, #f6e9c0, #e9d392);
 }
 
+/* Style for html[data-theme="light"] .hero img (and 3 more selectors): shadow (light mode). */
 html[data-theme="light"] .hero img,
 html[data-theme="light"] .card:hover,
 html[data-theme="light"] .car-card:hover,
@@ -1419,74 +1592,90 @@ html[data-theme="light"] .cat:hover {
   box-shadow: 0 18px 40px rgba(110, 78, 15, 0.25);
 }
 
+/* Style for html[data-theme="light"] .hero img: shadow (light mode). */
 html[data-theme="light"] .hero img {
   box-shadow: 0 24px 60px rgba(110, 78, 15, 0.3);
 }
 
+/* Style for html[data-theme="light"] .cat:hover: background (when the mouse is over it). */
 html[data-theme="light"] .cat:hover {
   background: #fff6dc;
 }
 
+/* Style for html[data-theme="light"] td:first-child: background (light mode). */
 html[data-theme="light"] td:first-child {
   background: #f0dfaa;
 }
 
+/* Style for html[data-theme="light"] .tag: background (light mode). */
 html[data-theme="light"] .tag {
   background: rgba(251, 241, 210, 0.92);
 }
 
+/* Style for html[data-theme="light"] .btn:hover: text color, background (when the mouse is over it). */
 html[data-theme="light"] .btn:hover {
   color: var(--gold);
   background: transparent;
 }
 
+/* Style for html[data-theme="light"] .btn.outline:hover: background, text color (when the mouse is over it). */
 html[data-theme="light"] .btn.outline:hover {
   background: var(--gold);
   color: #fff8e4;
 }
 
+/* Style for html[data-theme="light"] .btn.on: background, text color (light mode). */
 html[data-theme="light"] .btn.on {
   background: var(--white);
   color: var(--black);
 }
 
+/* Style for html[data-theme="light"] .btn.danger: text color (light mode). */
 html[data-theme="light"] .btn.danger {
   color: #a8321f;
   border-color: #a8321f;
 }
 
+/* Style for html[data-theme="light"] .err: text color (light mode). */
 html[data-theme="light"] .err {
   color: #a8321f;
 }
 
+/* Style for html[data-theme="light"] .msg.ok: text color, background (light mode). */
 html[data-theme="light"] .msg.ok {
   color: #1d6b2c;
   background: rgba(46, 160, 67, 0.14);
 }
 
+/* Style for html[data-theme="light"] .msg.bad: text color (light mode). */
 html[data-theme="light"] .msg.bad {
   color: #a8321f;
 }
 
+/* Style for html[data-theme="light"] input (and 2 more selectors): background (light mode). */
 html[data-theme="light"] input,
 html[data-theme="light"] select,
 html[data-theme="light"] textarea {
   background: #fff8e4;
 }
 
+/* Style for html[data-theme="light"] .chips span: background (light mode). */
 html[data-theme="light"] .chips span {
   background: rgba(255, 248, 225, 0.6);
 }
 
+/* Style for html[data-theme="light"] .intro-logo: text color (light mode). */
 html[data-theme="light"] .intro-logo {
   color: var(--white);
 }
 
+/* Style for html[data-theme="light"] .auth-card: background, shadow (light mode). */
 html[data-theme="light"] .auth-card {
   background: rgba(251, 241, 210, 0.86);
   box-shadow: 0 20px 60px rgba(110, 78, 15, 0.3);
 }
 
+/* Style for html[data-theme="light"] .bg-overlay: background (light mode). */
 html[data-theme="light"] .bg-overlay {
   background: radial-gradient(
     ellipse at 50% 50%,
@@ -1495,22 +1684,27 @@ html[data-theme="light"] .bg-overlay {
   );
 }
 
+/* Style for html[data-theme="light"] .auth-bg: background (light mode). */
 html[data-theme="light"] .auth-bg {
   background: radial-gradient(ellipse at 50% 100%, #e8cf8c, #f6ead0 70%);
 }
 
+/* Style for html[data-theme="light"] .toast: shadow (light mode). */
 html[data-theme="light"] .toast {
   box-shadow: 0 10px 30px rgba(110, 78, 15, 0.3);
 }
 
+/* Style for html[data-theme="light"] .compare-bar: shadow (light mode). */
 html[data-theme="light"] .compare-bar {
   box-shadow: 0 10px 40px rgba(110, 78, 15, 0.3);
 }
 
+/* Style for html[data-theme="light"] .music-btn:hover: background (when the mouse is over it). */
 html[data-theme="light"] .music-btn:hover {
   background: rgba(143, 99, 16, 0.15);
 }
 
+/* Style for html[data-theme="light"] ::selection: background, text color (light mode). */
 html[data-theme="light"] ::selection {
   background: #d9b45a;
   color: #2a1f08;
@@ -1522,16 +1716,19 @@ html[data-theme="light"] .scene .btn {
   color: #111214;
 }
 
+/* Style for html[data-theme="light"] .scene .btn.outline: background, text color (light mode). */
 html[data-theme="light"] .scene .btn.outline {
   background: transparent;
   color: #c6a15b;
 }
 
+/* Style for html[data-theme="light"] .scene .btn:hover: background, text color (when the mouse is over it). */
 html[data-theme="light"] .scene .btn:hover {
   background: transparent;
   color: #c6a15b;
 }
 
+/* Style for body (and 6 more selectors): smooth change. */
 body,
 .nav,
 .card,
@@ -1550,20 +1747,24 @@ textarea {
   display: none;
 }
 
+/* Style for .bg-overlay (and 1 more selector): background, shadow. */
 .bg-overlay,
 html[data-theme="light"] .bg-overlay {
   background: none !important;
   box-shadow: none !important;
 }
 
+/* Style for html[data-theme="light"] .auth-bg: background (light mode). */
 html[data-theme="light"] .auth-bg {
   background: #000;
 }
 
+/* Style for .auth-card: background. */
 .auth-card {
   background: rgba(14, 15, 17, 0.78);
 }
 
+/* Style for html[data-theme="light"] .auth-card: background (light mode). */
 html[data-theme="light"] .auth-card {
   background: rgba(251, 241, 210, 0.92);
 }
@@ -1574,16 +1775,19 @@ html[data-theme="light"] .auth-card {
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
 }
 
+/* Style for .auth-body .page-head h1 .gold (and 1 more selector): text color. */
 .auth-body .page-head h1 .gold,
 html[data-theme="light"] .auth-body .page-head h1 .gold {
   color: #e0bd6e;
 }
 
+/* Style for .auth-body .page-head p: text color. */
 .auth-body .page-head p {
   color: #eee;
   text-shadow: 0 1px 10px #000;
 }
 
+/* Style for .auth-body .page-head p a.gold: text color. */
 .auth-body .page-head p a.gold {
   color: #e0bd6e;
 }
@@ -1602,6 +1806,7 @@ html[data-theme="light"] .auth-body .page-head h1 .gold {
   pointer-events: none;
 }
 
+/* Style for .nav: smooth change. */
 .nav {
   transition:
     background 0.3s,
@@ -1609,28 +1814,34 @@ html[data-theme="light"] .auth-body .page-head h1 .gold {
     height 0.3s;
 }
 
+/* Style for .nav.scrolled: shadow, blur behind. */
 .nav.scrolled {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(16px) saturate(1.4);
 }
 
+/* Style for html[data-theme="light"] .nav.scrolled: shadow (light mode). */
 html[data-theme="light"] .nav.scrolled {
   box-shadow: 0 8px 30px rgba(110, 78, 15, 0.25);
 }
 
+/* Style for .nav .container: smooth change. */
 .nav .container {
   transition: height 0.3s;
 }
 
+/* Style for .nav.scrolled .container: height. */
 .nav.scrolled .container {
   height: 62px;
 }
 
+/* Style for .nav-links a: position. */
 .nav-links a {
   position: relative;
   border-bottom: 0 !important;
 }
 
+/* Style for .nav-links a::after: generated content, position, height, background (decorative extra element). */
 .nav-links a::after {
   content: "";
   position: absolute;
@@ -1644,17 +1855,20 @@ html[data-theme="light"] .nav.scrolled {
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Style for .nav-links a:hover::after (and 1 more selector): movement/size (when the mouse is over it). */
 .nav-links a:hover::after,
 .nav-links a.active::after {
   transform: scaleX(1);
 }
 
+/* Style for .logo: smooth change. */
 .logo {
   transition:
     letter-spacing 0.4s,
     text-shadow 0.4s;
 }
 
+/* Style for .logo:hover: letter spacing (when the mouse is over it). */
 .logo:hover {
   letter-spacing: 10px;
   text-shadow: 0 0 18px rgba(198, 161, 91, 0.6);
@@ -1682,6 +1896,7 @@ html[data-theme="light"] .nav.scrolled {
   overflow: hidden;
 }
 
+/* Style for .card:hover: movement/size, shadow (when the mouse is over it). */
 .card:hover {
   transform: perspective(900px) translateY(-8px) rotateX(var(--rx))
     rotateY(var(--ry));
@@ -1691,16 +1906,19 @@ html[data-theme="light"] .nav.scrolled {
     0 0 28px rgba(198, 161, 91, 0.22);
 }
 
+/* Style for html[data-theme="light"] .card: background (light mode). */
 html[data-theme="light"] .card {
   background: linear-gradient(160deg, #fff7de, #f5e6b8);
 }
 
+/* Style for html[data-theme="light"] .card:hover: shadow (when the mouse is over it). */
 html[data-theme="light"] .card:hover {
   box-shadow:
     0 22px 48px rgba(110, 78, 15, 0.28),
     0 0 28px rgba(143, 99, 16, 0.25);
 }
 
+/* Style for .card::before: generated content, position, stacking order, click behavior (decorative extra element). */
 .card::before {
   content: "";
   position: absolute;
@@ -1717,10 +1935,12 @@ html[data-theme="light"] .card:hover {
   );
 }
 
+/* Style for .card:hover::before: transparency (when the mouse is over it). */
 .card:hover::before {
   opacity: 1;
 }
 
+/* Style for .card .img::after: generated content, position, width, movement/size (decorative extra element). */
 .card .img::after {
   content: "";
   position: absolute;
@@ -1739,19 +1959,23 @@ html[data-theme="light"] .card:hover {
   pointer-events: none;
 }
 
+/* Style for .card:hover .img::after: position, smooth change (when the mouse is over it). */
 .card:hover .img::after {
   left: 130%;
   transition: left 0.9s ease;
 }
 
+/* Style for .card .body h3: smooth change. */
 .card .body h3 {
   transition: color 0.3s;
 }
 
+/* Style for .card:hover .body h3: text color (when the mouse is over it). */
 .card:hover .body h3 {
   color: var(--gold);
 }
 
+/* Style for .price: background, smooth change. */
 .price {
   background: linear-gradient(90deg, var(--gold), #e8c878, var(--gold));
   background-size: 200% 100%;
@@ -1761,29 +1985,35 @@ html[data-theme="light"] .card:hover {
   transition: background-position 0.8s;
 }
 
+/* Style for .card:hover .price (when the mouse is over it). */
 .card:hover .price {
   background-position: 100% 0;
 }
 
+/* Style for html[data-theme="light"] .price: background, text color (light mode). */
 html[data-theme="light"] .price {
   background: none;
   -webkit-text-fill-color: var(--gold);
   color: var(--gold);
 }
 
+/* Style for .tag (and 1 more selector): shadow. */
 .tag,
 .match {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
+/* Style for .card.before-reveal: transparency. */
 .card.before-reveal {
   opacity: 0;
 }
 
+/* Style for .card.shown: animation. */
 .card.shown {
   animation: cardIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) backwards;
 }
 
+/* Animation steps called cardIn. */
 @keyframes cardIn {
   from {
     opacity: 0;
@@ -1791,6 +2021,7 @@ html[data-theme="light"] .price {
   }
 }
 
+/* Style for .icon-btn: smooth change. */
 .icon-btn {
   transition:
     transform 0.25s,
@@ -1799,10 +2030,12 @@ html[data-theme="light"] .price {
     background 0.25s;
 }
 
+/* Style for .icon-btn:hover: movement/size (when the mouse is over it). */
 .icon-btn:hover {
   transform: translateY(-3px) scale(1.08);
 }
 
+/* Style for .icon-btn:active: movement/size. */
 .icon-btn:active {
   transform: scale(0.9);
 }
@@ -1813,6 +2046,7 @@ html[data-theme="light"] .price {
   overflow: hidden;
 }
 
+/* Style for .btn::before: generated content, position, width, movement/size (decorative extra element). */
 .btn::before {
   content: "";
   position: absolute;
@@ -1830,15 +2064,18 @@ html[data-theme="light"] .price {
   pointer-events: none;
 }
 
+/* Style for .btn:hover::before: position, smooth change (when the mouse is over it). */
 .btn:hover::before {
   left: 130%;
   transition: left 0.7s ease;
 }
 
+/* Style for .btn:active: movement/size. */
 .btn:active {
   transform: translateY(0) scale(0.97);
 }
 
+/* Style for .ripple: position, width, height, outer spacing. */
 .ripple {
   position: absolute;
   width: 10px;
@@ -1850,6 +2087,7 @@ html[data-theme="light"] .price {
   animation: rip 0.65s ease-out forwards;
 }
 
+/* Animation steps called rip. */
 @keyframes rip {
   to {
     transform: scale(34);
@@ -1863,30 +2101,36 @@ html[data-theme="light"] .price {
   transition: width 0.9s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Style for .section-title.in::after: width (decorative extra element). */
 .section-title.in::after {
   width: 60px;
 }
 
+/* Style for .panel (and 1 more selector): rounded corners. */
 .panel,
 .cat {
   border-radius: 10px;
 }
 
+/* Style for .panel:hover (when the mouse is over it). */
 .panel:hover {
   border-color: rgba(198, 161, 91, 0.45);
 }
 
+/* Style for .cat i: smooth change. */
 .cat i {
   transition:
     transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1),
     text-shadow 0.4s;
 }
 
+/* Style for .cat:hover i: movement/size (when the mouse is over it). */
 .cat:hover i {
   transform: scale(1.25) rotate(-6deg);
   text-shadow: 0 0 18px rgba(198, 161, 91, 0.6);
 }
 
+/* Style for .hero h1 .gold: background, animation. */
 .hero h1 .gold {
   background: linear-gradient(
     100deg,
@@ -1901,6 +2145,7 @@ html[data-theme="light"] .price {
   animation: goldsheen 5s linear infinite;
 }
 
+/* Style for html[data-theme="light"] .hero h1 .gold (light mode). */
 html[data-theme="light"] .hero h1 .gold {
   background-image: linear-gradient(
     100deg,
@@ -1910,68 +2155,83 @@ html[data-theme="light"] .hero h1 .gold {
   );
 }
 
+/* Animation steps called goldsheen. */
 @keyframes goldsheen {
   to {
     background-position: -220% 0;
   }
 }
 
+/* Style for .hero img: rounded corners. */
 .hero img {
   border-radius: 10px;
 }
 
+/* Style for .stats b (and 1 more selector). */
 .stats b,
 .counts b {
   font-variant-numeric: tabular-nums;
 }
 
+/* Style for .counts .panel:hover (and 1 more selector): movement/size (when the mouse is over it). */
 .counts .panel:hover,
 .stats > div:hover {
   transform: translateY(-4px);
 }
 
+/* Style for table tr: smooth change. */
 table tr {
   transition: background 0.25s;
 }
 
+/* Style for table tbody tr:hover: background (when the mouse is over it). */
 table tbody tr:hover {
   background: rgba(198, 161, 91, 0.08);
 }
 
+/* Style for input (and 2 more selectors): rounded corners. */
 input,
 select,
 textarea {
   border-radius: 6px;
 }
 
+/* Style for ::-webkit-scrollbar: width. */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
+/* Style for ::-webkit-scrollbar-track: background. */
 ::-webkit-scrollbar-track {
   background: var(--black);
 }
 
+/* Style for ::-webkit-scrollbar-thumb: background, rounded corners, border. */
 ::-webkit-scrollbar-thumb {
   background: var(--gold);
   border-radius: 6px;
   border: 2px solid var(--black);
 }
 
+/* Rules that only apply when: (prefers-reduced-motion: reduce). */
 @media (prefers-reduced-motion: reduce) {
+  /* Style for .card (and 1 more selector): movement/size. */
   .card,
   .card:hover {
     transform: none;
   }
 
+  /* Style for .card.before-reveal: transparency. */
   .card.before-reveal {
     opacity: 1;
   }
 
+  /* Style for .hero h1 .gold: animation. */
   .hero h1 .gold {
     animation: none;
   }
 
+  /* Style for .dots-canvas: layout. */
   .dots-canvas {
     display: none;
   }

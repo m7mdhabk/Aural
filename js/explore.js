@@ -63,7 +63,7 @@ function sortCars(cars) {
 
 // Draw the cars on the page.
 function showCars() {
-  var cars = Cars.all().filter(carMatchesFilters);
+  var cars = Cars.forSale().filter(carMatchesFilters);
   sortCars(cars);
 
   // "5 cars found"
@@ -97,6 +97,7 @@ function resetFilters() {
   showCars();
 }
 
+// When the page is ready: show all cars and connect the search box, filters and sorting.
 document.addEventListener("DOMContentLoaded", function () {
   var grid = document.getElementById("carGrid");
   if (!grid) {

@@ -12,16 +12,19 @@
   --ease: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Style for *: outer spacing, inner spacing. */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* Style for html. */
 html {
   scroll-behavior: smooth;
 }
 
+/* Style for body: background, text color, font, line height. */
 body {
   background: var(--black);
   color: var(--silver);
@@ -33,10 +36,12 @@ body {
   flex-direction: column;
 }
 
+/* Style for main. */
 main {
   flex: 1;
 }
 
+/* Style for h1 (and 3 more selectors): font, text color, font weight, line height. */
 h1,
 h2,
 h3,
@@ -47,38 +52,46 @@ h4 {
   line-height: 1.2;
 }
 
+/* Style for a: text color. */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Style for img: max width, layout. */
 img {
   max-width: 100%;
   display: block;
 }
 
+/* Style for .container: width, outer spacing. */
 .container {
   width: min(1200px, 92%);
   margin: 0 auto;
 }
 
+/* Style for .section: inner spacing. */
 .section {
   padding: 90px 0;
 }
 
+/* Style for .section-title: text alignment. */
 .section-title {
   text-align: center;
   margin-bottom: 50px;
 }
 
+/* Style for .section-title h2: font size. */
 .section-title h2 {
   font-size: clamp(28px, 4vw, 42px);
 }
 
+/* Style for .section-title p. */
 .section-title p {
   margin-top: 10px;
 }
 
+/* Style for .section-title::after: generated content, layout, width, height (decorative extra element). */
 .section-title::after {
   content: "";
   display: block;
@@ -88,6 +101,7 @@ img {
   margin: 18px auto 0;
 }
 
+/* Style for .gold: text color. */
 .gold {
   color: var(--gold);
 }
@@ -102,6 +116,7 @@ img {
   border-bottom: 1px solid var(--line);
 }
 
+/* Style for .nav .container: layout, vertical alignment, horizontal alignment, height. */
 .nav .container {
   display: flex;
   align-items: center;
@@ -109,6 +124,7 @@ img {
   height: 74px;
 }
 
+/* Style for .logo: font, font size, letter spacing, text color. */
 .logo {
   font-family: "Playfair Display", serif;
   font-size: 26px;
@@ -116,10 +132,12 @@ img {
   color: var(--white);
 }
 
+/* Style for .logo span: text color. */
 .logo span {
   color: var(--gold);
 }
 
+/* Style for .nav-links: layout, spacing between items, vertical alignment. */
 .nav-links {
   display: flex;
   gap: 6px;
@@ -127,6 +145,7 @@ img {
   list-style: none;
 }
 
+/* Style for .nav-links a: inner spacing, font size, letter spacing, letter case. */
 .nav-links a {
   padding: 8px 14px;
   font-size: 13px;
@@ -139,12 +158,14 @@ img {
   align-items: center;
 }
 
+/* Style for .nav-links a:hover (and 1 more selector): text color (when the mouse is over it). */
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--gold);
   border-color: var(--gold);
 }
 
+/* Style for .badge: background, text color, rounded corners, font size. */
 .badge {
   background: var(--gold);
   color: var(--black);
@@ -154,6 +175,7 @@ img {
   font-weight: 600;
 }
 
+/* Style for .avatar: width, height, rounded corners, background. */
 .avatar {
   width: 30px;
   height: 30px;
@@ -167,6 +189,7 @@ img {
   font-size: 13px;
 }
 
+/* Style for .burger: layout, background, border, text color. */
 .burger {
   display: none;
   background: none;
@@ -194,6 +217,7 @@ img {
   border-radius: 2px;
 }
 
+/* Style for .btn:hover: background, text color, movement/size, shadow (when the mouse is over it). */
 .btn:hover {
   background: transparent;
   color: var(--gold);
@@ -201,32 +225,38 @@ img {
   box-shadow: 0 8px 24px rgba(198, 161, 91, 0.2);
 }
 
+/* Style for .btn.outline: background, text color. */
 .btn.outline {
   background: transparent;
   color: var(--gold);
 }
 
+/* Style for .btn.outline:hover: background, text color (when the mouse is over it). */
 .btn.outline:hover {
   background: var(--gold);
   color: var(--black);
 }
 
+/* Style for .btn.sm: inner spacing, font size. */
 .btn.sm {
   padding: 9px 16px;
   font-size: 12px;
 }
 
+/* Style for .btn.danger: text color, background. */
 .btn.danger {
   border-color: #c0392b;
   color: #e57368;
   background: transparent;
 }
 
+/* Style for .btn.danger:hover: background, text color (when the mouse is over it). */
 .btn.danger:hover {
   background: #c0392b;
   color: #fff;
 }
 
+/* Style for .btn.on: background, text color. */
 .btn.on {
   background: var(--white);
   border-color: var(--white);
@@ -240,10 +270,12 @@ img {
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
 }
 
+/* Style for .grid.two: grid columns. */
 .grid.two {
   grid-template-columns: repeat(2, 1fr);
 }
 
+/* Style for .card: background, border, rounded corners, overflow. */
 .card {
   background: var(--gray);
   border: 1px solid var(--line);
@@ -254,12 +286,14 @@ img {
   flex-direction: column;
 }
 
+/* Style for .card:hover: movement/size, shadow (when the mouse is over it). */
 .card:hover {
   transform: translateY(-6px);
   border-color: var(--gold);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
+/* Style for .card .img: overflow, position, background. */
 .card .img {
   overflow: hidden;
   aspect-ratio: 30/13;
@@ -267,6 +301,7 @@ img {
   background: #000;
 }
 
+/* Style for .card .img img: width, height, image fit, smooth change. */
 .card .img img {
   width: 100%;
   height: 100%;
@@ -274,10 +309,12 @@ img {
   transition: transform 0.6s;
 }
 
+/* Style for .card:hover .img img: movement/size (when the mouse is over it). */
 .card:hover .img img {
   transform: scale(1.07);
 }
 
+/* Style for .card .body: inner spacing, layout, flex direction, spacing between items. */
 .card .body {
   padding: 20px;
   display: flex;
@@ -286,16 +323,19 @@ img {
   flex: 1;
 }
 
+/* Style for .card h3: font size. */
 .card h3 {
   font-size: 20px;
 }
 
+/* Style for .price: text color, font size, font weight. */
 .price {
   color: var(--gold);
   font-size: 19px;
   font-weight: 600;
 }
 
+/* Style for .tag: position, background, text color, border. */
 .tag {
   position: absolute;
   top: 12px;
@@ -309,6 +349,7 @@ img {
   text-transform: uppercase;
 }
 
+/* Style for .specs: layout, spacing between items, font size, text color. */
 .specs {
   display: flex;
   flex-wrap: wrap;
@@ -317,11 +358,13 @@ img {
   color: var(--silver);
 }
 
+/* Style for .specs i: text color. */
 .specs i {
   color: var(--gold);
   margin-right: 5px;
 }
 
+/* Style for .actions: layout, spacing between items. */
 .actions {
   display: flex;
   gap: 8px;
@@ -330,6 +373,7 @@ img {
   padding-top: 8px;
 }
 
+/* Style for .icon-btn: width, height, border, background. */
 .icon-btn {
   width: 40px;
   height: 40px;
@@ -342,17 +386,20 @@ img {
   font-size: 15px;
 }
 
+/* Style for .icon-btn:hover (and 1 more selector): text color (when the mouse is over it). */
 .icon-btn:hover,
 .icon-btn.on {
   border-color: var(--gold);
   color: var(--gold);
 }
 
+/* Style for .icon-btn.on.fav: text color. */
 .icon-btn.on.fav {
   color: #e0605a;
   border-color: #e0605a;
 }
 
+/* Style for .match: position, background, text color, font weight. */
 .match {
   position: absolute;
   top: 12px;
@@ -365,6 +412,7 @@ img {
   font-size: 13px;
 }
 
+/* Style for .reason: font size, text color. */
 .reason {
   font-size: 13px;
   font-style: italic;
@@ -388,6 +436,7 @@ img {
     linear-gradient(120deg, #0b0b0c, #1c1d20);
 }
 
+/* Style for .hero .container: layout, grid columns, spacing between items, vertical alignment. */
 .hero .container {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -395,11 +444,13 @@ img {
   align-items: center;
 }
 
+/* Style for .hero h1: font size, outer spacing. */
 .hero h1 {
   font-size: clamp(38px, 6vw, 72px);
   margin: 14px 0 20px;
 }
 
+/* Style for .hero .eyebrow: text color, letter spacing, letter case, font size. */
 .hero .eyebrow {
   color: var(--gold);
   letter-spacing: 5px;
@@ -407,11 +458,13 @@ img {
   font-size: 12px;
 }
 
+/* Style for .hero p: max width. */
 .hero p {
   max-width: 480px;
   margin-bottom: 30px;
 }
 
+/* Style for .hero img: border, shadow, rounded corners, animation. */
 .hero img {
   border: 1px solid var(--line);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
@@ -419,6 +472,7 @@ img {
   animation: float 6s ease-in-out infinite;
 }
 
+/* Animation steps called float. */
 @keyframes float {
   50% {
     transform: translateY(-12px);
@@ -433,22 +487,26 @@ img {
   border-radius: 4px;
 }
 
+/* Style for .form-grid: layout, grid columns, spacing between items. */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 18px;
 }
 
+/* Style for .field: layout, flex direction, spacing between items. */
 .field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
+/* Style for .field.full. */
 .field.full {
   grid-column: 1/-1;
 }
 
+/* Style for label: font size, letter spacing, letter case, text color. */
 label {
   font-size: 12px;
   letter-spacing: 1px;
@@ -456,6 +514,7 @@ label {
   color: var(--silver);
 }
 
+/* Style for input (and 2 more selectors): background, border, text color, inner spacing. */
 input,
 select,
 textarea {
@@ -469,6 +528,7 @@ textarea {
   width: 100%;
 }
 
+/* Style for input:focus (and 2 more selectors): shadow (when selected). */
 input:focus,
 select:focus,
 textarea:focus {
@@ -477,34 +537,40 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.15);
 }
 
+/* Style for input.invalid (and 2 more selectors). */
 input.invalid,
 select.invalid,
 textarea.invalid {
   border-color: #c0392b;
 }
 
+/* Style for .err: text color, font size, min height. */
 .err {
   color: #e57368;
   font-size: 12px;
   min-height: 0;
 }
 
+/* Style for .check: flex direction, vertical alignment, spacing between items. */
 .check {
   flex-direction: row;
   align-items: center;
   gap: 10px;
 }
 
+/* Style for .check input: width. */
 .check input {
   width: auto;
 }
 
+/* Style for .cats: layout, grid columns, spacing between items. */
 .cats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
+/* Style for .cat: height, border, layout, flex direction. */
 .cat {
   height: 200px;
   border: 1px solid var(--line);
@@ -519,17 +585,20 @@ textarea.invalid {
   border-radius: 4px;
 }
 
+/* Style for .cat i: font size, text color. */
 .cat i {
   font-size: 34px;
   color: var(--gold);
 }
 
+/* Style for .cat:hover: movement/size, background (when the mouse is over it). */
 .cat:hover {
   border-color: var(--gold);
   transform: translateY(-6px);
   background: #2c2e32;
 }
 
+/* Style for .about: layout, grid columns, spacing between items, vertical alignment. */
 .about {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -537,6 +606,7 @@ textarea.invalid {
   align-items: center;
 }
 
+/* Style for .stats: layout, grid columns, spacing between items. */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -544,6 +614,7 @@ textarea.invalid {
   margin-top: 26px;
 }
 
+/* Style for .stats b: layout, font, font size, text color. */
 .stats b {
   display: block;
   font-family: "Playfair Display", serif;
@@ -557,10 +628,12 @@ textarea.invalid {
   text-align: center;
 }
 
+/* Style for .page-head h1: font size. */
 .page-head h1 {
   font-size: clamp(32px, 5vw, 50px);
 }
 
+/* Style for .toolbar: layout, grid columns, spacing between items. */
 .toolbar {
   display: grid;
   grid-template-columns: 2fr repeat(5, 1fr);
@@ -568,6 +641,7 @@ textarea.invalid {
   margin-bottom: 30px;
 }
 
+/* Style for .empty: text alignment, inner spacing, text color, border. */
 .empty {
   text-align: center;
   padding: 60px;
@@ -575,6 +649,7 @@ textarea.invalid {
   border: 1px dashed var(--line);
 }
 
+/* Style for .compare-bar: position, movement/size, background, border. */
 .compare-bar {
   position: fixed;
   bottom: 20px;
@@ -591,6 +666,7 @@ textarea.invalid {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
 }
 
+/* Style for .compare-bar.show: layout. */
 .compare-bar.show {
   display: flex;
 }
@@ -603,12 +679,14 @@ textarea.invalid {
   padding: 50px 0;
 }
 
+/* Style for .gallery .main: border, rounded corners, overflow. */
 .gallery .main {
   border: 1px solid var(--line);
   border-radius: 4px;
   overflow: hidden;
 }
 
+/* Style for .thumbs: layout, grid columns, spacing between items. */
 .thumbs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -616,6 +694,7 @@ textarea.invalid {
   margin-top: 10px;
 }
 
+/* Style for .thumbs img: mouse cursor, border, rounded corners, transparency. */
 .thumbs img {
   cursor: pointer;
   border: 2px solid transparent;
@@ -624,12 +703,14 @@ textarea.invalid {
   transition: var(--ease);
 }
 
+/* Style for .thumbs img.on (and 1 more selector): transparency. */
 .thumbs img.on,
 .thumbs img:hover {
   border-color: var(--gold);
   opacity: 1;
 }
 
+/* Style for .spec-table: layout, grid columns, spacing between items, background. */
 .spec-table {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -639,11 +720,13 @@ textarea.invalid {
   border: 1px solid var(--line);
 }
 
+/* Style for .spec-table div: background, inner spacing. */
 .spec-table div {
   background: var(--gray);
   padding: 12px 16px;
 }
 
+/* Style for .spec-table small: layout, text color, font size, letter spacing. */
 .spec-table small {
   display: block;
   color: var(--silver);
@@ -652,11 +735,13 @@ textarea.invalid {
   text-transform: uppercase;
 }
 
+/* Style for .spec-table b: text color, font weight. */
 .spec-table b {
   color: var(--white);
   font-weight: 500;
 }
 
+/* Style for .feat: layout, grid columns, spacing between items. */
 .feat {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -664,10 +749,12 @@ textarea.invalid {
   margin-bottom: 22px;
 }
 
+/* Style for .feat ul. */
 .feat ul {
   list-style: none;
 }
 
+/* Style for .feat li::before: generated content, font, font weight, text color (decorative extra element). */
 .feat li::before {
   content: "\f00c";
   font-family: "Font Awesome 6 Free";
@@ -677,6 +764,7 @@ textarea.invalid {
   font-size: 11px;
 }
 
+/* Style for .feat h4: font size. */
 .feat h4 {
   margin-bottom: 8px;
   font-size: 17px;
@@ -688,12 +776,14 @@ textarea.invalid {
   border: 1px solid var(--line);
 }
 
+/* Style for table: width. */
 table {
   width: 100%;
   border-collapse: collapse;
   min-width: 640px;
 }
 
+/* Style for th (and 1 more selector): inner spacing, text alignment. */
 th,
 td {
   padding: 14px 18px;
@@ -702,12 +792,14 @@ td {
   vertical-align: top;
 }
 
+/* Style for th: background, text color, font weight. */
 th {
   background: var(--gray);
   color: var(--white);
   font-weight: 500;
 }
 
+/* Style for td:first-child: text color, font size, letter spacing, letter case. */
 td:first-child {
   color: var(--silver);
   font-size: 12px;
@@ -717,16 +809,19 @@ td:first-child {
   width: 170px;
 }
 
+/* Style for td.best: text color, font weight, background. */
 td.best {
   color: var(--gold);
   font-weight: 600;
   background: rgba(198, 161, 91, 0.08);
 }
 
+/* Style for td.best::after: generated content (decorative extra element). */
 td.best::after {
   content: " ★";
 }
 
+/* Style for .compare-cell img: rounded corners. */
 .compare-cell img {
   border-radius: 3px;
   margin-bottom: 8px;
@@ -740,12 +835,14 @@ td.best::after {
   padding: 60px 0;
 }
 
+/* Style for .auth form: layout, flex direction, spacing between items. */
 .auth form {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+/* Style for .msg: inner spacing, rounded corners, font size, layout. */
 .msg {
   padding: 12px 16px;
   border-radius: 2px;
@@ -753,6 +850,7 @@ td.best::after {
   display: none;
 }
 
+/* Style for .msg.ok: layout, background, border, text color. */
 .msg.ok {
   display: block;
   background: rgba(46, 160, 67, 0.15);
@@ -760,6 +858,7 @@ td.best::after {
   color: #7ee787;
 }
 
+/* Style for .msg.bad: layout, background, border, text color. */
 .msg.bad {
   display: block;
   background: rgba(192, 57, 43, 0.15);
@@ -767,12 +866,14 @@ td.best::after {
   color: #e57368;
 }
 
+/* Style for .total: font size, text color, font. */
 .total {
   font-size: 22px;
   color: var(--gold);
   font-family: "Playfair Display", serif;
 }
 
+/* Style for .preview: border, layout. */
 .preview {
   max-height: 180px;
   border: 1px solid var(--line);
@@ -789,6 +890,7 @@ td.best::after {
   flex-wrap: wrap;
 }
 
+/* Style for .tab: background, border, text color, inner spacing. */
 .tab {
   background: none;
   border: none;
@@ -802,32 +904,38 @@ td.best::after {
   border-bottom: 2px solid transparent;
 }
 
+/* Style for .tab.on (and 1 more selector): text color. */
 .tab.on,
 .tab:hover {
   color: var(--gold);
   border-color: var(--gold);
 }
 
+/* Style for .pane: layout. */
 .pane {
   display: none;
 }
 
+/* Style for .pane.on: layout. */
 .pane.on {
   display: block;
 }
 
+/* Style for .who: layout, vertical alignment, spacing between items. */
 .who {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
+/* Style for .who .avatar: width, height, font size. */
 .who .avatar {
   width: 74px;
   height: 74px;
   font-size: 30px;
 }
 
+/* Style for .counts: layout, grid columns, spacing between items, outer spacing. */
 .counts {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -835,11 +943,13 @@ td.best::after {
   margin: 26px 0;
 }
 
+/* Style for .counts .panel: text alignment, inner spacing. */
 .counts .panel {
   text-align: center;
   padding: 22px;
 }
 
+/* Style for .counts b: font, font size, text color, layout. */
 .counts b {
   font-family: "Playfair Display", serif;
   font-size: 34px;
@@ -847,6 +957,7 @@ td.best::after {
   display: block;
 }
 
+/* Style for .list: layout, flex direction, spacing between items. */
 .list {
   list-style: none;
   display: flex;
@@ -854,6 +965,7 @@ td.best::after {
   gap: 10px;
 }
 
+/* Style for .list li: background, border, inner spacing, layout. */
 .list li {
   background: var(--gray);
   border: 1px solid var(--line);
@@ -879,6 +991,7 @@ td.best::after {
   animation: in 0.3s;
 }
 
+/* Animation steps called in. */
 @keyframes in {
   from {
     opacity: 0;
@@ -886,6 +999,7 @@ td.best::after {
   }
 }
 
+/* Style for footer: inner spacing, text alignment, font size. */
 footer {
   border-top: 1px solid var(--line);
   padding: 40px 0;
@@ -894,6 +1008,7 @@ footer {
   margin-top: 40px;
 }
 
+/* Style for footer .logo: font size, layout. */
 footer .logo {
   font-size: 20px;
   display: block;
@@ -913,6 +1028,7 @@ footer .logo {
   text-align: center;
 }
 
+/* Style for .intro .car: position, width, movement/size, animation. */
 .intro .car {
   position: absolute;
   bottom: 6%;
@@ -922,16 +1038,19 @@ footer .logo {
   animation: drive 3.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s forwards;
 }
 
+/* Animation steps called drive. */
 @keyframes drive {
   to {
     transform: translateX(-50%);
   }
 }
 
+/* Style for .intro .car img: visual filter. */
 .intro .car img {
   filter: drop-shadow(0 0 40px rgba(198, 161, 91, 0.4));
 }
 
+/* Style for .beam: position, width, height, background. */
 .beam {
   position: absolute;
   bottom: 18%;
@@ -945,12 +1064,14 @@ footer .logo {
   transform: translateX(120px);
 }
 
+/* Animation steps called beam. */
 @keyframes beam {
   to {
     opacity: 1;
   }
 }
 
+/* Style for .smoke i: position, width, height, rounded corners. */
 .smoke i {
   position: absolute;
   bottom: 4%;
@@ -967,6 +1088,7 @@ footer .logo {
   animation: smoke 6s ease-out infinite;
 }
 
+/* Animation steps called smoke. */
 @keyframes smoke {
   0% {
     opacity: 0;
@@ -983,6 +1105,7 @@ footer .logo {
   }
 }
 
+/* Style for .intro-logo: font, font size, letter spacing, text color. */
 .intro-logo {
   font-family: "Playfair Display", serif;
   font-size: clamp(48px, 11vw, 120px);
@@ -993,10 +1116,12 @@ footer .logo {
   margin-top: -26vh;
 }
 
+/* Style for .intro-logo span: text color. */
 .intro-logo span {
   color: var(--gold);
 }
 
+/* Style for .intro-tag: text color, letter spacing, letter case, font size. */
 .intro-tag {
   color: var(--gold);
   letter-spacing: 6px;
@@ -1007,6 +1132,7 @@ footer .logo {
   margin-top: 10px;
 }
 
+/* Style for .intro-btns: position, layout, spacing between items, transparency. */
 .intro-btns {
   position: relative;
   display: flex;
@@ -1019,12 +1145,14 @@ footer .logo {
   justify-content: center;
 }
 
+/* Animation steps called fade. */
 @keyframes fade {
   to {
     opacity: 1;
   }
 }
 
+/* Style for .sound: position, stacking order. */
 .sound {
   position: absolute;
   top: 20px;
@@ -1032,7 +1160,9 @@ footer .logo {
   z-index: 3;
 }
 
+/* Rules that only apply when: (max-width: 960px). */
 @media (max-width: 960px) {
+  /* Style for .hero .container (and 3 more selectors): grid columns. */
   .hero .container,
   .about,
   .details,
@@ -1040,25 +1170,31 @@ footer .logo {
     grid-template-columns: 1fr;
   }
 
+  /* Style for .cats (and 1 more selector): grid columns. */
   .cats,
   .counts {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Style for .toolbar: grid columns. */
   .toolbar {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* Style for .toolbar .field:first-child. */
   .toolbar .field:first-child {
     grid-column: 1/-1;
   }
 }
 
+/* Rules that only apply when: (max-width: 820px). */
 @media (max-width: 820px) {
+  /* Style for .burger: layout. */
   .burger {
     display: block;
   }
 
+  /* Style for .nav-links: layout, position, background, flex direction. */
   .nav-links {
     display: none;
     position: absolute;
@@ -1071,26 +1207,32 @@ footer .logo {
     border-bottom: 1px solid var(--line);
   }
 
+  /* Style for .nav-links.open: layout. */
   .nav-links.open {
     display: flex;
   }
 }
 
+/* Rules that only apply when: (max-width: 560px). */
 @media (max-width: 560px) {
+  /* Style for .section: inner spacing. */
   .section {
     padding: 60px 0;
   }
 
+  /* Style for .grid.two (and 2 more selectors): grid columns. */
   .grid.two,
   .feat,
   .spec-table {
     grid-template-columns: 1fr;
   }
 
+  /* Style for .stats: grid columns. */
   .stats {
     grid-template-columns: 1fr 1fr 1fr;
   }
 
+  /* Style for .panel: inner spacing. */
   .panel {
     padding: 20px;
   }
@@ -1104,6 +1246,7 @@ footer .logo {
   opacity: 0.8;
 }
 
+/* Style for .sale-badge: background, text color, font size, font weight. */
 .sale-badge {
   background: var(--gold);
   color: #111214 !important;
@@ -1117,6 +1260,7 @@ footer .logo {
   vertical-align: middle;
 }
 
+/* Style for .offer-box: layout, grid columns, spacing between items, vertical alignment. */
 .offer-box {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -1128,6 +1272,7 @@ footer .logo {
   overflow: hidden;
 }
 
+/* Style for .offer-image: width, height, image fit, layout. */
 .offer-image {
   width: 100%;
   height: 100%;
@@ -1135,20 +1280,24 @@ footer .logo {
   display: block;
 }
 
+/* Style for .offer-text: inner spacing. */
 .offer-text {
   padding: 30px 30px 30px 0;
 }
 
+/* Style for .offer-text h2: font size, outer spacing. */
 .offer-text h2 {
   font-size: 30px;
   margin: 10px 0;
 }
 
+/* Style for .offer-price: font size. */
 .offer-price {
   font-size: 22px;
   margin-bottom: 20px;
 }
 
+/* Style for .new-price: text color, font, font size, font weight. */
 .new-price {
   color: var(--gold);
   font-family: "Playfair Display", serif;
@@ -1156,12 +1305,14 @@ footer .logo {
   font-weight: 600;
 }
 
+/* Style for .countdown: layout, spacing between items. */
 .countdown {
   display: flex;
   gap: 12px;
   margin-bottom: 24px;
 }
 
+/* Style for .countdown div: text alignment, inner spacing, border, rounded corners. */
 .countdown div {
   min-width: 72px;
   text-align: center;
@@ -1173,6 +1324,7 @@ footer .logo {
   letter-spacing: 1px;
 }
 
+/* Style for .countdown b: layout, font, font size, text color. */
 .countdown b {
   display: block;
   font-family: "Playfair Display", serif;
@@ -1181,12 +1333,14 @@ footer .logo {
   letter-spacing: 0;
 }
 
+/* Style for .stats-band: inner spacing. */
 .stats-band {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 34px 0;
 }
 
+/* Style for .stats-band .container: layout, grid columns, spacing between items, text alignment. */
 .stats-band .container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1194,6 +1348,7 @@ footer .logo {
   text-align: center;
 }
 
+/* Style for .stats-band b: layout, font, font size, text color. */
 .stats-band b {
   display: block;
   font-family: "Playfair Display", serif;
@@ -1201,6 +1356,7 @@ footer .logo {
   color: var(--gold);
 }
 
+/* Style for .brands-strip: layout, horizontal alignment, spacing between items. */
 .brands-strip {
   display: flex;
   flex-wrap: wrap;
@@ -1208,6 +1364,7 @@ footer .logo {
   gap: 12px;
 }
 
+/* Style for .brands-strip a: inner spacing, border, rounded corners, letter spacing. */
 .brands-strip a {
   padding: 10px 22px;
   border: 1px solid var(--line);
@@ -1216,15 +1373,18 @@ footer .logo {
   transition: var(--ease);
 }
 
+/* Style for .brands-strip a:hover: text color (when the mouse is over it). */
 .brands-strip a:hover {
   border-color: var(--gold);
   color: var(--gold);
 }
 
+/* Style for .testimonials: grid columns. */
 .testimonials {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
+/* Style for .quote: outer spacing, inner spacing, background, border. */
 .quote {
   margin: 0;
   padding: 26px;
@@ -1233,24 +1393,30 @@ footer .logo {
   border-radius: 4px;
 }
 
+/* Style for .quote p. */
 .quote p {
   font-style: italic;
   margin-bottom: 14px;
 }
 
+/* Style for .quote cite: text color. */
 .quote cite {
   color: var(--gold);
   font-style: normal;
 }
 
+/* Rules that only apply when: (max-width: 800px). */
 @media (max-width: 800px) {
+  /* Style for .offer-box: grid columns, spacing between items. */
   .offer-box {
     grid-template-columns: 1fr;
     gap: 0;
   }
+  /* Style for .offer-text: inner spacing. */
   .offer-text {
     padding: 24px;
   }
+  /* Style for .stats-band .container: grid columns. */
   .stats-band .container {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1263,6 +1429,7 @@ footer .logo {
   gap: 18px;
 }
 
+/* Style for .perk: text alignment, inner spacing, background, border. */
 .perk {
   text-align: center;
   padding: 26px 20px;
@@ -1272,39 +1439,46 @@ footer .logo {
   transition: var(--ease);
 }
 
+/* Style for .perk:hover: movement/size (when the mouse is over it). */
 .perk:hover {
   border-color: var(--gold);
   transform: translateY(-4px);
 }
 
+/* Style for .perk i: font size, text color. */
 .perk i {
   font-size: 26px;
   color: var(--gold);
   margin-bottom: 14px;
 }
 
+/* Style for .perk h3: font size. */
 .perk h3 {
   font-size: 18px;
   margin-bottom: 8px;
 }
 
+/* Style for .perk p (and 1 more selector): font size, text color. */
 .perk p,
 .step p {
   font-size: 14px;
   color: var(--silver);
 }
 
+/* Style for .steps: layout, grid columns, spacing between items. */
 .steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 18px;
 }
 
+/* Style for .step: inner spacing. */
 .step {
   padding: 24px;
   border-left: 2px solid var(--gold);
 }
 
+/* Style for .step-number: layout, font, font size, text color. */
 .step-number {
   display: block;
   font-family: "Playfair Display", serif;
@@ -1312,26 +1486,31 @@ footer .logo {
   color: var(--gold);
 }
 
+/* Style for .step h3: font size, outer spacing. */
 .step h3 {
   font-size: 18px;
   margin: 6px 0;
 }
 
+/* Style for .narrow: max width. */
 .narrow {
   max-width: 800px;
 }
 
+/* Style for .faq-item: inner spacing. */
 .faq-item {
   border-bottom: 1px solid var(--line);
   padding: 16px 0;
 }
 
+/* Style for .faq-item summary: mouse cursor, font weight. */
 .faq-item summary {
   cursor: pointer;
   font-weight: 500;
   list-style: none;
 }
 
+/* Style for .faq-item summary::after: generated content, text color, font size (decorative extra element). */
 .faq-item summary::after {
   content: "+";
   float: right;
@@ -1339,15 +1518,18 @@ footer .logo {
   font-size: 20px;
 }
 
+/* Style for .faq-item[open] summary::after: generated content (decorative extra element). */
 .faq-item[open] summary::after {
   content: "-";
 }
 
+/* Style for .faq-item p: text color. */
 .faq-item p {
   margin-top: 10px;
   color: var(--silver);
 }
 
+/* Style for .finance .total: font size. */
 .finance .total {
   font-size: 22px;
 }
@@ -1357,6 +1539,7 @@ footer .logo {
   animation: numberFlip 0.3s ease-out;
 }
 
+/* Animation steps called numberFlip. */
 @keyframes numberFlip {
   0% { transform: translateY(-30%); opacity: 0.35; }
   100% { transform: translateY(0); opacity: 1; }
@@ -1367,22 +1550,26 @@ footer .logo {
   overflow: hidden;
 }
 
+/* Style for .stats-band .container: layout, max width, inner spacing. */
 .stats-band .container {
   display: block;
   max-width: none;
   padding: 0;
 }
 
+/* Style for .stats-track: layout, width, animation. */
 .stats-track {
   display: flex;
   width: max-content;
   animation: statsMove 30s linear infinite;
 }
 
+/* Style for .stats-track:hover (when the mouse is over it). */
 .stats-track:hover {
   animation-play-state: paused;
 }
 
+/* Style for .stats-track div: width, text alignment. */
 .stats-track div {
   width: 280px;
   flex-shrink: 0;
@@ -1395,7 +1582,9 @@ footer .logo {
   100% { transform: translateX(-50%); }
 }
 
+/* Rules that only apply when: (max-width: 800px). */
 @media (max-width: 800px) {
+  /* Style for .stats-track div: width. */
   .stats-track div {
     width: 200px;
   }

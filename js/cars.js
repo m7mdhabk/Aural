@@ -4,9 +4,29 @@
 
 var Cars = {};
 
-// Cars that users listed for sale on the Sell page.
+// Cars that users listed on the Sell page (for sale, for rent, or both). The data layer is store.js.
 Cars.listings = function () {
-  return AUREL.read("aurel_listings", []);
+  return Store.getListings();
+};
+
+// Is this car for sale? Built-in cars and listings with mode "sale" or "both" are.
+Cars.isForSale = function (car) {
+  return car.mode !== "rent";
+};
+
+// Can this car be rented? It needs a price per day, and a listing must not be "sale" only.
+Cars.isForRent = function (car) {
+  return car.rent > 0 && car.mode !== "sale";
+};
+
+// Cars shown on Explore (for sale) and on Rent (for rent). Listings from the Sell page appear on both.
+Cars.forSale = function () {
+  return Cars.all().filter(Cars.isForSale);
+};
+
+// Cars that can be rented (they have a price per day).
+Cars.forRent = function () {
+  return Cars.all().filter(Cars.isForRent);
 };
 
 // Every car: the built-in cars (CARS) plus the users' listings.
@@ -37,6 +57,11 @@ function cardImage(car, options) {
   var tagText = AUREL.esc(car.type);
   if (car.owner) {
     tagText = "Listed for sale";
+    if (car.mode === "rent") {
+      tagText = "Listed for rent";
+    } else if (car.mode === "both") {
+      tagText = "Sale or rent";
+    }
   }
 
   return (
@@ -82,16 +107,26 @@ function cardIconButtons(car) {
   }
 
   var compareClass = "";
+  var compareTitle = "Add to Compare";
   if (Cmp.has(car.id)) {
     compareClass = "on";
+    compareTitle = "Remove from Compare";
   }
 
   return (
     '<button class="icon-btn fav ' + favClass + '" data-fav="' + car.id + '" title="Add to Favorites">' +
     '<i class="fa-' + heartStyle + ' fa-heart"></i></button>' +
-    '<button class="icon-btn ' + compareClass + '" data-cmp="' + car.id + '" title="Add to Compare">' +
+    '<button class="icon-btn ' + compareClass + '" data-cmp="' + car.id + '" title="' + compareTitle + '">' +
     '<i class="fa-solid fa-scale-balanced"></i></button>'
   );
+}
+
+// The price on a card. A car that is only for rent shows its price per day.
+function cardPrice(car) {
+  if (car.mode === "rent") {
+    return AUREL.money(car.rent) + ' <small class="per-day">/ day</small>';
+  }
+  return priceHtml(car);
 }
 
 // Builds the HTML of one car card.
@@ -119,7 +154,7 @@ Cars.card = function (car, options) {
     cardImage(car, options) +
     '<div class="body">' +
     "<h3>" + AUREL.esc(car.brand + " " + car.model) + "</h3>" +
-    '<div class="price">' + priceHtml(car) + "</div>" +
+    '<div class="price">' + cardPrice(car) + "</div>" +
     reasonHtml +
     specsHtml +
     '<div class="actions">' +
@@ -145,7 +180,7 @@ Cars.bind = function (container, rerender) {
       }
     }
     if (compareButton) {
-      Cmp.add(compareButton.dataset.cmp);
+      Cmp.toggle(compareButton.dataset.cmp);
       if (rerender) {
         rerender();
       }
@@ -158,6 +193,7 @@ Cars.bind = function (container, rerender) {
 // The six cars shown under "Featured" (by id).
 var FEATURED_IDS = ["2", "3", "8", "11", "4", "1"];
 
+// Draw the featured cars (the first cars of the collection) on the home page.
 function showFeaturedCars(container) {
   var html = "";
   for (var i = 0; i < CARS.length; i++) {
@@ -168,6 +204,7 @@ function showFeaturedCars(container) {
   container.innerHTML = html;
 }
 
+// Draw the category tiles (SUV, Sports, Sedan...) on the home page.
 function showCategories(container) {
   var categories = ["SUV", "Sedan", "Coupe", "Sports"];
   var icons = {
@@ -176,7 +213,7 @@ function showCategories(container) {
     Coupe: "fa-car-rear",
     Sports: "fa-flag-checkered"
   };
-  var allCars = Cars.all();
+  var allCars = Cars.forSale();
   var html = "";
 
   for (var i = 0; i < categories.length; i++) {
@@ -200,6 +237,7 @@ function showCategories(container) {
   container.innerHTML = html;
 }
 
+// When the page is ready: fill the featured cars and the categories if their boxes exist on this page.
 document.addEventListener("DOMContentLoaded", function () {
   var featured = document.getElementById("featured");
   if (featured) {

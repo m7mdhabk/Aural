@@ -4,32 +4,48 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sell | AUREL</title>
+    <!-- Fonts (Google Fonts) and icons (Font Awesome), loaded from the internet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- theme.js runs first in the head, so the saved dark or light mode is applied before the page shows -->
     <script src="js/theme.js"></script>
+    <!-- Style files. The order matters: later files change the earlier ones (style.css is the base, extras.css is last) -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/refine.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/pro.css" />
+    <link rel="stylesheet" href="css/extras.css" />
   </head>
   <body>
+    <!-- Navbar: empty here, js/main.js draws it (logo, links, login button, theme and music buttons) -->
     <header id="nav"></header>
+    <!-- Main content of this page -->
     <main>
+      <!-- Hero banner: Sell Your Car (class "page-hero hero-sell") -->
       <section class="page-hero hero-sell">
         <div class="container">
           <span class="eyebrow">Sell with AUREL</span>
           <h1>Sell Your <span class="gold">Car</span></h1>
-          <p>List your car in a few minutes and reach buyers who care about the details.</p>
+          <p>List your car for sale, for rent, or both. It takes a few minutes and reaches people who care about the details.</p>
         </div>
       </section>
       <div class="container">
+        <!-- Form "sellForm". Its code is in the page script at the bottom -->
         <form class="panel" id="sellForm" novalidate>
           <div class="form-grid">
+            <div class="field full">
+              <label>What do you want to do with your car?</label>
+              <div class="mode-choice" id="modeChoice">
+                <label class="mode-option"><input type="radio" name="mode" value="sale" checked /><span><i class="fa-solid fa-tag"></i> Sell it</span></label>
+                <label class="mode-option"><input type="radio" name="mode" value="rent" /><span><i class="fa-solid fa-key"></i> Rent it out</span></label>
+                <label class="mode-option"><input type="radio" name="mode" value="both" /><span><i class="fa-solid fa-repeat"></i> Both</span></label>
+              </div>
+            </div>
             <div class="field"><label>Brand</label><input name="brand" /></div>
             <div class="field"><label>Model</label><input name="model" /></div>
             <div class="field">
@@ -65,8 +81,19 @@
                 <option>Electric</option>
               </select>
             </div>
-            <div class="field">
+            <div class="field sale-field">
               <label>Selling Price (USD)</label><input name="price" type="number" min="1" />
+              <!-- Box "sellFeeHint": what the seller receives after the 1% fee (filled by sell.js) -->
+              <small class="fee-hint" id="sellFeeHint"></small>
+            </div>
+            <div class="field rent-field">
+              <label>Rent Price per Day (USD)</label><input name="rentPrice" type="number" min="1" />
+            </div>
+            <div class="field rent-field">
+              <label>Available From</label><input name="availFrom" type="date" />
+            </div>
+            <div class="field rent-field">
+              <label>Available Until</label><input name="availTo" type="date" />
             </div>
             <div class="field">
               <label>Condition</label
@@ -76,21 +103,6 @@
                 <option>Excellent</option>
                 <option>Good</option>
                 <option>Fair</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Color</label
-              ><select name="color">
-                <option value="">Choose...</option>
-                <option>Obsidian Black</option>
-                <option>Pearl White</option>
-                <option>Silver</option>
-                <option>Graphite Grey</option>
-                <option>Midnight Blue</option>
-                <option>Racing Red</option>
-                <option>British Green</option>
-                <option>Champagne Gold</option>
-                <option>Other</option>
               </select>
             </div>
             <div class="field"><label>Engine</label><input name="engine" placeholder="e.g. 4.0L V8 twin-turbo" /></div>
@@ -123,6 +135,7 @@
             <div class="field full"><label>Description</label><textarea name="desc" rows="4"></textarea></div>
             <div class="field">
               <label>Upload Car Photos (up to 4)</label><input name="image" type="file" accept="image/*" multiple />
+              <!-- Box "previews" (filled or changed by JavaScript) -->
               <div class="previews" id="previews"></div>
             </div>
             <div class="field"><label>Seller Name</label><input name="seller" /></div>
@@ -141,9 +154,11 @@
             <label class="check"><input type="checkbox" name="agree" /> I have read and agree to the seller rules.</label>
           </div>
           <div class="sell-submit"><button class="btn" type="submit">Submit Listing</button></div>
+          <!-- Box "sellMsg" (filled or changed by JavaScript) -->
           <div class="msg" id="sellMsg"></div>
         </form>
       </div>
+      <!-- Section: Why Sell With AUREL (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
@@ -158,6 +173,7 @@
           </div>
         </div>
       </section>
+      <!-- Section: Tips for a Great Listing (class "section section-alt") -->
       <section class="section section-alt">
         <div class="container">
           <div class="section-title">
@@ -171,27 +187,50 @@
           </div>
         </div>
       </section>
+      <!-- Section: Seller Questions (class "section") -->
       <section class="section">
         <div class="container narrow">
           <div class="section-title"><span class="eyebrow">FAQ</span><h2>Seller Questions</h2><p>Clear answers to the questions we hear most</p></div>
+          <details class="faq-item"><summary>Can I list my car for rent instead of sale?</summary><p>Yes. Choose Sell, Rent or Both at the top of the form. For rent you set a daily price and the dates the car is available.</p></details>
+          <details class="faq-item"><summary>Where will my listing appear?</summary><p>On Explore if it is for sale and on Rent if it is for rent. Cars listed for both appear on both.</p></details>
           <details class="faq-item"><summary>How do I change the price later?</summary><p>Open Profile, My Listings and press Edit price.</p></details>
+          <details class="faq-item"><summary>How do I know someone wants my car?</summary><p>You get a notification (the bell in the menu). Open Profile, Requests to accept or reject it.</p></details>
           <details class="faq-item"><summary>Who sees my phone number?</summary><p>It is saved with your listing so interested buyers can reach you. You can delete the listing at any time from your Profile.</p></details>
         </div>
       </section>
     </main>
+    <!-- Footer: empty here, js/main.js draws it -->
     <footer id="foot"></footer>
+    <!-- Scripts. The order matters: shared files first (data, helpers, effects), then the script of this page -->
+    <!-- cars-data.js: the list of cars -->
     <script src="js/cars-data.js"></script>
+    <!-- offer.js: the 50% offer box with the countdown -->
     <script src="js/offer.js"></script>
+    <!-- main.js: shared helpers: saved data, login session, toast messages, navbar, footer -->
     <script src="js/main.js"></script>
+    <!-- store.js: saved data (listings, requests) in LocalStorage -->
+    <script src="js/store.js"></script>
+    <!-- auth.js: login and sign up helpers -->
     <script src="js/auth.js"></script>
+    <!-- favorites.js: the heart (favorite) button -->
     <script src="js/favorites.js"></script>
+    <!-- compare.js: the compare list and the compare table -->
     <script src="js/compare.js"></script>
+    <!-- cars.js: finding cars, the car card, featured cars, categories -->
     <script src="js/cars.js"></script>
-    <script src="js/colors.js"></script>
+    <!-- sell.js: the sell form and photo preview -->
     <script src="js/sell.js"></script>
+    <!-- fx.js: scroll reveal and the page fade -->
     <script src="js/fx.js"></script>
+    <!-- music.js: background music and the navbar music button -->
     <script src="js/music.js"></script>
+    <!-- particles.js: floating gold dots -->
     <script src="js/particles.js"></script>
+    <!-- polish.js: card tilt, counters, button ripple, scroll bar -->
     <script src="js/polish.js"></script>
+    <!-- notifications.js: the notification bell in the navbar (logged in users only) -->
+    <script src="js/notifications.js"></script>
+    <!-- extras.js: back to top button and recently viewed cars -->
+    <script src="js/extras.js"></script>
   </body>
 </html>

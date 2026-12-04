@@ -78,6 +78,43 @@ function onImageChosen() {
   });
 }
 
+// "sale", "rent" or "both" (the choice at the top of the form)
+function chosenMode() {
+  return sellForm.mode.value;
+}
+
+// Show the price fields that fit the choice: sale price for "sale" and "both", rent fields for "rent" and "both".
+function showFieldsForMode() {
+  var mode = chosenMode();
+  var saleFields = sellForm.querySelectorAll(".sale-field");
+  var rentFields = sellForm.querySelectorAll(".rent-field");
+  for (var i = 0; i < saleFields.length; i++) {
+    saleFields[i].style.display = mode === "rent" ? "none" : "";
+  }
+  for (var j = 0; j < rentFields.length; j++) {
+    rentFields[j].style.display = mode === "sale" ? "none" : "";
+  }
+}
+
+// Show what the seller receives after the 1% AUREL fee, under the selling price.
+function updateFeeHint() {
+  var hint = document.getElementById("sellFeeHint");
+  if (!hint) {
+    return;
+  }
+  var price = +sellForm.price.value;
+  if (chosenMode() === "rent") {
+    hint.innerHTML = "Renting through AUREL has no fee.";
+    return;
+  }
+  if (!(price > 0)) {
+    hint.innerHTML = "";
+    return;
+  }
+  hint.innerHTML = "You receive <b>" + AUREL.money(AUREL.sellerNet(price)) + "</b> after the 1% AUREL fee (" +
+    AUREL.money(AUREL.feeOn(price)) + ").";
+}
+
 // Check every field. Returns true when all are fine.
 function sellFormIsValid() {
   var form = sellForm;
@@ -98,13 +135,16 @@ function sellFormIsValid() {
   check(form.mileage, form.mileage.value === "" || +form.mileage.value < 0, "Enter the mileage in km.");
   check(form.trans, !form.trans.value, "Choose a transmission.");
   check(form.fuel, !form.fuel.value, "Choose a fuel type.");
-  check(form.price, !(+form.price.value > 0), "Enter a price above 0.");
+  var mode = chosenMode();
+  check(form.price, mode !== "rent" && !(+form.price.value > 0), "Enter a price above 0.");
+  check(form.rentPrice, mode !== "sale" && !(+form.rentPrice.value > 0), "Enter the price per day.");
+  var datesAreWrong = form.availFrom.value && form.availTo.value && form.availTo.value < form.availFrom.value;
+  check(form.availTo, mode !== "sale" && datesAreWrong, "The end date cannot be before the start date.");
   check(form.desc, form.desc.value.trim().length < 15, "Write at least 15 characters.");
   check(form.seller, form.seller.value.trim().length < 3, "Enter your name.");
   check(form.email, !EMAIL_PATTERN.test(form.email.value), "Enter a valid email.");
   check(form.phone, !PHONE_PATTERN.test(form.phone.value.trim()), "Enter a valid phone number.");
   check(form.condition, !form.condition.value, "Choose the condition.");
-  check(form.color, !form.color.value, "Choose the color.");
   check(form.city, form.city.value.trim().length < 2, "Enter the city.");
   check(form.hp, form.hp.value !== "" && +form.hp.value < 0, "Horsepower cannot be negative.");
   check(form.image, images.length === 0, "Upload at least one car photo.");
@@ -123,14 +163,6 @@ function buildListing() {
     return item.trim();
   }).filter(Boolean);
 
-  // Color: the hex code comes from the color list when the name is there
-  var colorCode = "#888888";
-  for (var i = 0; i < COLOR_CHOICES.length; i++) {
-    if (COLOR_CHOICES[i].name === form.color.value) {
-      colorCode = COLOR_CHOICES[i].hex;
-    }
-  }
-
   return {
     id: "L" + Date.now(),
     owner: AUREL.user().email,
@@ -138,8 +170,11 @@ function buildListing() {
     model: form.model.value.trim(),
     year: +form.year.value,
     type: form.category.value,
-    price: +form.price.value,
-    rent: 0,
+    mode: chosenMode(),
+    price: chosenMode() === "rent" ? 0 : +form.price.value,
+    rent: chosenMode() === "sale" ? 0 : +form.rentPrice.value,
+    availFrom: chosenMode() === "sale" ? "" : form.availFrom.value,
+    availTo: chosenMode() === "sale" ? "" : form.availTo.value,
     mileage: mileage,
     engine: form.engine.value.trim() || "N/A",
     hp: +form.hp.value || 0,
@@ -150,8 +185,6 @@ function buildListing() {
     cons: 0,
     usage: [],
     desc: form.desc.value.trim(),
-    color: colorCode,
-    colorName: form.color.value,
     interior: ["Seller: " + form.seller.value.trim(), "Mileage: " + mileage.toLocaleString() + " km"]
       .concat(form.owners.value !== "" ? ["Previous owners: " + form.owners.value] : [])
       .concat(form.service.value ? [form.service.value] : [])
@@ -166,6 +199,7 @@ function buildListing() {
   };
 }
 
+// Runs when the Sell form is sent: check the fields and save the listing.
 function onSellFormSubmit(event) {
   event.preventDefault();
 
@@ -178,26 +212,27 @@ function onSellFormSubmit(event) {
   }
 
   var listing = buildListing();
-  var listings = Cars.listings();
-  listings.push(listing);
 
   // Saving can fail if the browser storage is full (big photo)
-  try {
-    AUREL.write("aurel_listings", listings);
-  } catch (error) {
+  if (!Store.addListing(listing)) {
     showMsg("sellMsg", "bad", "Storage is full. Try a smaller image.");
     return;
   }
 
-  AUREL.log("Listed " + listing.brand + " " + listing.model + " for sale");
-  showMsg("sellMsg", "ok", "Your listing was added. It now appears on Explore and in your profile.");
+  var words = { sale: "for sale", rent: "for rent", both: "for sale and for rent" };
+  AUREL.log("Listed " + listing.brand + " " + listing.model + " " + words[listing.mode]);
+
+  var where = { sale: "Explore", rent: "Rent", both: "Explore and Rent" };
+  showMsg("sellMsg", "ok", "Your listing was added. It now appears on " + where[listing.mode] + " and in your profile.");
 
   // Clear the form for the next car
   sellForm.reset();
   previews.innerHTML = "";
   images = [];
+  showFieldsForMode();
 }
 
+// When the page is ready: connect the sell form and the photo preview (only on the sell page).
 document.addEventListener("DOMContentLoaded", function () {
   sellForm = document.getElementById("sellForm");
   if (!sellForm) {
@@ -211,6 +246,17 @@ document.addEventListener("DOMContentLoaded", function () {
     sellForm.seller.value = user.name;
     sellForm.email.value = user.email;
   }
+
+  // Dates in the past cannot be offered for rent
+  var todayText = new Date().toISOString().slice(0, 10);
+  sellForm.availFrom.min = todayText;
+  sellForm.availTo.min = todayText;
+
+  document.getElementById("modeChoice").addEventListener("change", showFieldsForMode);
+  document.getElementById("modeChoice").addEventListener("change", updateFeeHint);
+  sellForm.price.addEventListener("input", updateFeeHint);
+  showFieldsForMode();
+  updateFeeHint();
 
   sellForm.image.addEventListener("change", onImageChosen);
   sellForm.addEventListener("submit", onSellFormSubmit);

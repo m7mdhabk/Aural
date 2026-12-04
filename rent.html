@@ -4,22 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Rent | AUREL</title>
+    <!-- Fonts (Google Fonts) and icons (Font Awesome), loaded from the internet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- theme.js runs first in the head, so the saved dark or light mode is applied before the page shows -->
     <script src="js/theme.js"></script>
+    <!-- Style files. The order matters: later files change the earlier ones (style.css is the base, extras.css is last) -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/refine.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/pro.css" />
+    <link rel="stylesheet" href="css/extras.css" />
   </head>
   <body>
+    <!-- Navbar: empty here, js/main.js draws it (logo, links, login button, theme and music buttons) -->
     <header id="nav"></header>
+    <!-- Main content of this page -->
     <main>
+      <!-- Hero banner: Rent a Luxury Car (class "page-hero hero-rent") -->
       <section class="page-hero hero-rent">
         <div class="container">
           <span class="eyebrow">Car rental</span>
@@ -28,10 +35,13 @@
         </div>
       </section>
       <div class="container">
+        <!-- Box "rentGrid" (filled or changed by JavaScript) -->
         <div class="grid" id="rentGrid"></div>
+        <!-- Section: Booking Details (class "panel booking-panel") -->
         <section class="panel booking-panel" id="book">
           <h2 class="booking-title">Booking Details</h2>
           <p class="booking-selected">Selected car: <b class="gold" id="selCar">none yet</b></p>
+          <!-- Form "rentForm". Its code is in the page script at the bottom -->
           <form id="rentForm" novalidate>
             <div class="form-grid">
               <div class="field"><label>Customer Name</label><input name="cname" /></div>
@@ -41,10 +51,6 @@
               </div>
               <div class="field"><label>Pick-up Date</label><input name="pickup" type="date" /></div>
               <div class="field"><label>Return Date</label><input name="ret" type="date" /></div>
-              <div class="field full">
-                <label>Choose a Color</label>
-                <div class="color-picker" id="rentColors"><small class="color-hint">Choose a car first to pick its color.</small></div>
-              </div>
               <div class="field">
                 <label>Days / Total</label>
                 <div class="total"><span id="days">0</span> day(s) &middot; <span id="total">$0</span></div>
@@ -63,10 +69,12 @@
               <label class="check"><input type="checkbox" name="agree" /> I have read and agree to the rental rules.</label>
             </div>
             <div class="rent-submit"><button class="btn" type="submit">Confirm Booking</button></div>
+            <!-- Box "rentMsg" (filled or changed by JavaScript) -->
             <div class="msg" id="rentMsg"></div>
           </form>
         </section>
       </div>
+      <!-- Section: How Renting Works (class "section section-alt") -->
       <section class="section section-alt">
         <div class="container">
           <div class="section-title">
@@ -81,6 +89,7 @@
           </div>
         </div>
       </section>
+      <!-- Section: Included With Every Rental (class "section") -->
       <section class="section">
         <div class="container">
           <div class="section-title">
@@ -95,27 +104,50 @@
           </div>
         </div>
       </section>
+      <!-- Section: Rental Questions (class "section") -->
       <section class="section">
         <div class="container narrow">
           <div class="section-title"><span class="eyebrow">FAQ</span><h2>Rental Questions</h2><p>Clear answers to the questions we hear most</p></div>
           <details class="faq-item"><summary>What do I need to rent a car?</summary><p>A valid driving licence, an ID and a card for the deposit. The booking form only asks for your contact details; you show the documents at pick-up.</p></details>
+          <details class="faq-item"><summary>Can I rent a car that another user listed?</summary><p>Yes. Their cars appear here with their daily price. Your booking is sent as a request and the owner accepts or rejects it.</p></details>
+          <details class="faq-item"><summary>How is the total price calculated?</summary><p>Daily price times the number of days, plus any extras you choose. The total is shown before you send the request.</p></details>
+          <details class="faq-item"><summary>Why can I not pick some dates?</summary><p>Owners set the dates their car is available. Dates outside that range are blocked in the booking form.</p></details>
           <details class="faq-item"><summary>Can someone else drive the car?</summary><p>Yes, extra drivers can be added at pick-up with their licence.</p></details>
         </div>
       </section>
     </main>
+    <!-- Footer: empty here, js/main.js draws it -->
     <footer id="foot"></footer>
+    <!-- Scripts. The order matters: shared files first (data, helpers, effects), then the script of this page -->
+    <!-- cars-data.js: the list of cars -->
     <script src="js/cars-data.js"></script>
+    <!-- offer.js: the 50% offer box with the countdown -->
     <script src="js/offer.js"></script>
+    <!-- main.js: shared helpers: saved data, login session, toast messages, navbar, footer -->
     <script src="js/main.js"></script>
+    <!-- store.js: saved data (listings, requests) in LocalStorage -->
+    <script src="js/store.js"></script>
+    <!-- auth.js: login and sign up helpers -->
     <script src="js/auth.js"></script>
+    <!-- favorites.js: the heart (favorite) button -->
     <script src="js/favorites.js"></script>
+    <!-- compare.js: the compare list and the compare table -->
     <script src="js/compare.js"></script>
+    <!-- cars.js: finding cars, the car card, featured cars, categories -->
     <script src="js/cars.js"></script>
-    <script src="js/colors.js"></script>
+    <!-- rental.js: the rent page (price by days, booking form) -->
     <script src="js/rental.js"></script>
+    <!-- fx.js: scroll reveal and the page fade -->
     <script src="js/fx.js"></script>
+    <!-- music.js: background music and the navbar music button -->
     <script src="js/music.js"></script>
+    <!-- particles.js: floating gold dots -->
     <script src="js/particles.js"></script>
+    <!-- polish.js: card tilt, counters, button ripple, scroll bar -->
     <script src="js/polish.js"></script>
+    <!-- notifications.js: the notification bell in the navbar (logged in users only) -->
+    <script src="js/notifications.js"></script>
+    <!-- extras.js: back to top button and recently viewed cars -->
+    <script src="js/extras.js"></script>
   </body>
 </html>

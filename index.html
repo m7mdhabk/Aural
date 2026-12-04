@@ -12,20 +12,25 @@
   </head>
   <body>
     <main class="stage" id="stage">
-      <img
-        class="intro-car"
-        id="carImg"
-        src="assets/images/landing-intro.jpg"
-        alt="A luxury car's headlights cutting through drifting smoke"
-      />
-      <div class="flare intro-flare"></div>
+      <!-- After the car has driven out, the car picture comes back as a dim, blurred background behind the title -->
+      <div class="final-bg" aria-hidden="true"><img src="assets/images/landing-intro.jpg" alt="" /></div>
+      <!-- The camera holds the car picture and everything that must stay lined up with it.
+           js/intro.js pushes the camera in slowly. -->
+      <div class="camera" id="camera">
+        <!-- 1. the car with both headlights OFF -->
+        <img class="car-dark" src="assets/images/landing-intro-dark.jpg" alt="A luxury car in the dark, wrapped in fog" />
+        <!-- 2. the same car with the headlights ON, shown only around one headlight each -->
+        <img class="car-lit lit-left" id="litLeft" src="assets/images/landing-intro.jpg" alt="" />
+        <img class="car-lit lit-right" id="litRight" src="assets/images/landing-intro.jpg" alt="" />
+        <!-- 3. a thin light that draws the shape of the car -->
+        <svg class="rim-light" viewBox="0 0 1313 875" preserveAspectRatio="none" aria-hidden="true">
+          <path id="rimPath" pathLength="1"
+            d="M 392 442 C 396 422 430 416 482 412 L 534 352 C 600 334 722 334 790 350 L 838 404 C 882 414 922 420 930 452" />
+        </svg>
+      </div>
       <div class="smoke-layer intro-smoke"></div>
       <div class="smoke-layer intro-smoke rot"></div>
       <div class="smoke-layer surge-smoke" id="surgeSmoke"></div>
-      <div class="glow-burst" id="glowBurst"></div>
-      <div class="light-sweep" id="lightSweep"></div>
-      <div class="rays" id="rays"><i></i><i></i><i></i></div>
-      <div class="streak" id="streak"><span></span></div>
       <canvas class="sparks" id="sparks"></canvas>
       <div class="bg-vignette"></div>
       <div class="film-grain"></div>
@@ -37,7 +42,7 @@
       <p class="start-hint" id="startHint">Move your mouse to start the engine</p>
 
       <div class="center">
-        <h1 class="intro-logo" id="logo">AUREL</h1>
+        <h1 class="intro-logo" id="logo" aria-label="AUREL"><span>A</span><span>U</span><span>R</span><span>E</span><span>L</span></h1>
         <p class="intro-label" id="label">LUXURY AUTOMOTIVE PLATFORM</p>
         <span class="gold-rule" id="rule"></span>
         <p class="intro-tag" id="tag">&ldquo;Driven by Passion. Defined by Luxury.&rdquo;</p>

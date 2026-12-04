@@ -113,6 +113,7 @@ function startParticles(host, fixed) {
   animate(0);
 }
 
+// When the page is ready: start the floating gold dots (skipped for people who turned animations off in their system).
 document.addEventListener("DOMContentLoaded", function () {
   // People who turned off animations in their system do not get the dots
   var reducedMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,0 +1,539 @@
+/* extras.css
+   Styles for the Dec 1 round: back to top, page transition, brand logos strip,
+   recently viewed, bell and requests, compare page (verdict, bars, empty box), sell mode choice. */
+
+/* ---------- Back to top ---------- */
+.back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 150;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(17, 18, 20, 0.85);
+  color: var(--gold);
+  font-size: 16px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+/* Style for .back-top.show: transparency, movement/size, click behavior. */
+.back-top.show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Style for .back-top:hover: background, text color (when the mouse is over it). */
+.back-top:hover {
+  background: var(--gold);
+  color: #111214;
+}
+
+/* ---------- Page transition: simple fade, no line ---------- */
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: #0b0c0e;
+  pointer-events: none;
+  opacity: 0;
+  animation: curtain-open 0.5s ease-out both;
+}
+
+/* the page is closing: the cover fades in */
+html.leaving::after {
+  animation: curtain-close 0.35s ease-in both;
+}
+
+/* Animation steps called curtain-open. */
+@keyframes curtain-open {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Animation steps called curtain-close. */
+@keyframes curtain-close {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ---------- Brand logos strip (home) ---------- */
+.brands-strip {
+  display: block;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Style for .brands-track: layout, width, spacing between items, animation. */
+.brands-track {
+  display: flex;
+  width: max-content;
+  gap: 18px;
+  animation: brands-move 38s linear infinite;
+}
+
+/* Style for .brands-strip:hover .brands-track (when the mouse is over it). */
+.brands-strip:hover .brands-track {
+  animation-play-state: paused;
+}
+
+/* Style for .brands-strip a.brand-logo: layout, vertical alignment, spacing between items, inner spacing. */
+.brands-strip a.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px 10px 12px;
+  white-space: nowrap;
+}
+
+/* Style for .brand-badge: layout, width, height, rounded corners. */
+.brand-badge {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Style for .brand-name: letter case, letter spacing, font size. */
+.brand-name {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+/* Animation steps called brands-move. */
+@keyframes brands-move {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 9px)); }
+}
+
+/* ---------- Recently viewed ---------- */
+.recent-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  /* The row slides by itself (see extras.js), so the bottom scrollbar is hidden */
+  scrollbar-width: none;
+}
+
+/* Style for .recent-row::-webkit-scrollbar: hidden (Chrome, Edge, Safari). */
+.recent-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Style for .recent-item: border, rounded corners, overflow, background. */
+.recent-item {
+  flex: 0 0 190px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card, #1b1c1f);
+  transition: 0.3s;
+}
+
+/* Style for .recent-item:hover: movement/size (when the mouse is over it). */
+.recent-item:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+/* Style for .recent-item img: layout, width, height, image fit. */
+.recent-item img {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+}
+
+/* Style for .recent-item span: layout, inner spacing, font size. */
+.recent-item span {
+  display: block;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+/* ---------- Bell ---------- */
+.bell-item {
+  position: relative;
+  list-style: none;
+}
+
+/* Style for .bell: position, background, border, text color. */
+.bell {
+  position: relative;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 18px;
+  padding: 6px 8px;
+}
+
+/* Style for .bell:hover: text color (when the mouse is over it). */
+.bell:hover {
+  color: var(--gold);
+}
+
+/* Style for .bell-count: position, height, inner spacing, rounded corners. */
+.bell-count {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--gold);
+  color: #111214;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Style for .bell-panel: layout, position, width, stacking order. */
+.bell-panel {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 120%;
+  width: 320px;
+  z-index: 300;
+  padding: 14px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: #151618;
+  color: #f1ede4;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Style for .bell-item.open .bell-panel: layout. */
+.bell-item.open .bell-panel {
+  display: block;
+}
+
+/* Style for .bell-panel h4: outer spacing, text color. */
+.bell-panel h4 {
+  margin: 0 0 8px;
+  color: var(--gold);
+}
+
+/* Style for .bell-panel ul: outer spacing, inner spacing. */
+.bell-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Style for .bell-panel li: inner spacing, font size, line height. */
+.bell-panel li {
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Style for .bell-panel li small: layout, transparency. */
+.bell-panel li small {
+  display: block;
+  opacity: 0.6;
+  margin-top: 3px;
+}
+
+/* Style for .bell-panel li.unread. */
+.bell-panel li.unread {
+  border-left: 3px solid var(--gold);
+  padding-left: 9px;
+}
+
+/* Style for .bell-empty: outer spacing, font size, transparency. */
+.bell-empty {
+  margin: 8px 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* Style for .bell-panel a.bell-link: layout, text alignment, text color, font size. */
+.bell-panel a.bell-link {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+/* ---------- Request status tags ---------- */
+.status-pending {
+  color: #e0bd6e;
+}
+
+/* Style for .status-accepted: text color. */
+.status-accepted {
+  color: #6fcf97;
+  border-color: #6fcf97;
+}
+
+/* Style for .status-rejected: text color. */
+.status-rejected {
+  color: #eb7b7b;
+  border-color: #eb7b7b;
+}
+
+/* Style for .tab .badge. */
+.tab .badge {
+  margin-left: 6px;
+}
+
+/* ---------- Compare page ---------- */
+/* Empty box: everything is centered, in a column */
+.empty.cmp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 50px 30px;
+}
+
+/* Style for .empty.cmp-empty h3 (and 1 more selector): outer spacing, text alignment. */
+.empty.cmp-empty h3,
+.empty.cmp-empty p {
+  margin: 0;
+  text-align: center;
+}
+
+/* Style for .cmp-empty-icon: font size, text color. */
+.cmp-empty-icon {
+  font-size: 38px;
+  color: var(--gold);
+}
+
+/* Style for .compare-toolbar: spacing between items. */
+.compare-toolbar {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Style for .verdict: text alignment. */
+.verdict {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+/* Style for .verdict h3: outer spacing, font size. */
+.verdict h3 {
+  margin: 6px 0;
+  font-size: 28px;
+}
+
+/* Style for .verdict-cars: layout, grid columns, spacing between items, outer spacing. */
+.verdict-cars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+/* Style for .verdict-car: inner spacing, border, rounded corners. */
+.verdict-car {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* Style for .verdict-car h4: outer spacing. */
+.verdict-car h4 {
+  margin: 0 0 2px;
+}
+
+/* Style for .verdict-car ul: outer spacing, font size, line height. */
+.verdict-car ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Style for .verdict-value: outer spacing. */
+.verdict-value {
+  margin: 0;
+}
+
+/* Style for .compare-subtitle: outer spacing, text alignment. */
+.compare-subtitle {
+  margin: 34px 0 16px;
+  text-align: center;
+}
+
+/* Style for .best-star: text color. */
+.best-star {
+  color: var(--gold);
+}
+
+/* Style for .bars-grid: layout, grid columns, spacing between items. */
+.bars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+/* Style for .bar-group h4: outer spacing, text color, font size. */
+.bar-group h4 {
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-size: 15px;
+}
+
+/* Style for .bar-row: layout, grid columns, vertical alignment, spacing between items. */
+.bar-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 90px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+/* Style for .bar-track: height, rounded corners, background, overflow. */
+.bar-track {
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+/* Style for .bar-fill: width, height, rounded corners, background. */
+.bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 6px;
+  background: #8a8f98;
+  transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Style for .bar-fill.winner: background. */
+.bar-fill.winner {
+  background: linear-gradient(90deg, #8f6310, #e0bd6e, #fff3c4);
+}
+
+/* Style for .bar-value: text alignment. */
+.bar-value {
+  text-align: right;
+}
+
+/* Style for .btn.on: text color. */
+.btn.on {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ---------- Sell page: sell / rent / both choice ---------- */
+.mode-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Style for .mode-option: position, mouse cursor. */
+.mode-option {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Style for .mode-option input: position, transparency, click behavior. */
+.mode-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Style for .mode-option span: layout, vertical alignment, spacing between items, inner spacing. */
+.mode-option span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  transition: 0.25s;
+}
+
+/* Style for .mode-option input:checked + span: text color, background. */
+.mode-option input:checked + span {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(224, 189, 110, 0.1);
+}
+
+/* ---------- Print: only the comparison ---------- */
+@media print {
+  /* Style for #nav (and 9 more selectors): layout. */
+  #nav,
+  #foot,
+  .page-hero,
+  .compare-toolbar,
+  .section,
+  .compare-bar,
+  .scroll-bar,
+  .back-top,
+  .compare-card-buttons,
+  html::after {
+    display: none !important;
+  }
+
+  /* Style for body: background, text color. */
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  /* Style for .bar-fill. */
+  .bar-fill {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Rules that only apply when: (max-width: 700px). */
+@media (max-width: 700px) {
+  /* Style for .bar-row: grid columns. */
+  .bar-row {
+    grid-template-columns: 90px 1fr 70px;
+  }
+}
+
+/* Style for .verdict p: text alignment. */
+.verdict p {
+  text-align: center;
+}
+
+/* Style for .verdict .verdict-value: text alignment. */
+.verdict .verdict-value {
+  text-align: center;
+}
+
+/* ---------- No horizontal scroll, on any page or screen size ---------- */
+/* Items that slide in from the side (reveal animations) and wide content can never make a bottom scrollbar. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}

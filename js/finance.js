@@ -10,6 +10,7 @@ function monthlyPayment(loan, months) {
   return loan * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
 }
 
+// Calculate and show the monthly payment for a car price.
 function updateFinance(price) {
   var down = Number(document.getElementById("downPercent").value);
   var months = Number(document.getElementById("months").value);
@@ -20,6 +21,7 @@ function updateFinance(price) {
   document.getElementById("monthlyResult").textContent = AUREL.money(Math.round(payment));
 }
 
+// Connect the finance calculator inputs so the payment updates when they change.
 function setupFinance() {
   var box = document.getElementById("finance");
   var car = Cars.find(AUREL.param("id"));
@@ -45,4 +47,5 @@ function setupFinance() {
   updateFinance(car.price);
 }
 
+// When the page is ready: set up the finance calculator.
 document.addEventListener("DOMContentLoaded", setupFinance);

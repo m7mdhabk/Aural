@@ -12,6 +12,7 @@
   --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
 }
 
+/* Style for html[data-theme="light"]: theme variables (light mode). */
 html[data-theme="light"] {
   --black: #f4e7bd;
   --gray: #fcf4dc;
@@ -21,21 +22,25 @@ html[data-theme="light"] {
   --shadow: 0 14px 36px rgba(110, 78, 15, 0.18);
 }
 
+/* Style for .scene: theme variables. */
 .scene {
   --white: #fff;
   --silver: #bfc3c8;
 }
 
+/* Style for body: line height. */
 body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+/* Style for p: max width. */
 p {
   max-width: 68ch;
 }
 
+/* Style for .section-title p (and 3 more selectors). */
 .section-title p,
 .page-head p,
 .hero p,
@@ -44,33 +49,40 @@ p {
   margin-right: auto;
 }
 
+/* Style for .hero p. */
 .hero p {
   margin-left: 0;
 }
 
+/* Style for h1 (and 2 more selectors): letter spacing. */
 h1,
 h2,
 h3 {
   letter-spacing: 0.01em;
 }
 
+/* Style for .section: inner spacing. */
 .section {
   padding: 96px 0;
 }
 
+/* Style for .section-title. */
 .section-title {
   margin-bottom: 56px;
 }
 
+/* Style for .section-title h2 (and 1 more selector). */
 .section-title h2,
 .page-head h1 {
   text-wrap: balance;
 }
 
+/* Style for .section-title p: transparency. */
 .section-title p {
   opacity: 0.85;
 }
 
+/* Style for .container: width. */
 .container {
   width: min(1180px, 90%);
 }
@@ -81,6 +93,7 @@ h3 {
   padding: 72px 0 28px;
 }
 
+/* Style for .page-head::before: generated content, position, width, height (decorative extra element). */
 .page-head::before {
   content: "";
   position: absolute;
@@ -98,6 +111,7 @@ h3 {
   z-index: -1;
 }
 
+/* Style for html[data-theme="light"] .page-head::before: background (decorative extra element). */
 html[data-theme="light"] .page-head::before {
   background: radial-gradient(
     ellipse at 50% 30%,
@@ -106,6 +120,7 @@ html[data-theme="light"] .page-head::before {
   );
 }
 
+/* Style for .page-head h1::after: generated content, layout, font size, letter spacing (decorative extra element). */
 .page-head h1::after {
   content: "\25C6";
   display: block;
@@ -117,10 +132,12 @@ html[data-theme="light"] .page-head::before {
   font-family: serif;
 }
 
+/* Style for .auth-body .page-head h1::after: layout (decorative extra element). */
 .auth-body .page-head h1::after {
   display: none;
 }
 
+/* Style for .page-head p: transparency. */
 .page-head p {
   margin-top: 8px;
   opacity: 0.85;
@@ -141,6 +158,7 @@ html[data-theme="light"] .page-head::before {
   position: relative;
 }
 
+/* Style for html[data-theme="light"] .panel: background, shadow (light mode). */
 html[data-theme="light"] .panel {
   background: linear-gradient(165deg, #fff8e2, #f7e9bd);
   box-shadow:
@@ -148,6 +166,7 @@ html[data-theme="light"] .panel {
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
+/* Style for .panel::before: generated content, position, height, rounded corners (decorative extra element). */
 .panel::before {
   content: "";
   position: absolute;
@@ -160,6 +179,7 @@ html[data-theme="light"] .panel {
   opacity: 0.55;
 }
 
+/* Style for .panel h2: font size. */
 .panel h2 {
   font-size: 26px;
   margin-bottom: 6px;
@@ -173,6 +193,7 @@ label {
   opacity: 0.9;
 }
 
+/* Style for input (and 2 more selectors): inner spacing, rounded corners, background, border. */
 input,
 select,
 textarea {
@@ -183,24 +204,28 @@ textarea {
   font-size: 14.5px;
 }
 
+/* Style for html[data-theme="light"] input (and 2 more selectors): background (light mode). */
 html[data-theme="light"] input,
 html[data-theme="light"] select,
 html[data-theme="light"] textarea {
   background: #fffaea;
 }
 
+/* Style for input::placeholder (and 1 more selector): text color, transparency. */
 input::placeholder,
 textarea::placeholder {
   color: var(--silver);
   opacity: 0.5;
 }
 
+/* Style for input:hover (and 2 more selectors) (when the mouse is over it). */
 input:hover,
 select:hover,
 textarea:hover {
   border-color: rgba(198, 161, 91, 0.4);
 }
 
+/* Style for input:focus (and 2 more selectors): shadow (when selected). */
 input:focus,
 select:focus,
 textarea:focus {
@@ -208,6 +233,7 @@ textarea:focus {
   box-shadow: 0 0 0 4px rgba(198, 161, 91, 0.18);
 }
 
+/* Style for select. */
 select {
   appearance: none;
   -webkit-appearance: none;
@@ -217,11 +243,13 @@ select {
   background-position: right 14px center;
 }
 
+/* Style for input[type="file"]: inner spacing, mouse cursor. */
 input[type="file"] {
   padding: 9px 12px;
   cursor: pointer;
 }
 
+/* Style for input[type="file"]::file-selector-button: background, text color, border, rounded corners. */
 input[type="file"]::file-selector-button {
   background: var(--gold);
   color: #fff8e4;
@@ -238,57 +266,70 @@ input[type="file"]::file-selector-button {
   transition: filter 0.2s;
 }
 
+/* Style for input[type="file"]::file-selector-button:hover: visual filter (when the mouse is over it). */
 input[type="file"]::file-selector-button:hover {
   filter: brightness(1.12);
 }
 
+/* Style for html:not([data-theme="light"]) input[type="file"]::file-selector-button: text color (light mode). */
 html:not([data-theme="light"]) input[type="file"]::file-selector-button {
   color: #111214;
 }
 
+/* Style for input[type="date"]. */
 input[type="date"] {
   color-scheme: dark;
 }
 
+/* Style for html[data-theme="light"] input[type="date"] (light mode). */
 html[data-theme="light"] input[type="date"] {
   color-scheme: light;
 }
 
+/* Style for .form-grid: spacing between items. */
 .form-grid {
   gap: 22px;
 }
 
+/* Style for .field: spacing between items. */
 .field {
   gap: 8px;
 }
 
+/* Style for .msg: rounded corners. */
 .msg {
   border-radius: 10px;
 }
 
+/* Style for .total: font size. */
 .total {
   font-size: 24px;
 }
 
+/* Style for .btn: rounded corners, inner spacing, letter spacing. */
 .btn {
   border-radius: 10px;
   padding: 14px 32px;
   letter-spacing: 1.6px;
 }
 
+/* Style for .btn.sm: inner spacing, rounded corners. */
 .btn.sm {
   padding: 10px 18px;
   border-radius: 9px;
 }
 
+/* Style for .btn:not(.outline):not(.danger): shadow. */
 .btn:not(.outline):not(.danger) {
   box-shadow: 0 6px 18px rgba(198, 161, 91, 0.22);
 }
 
+/* Style for html[data-theme="light"] .btn:not(.outline):not(.danger): text color (light mode). */
 html[data-theme="light"] .btn:not(.outline):not(.danger) {
   color: #fff8e4;
 }
 
+/* Style for html:not([data-theme="light"]) .btn:not(.outline):not(.danger):not(:hover): background (when the mouse is over it). */
 html:not([data-theme="light"]) .btn:not(.outline):not(.danger):not(:hover) {
   background: linear-gradient(135deg, #d6b46c, #b98f45);
 }
@@ -299,43 +340,51 @@ html:not([data-theme="light"]) .btn:not(.outline):not(.danger):not(:hover) {
   padding: 60px 0;
 }
 
+/* Style for .gallery .main: rounded corners, shadow. */
 .gallery .main {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   border-color: var(--line);
 }
 
+/* Style for .thumbs: spacing between items. */
 .thumbs {
   gap: 12px;
 }
 
+/* Style for .thumbs img: rounded corners, transparency. */
 .thumbs img {
   border-radius: 10px;
   opacity: 0.7;
 }
 
+/* Style for .thumbs img.on: shadow. */
 .thumbs img.on {
   box-shadow:
     0 0 0 2px var(--gold),
     0 8px 20px rgba(198, 161, 91, 0.25);
 }
 
+/* Style for .info h1 (and 1 more selector): font size. */
 .info h1,
 .details h1 {
   font-size: clamp(30px, 4vw, 44px);
 }
 
+/* Style for .details .price (and 1 more selector): font size. */
 .details .price,
 .details .big-price {
   font-size: 30px;
 }
 
+/* Style for .spec-table: background, border, spacing between items. */
 .spec-table {
   background: none;
   border: 0;
   gap: 12px;
 }
 
+/* Style for .spec-table div: rounded corners, background, border, inner spacing. */
 .spec-table div {
   border-radius: 12px;
   background: linear-gradient(
@@ -350,38 +399,46 @@ html:not([data-theme="light"]) .btn:not(.outline):not(.danger):not(:hover) {
     border-color 0.3s;
 }
 
+/* Style for html[data-theme="light"] .spec-table div: background (light mode). */
 html[data-theme="light"] .spec-table div {
   background: linear-gradient(165deg, #fff8e2, #f7e9bd);
 }
 
+/* Style for .spec-table div:hover: movement/size (when the mouse is over it). */
 .spec-table div:hover {
   transform: translateY(-3px);
   border-color: rgba(198, 161, 91, 0.6);
 }
 
+/* Style for .spec-table small: font size, letter spacing. */
 .spec-table small {
   font-size: 10.5px;
   letter-spacing: 1.6px;
   margin-bottom: 2px;
 }
 
+/* Style for .spec-table b: font size. */
 .spec-table b {
   font-size: 15.5px;
 }
 
+/* Style for .feat: spacing between items. */
 .feat {
   gap: 36px;
 }
 
+/* Style for .feat h4: font size. */
 .feat h4 {
   font-size: 18px;
   margin-bottom: 12px;
 }
 
+/* Style for .feat li: inner spacing. */
 .feat li {
   padding: 6px 0;
 }
 
+/* Style for .feat li::before: layout, width, height, rounded corners (decorative extra element). */
 .feat li::before {
   display: inline-flex;
   width: 20px;
@@ -402,34 +459,41 @@ html[data-theme="light"] .spec-table div {
   background: var(--gray);
 }
 
+/* Style for th (and 1 more selector): inner spacing. */
 th,
 td {
   padding: 16px 20px;
 }
 
+/* Style for th: font, font size. */
 th {
   font-family: "Playfair Display", serif;
   font-size: 17px;
 }
 
+/* Style for table tbody tr:nth-child(even) td: background. */
 table tbody tr:nth-child(even) td {
   background: rgba(198, 161, 91, 0.04);
 }
 
+/* Style for td:first-child. */
 td:first-child {
   border-right: 1px solid var(--line);
 }
 
+/* Style for td.best: rounded corners, shadow. */
 td.best {
   border-radius: 0;
   box-shadow: inset 0 0 0 1px rgba(198, 161, 91, 0.35);
 }
 
+/* Style for .compare-cell img: rounded corners, shadow. */
 .compare-cell img {
   border-radius: 10px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
+/* Style for .empty: rounded corners, border, background, inner spacing. */
 .empty {
   border-radius: var(--radius);
   border: 1.5px dashed rgba(198, 161, 91, 0.4);
@@ -437,6 +501,7 @@ td.best {
   padding: 64px 24px;
 }
 
+/* Style for .empty b (and 1 more selector): font, font size, text color. */
 .empty b,
 .empty strong {
   font-family: "Playfair Display", serif;
@@ -450,12 +515,14 @@ td.best {
   padding: 10px 0;
 }
 
+/* Style for .who .avatar: shadow. */
 .who .avatar {
   box-shadow:
     0 0 0 4px rgba(198, 161, 91, 0.2),
     0 0 30px rgba(198, 161, 91, 0.35);
 }
 
+/* Style for .tabs: spacing between items, outer spacing, inner spacing, background. */
 .tabs {
   gap: 8px;
   border-bottom: 0;
@@ -467,6 +534,7 @@ td.best {
   max-width: 100%;
 }
 
+/* Style for .tab: rounded corners, inner spacing, border, font size. */
 .tab {
   border-radius: 30px;
   padding: 10px 22px;
@@ -474,36 +542,44 @@ td.best {
   font-size: 12px;
 }
 
+/* Style for .tab.on: background, text color. */
 .tab.on {
   background: var(--gold);
   color: #111214;
 }
 
+/* Style for html[data-theme="light"] .tab.on: text color (light mode). */
 html[data-theme="light"] .tab.on {
   color: #fff8e4;
 }
 
+/* Style for .tab:hover:not(.on): background (when the mouse is over it). */
 .tab:hover:not(.on) {
   background: rgba(198, 161, 91, 0.14);
 }
 
+/* Style for .counts: spacing between items. */
 .counts {
   gap: 20px;
 }
 
+/* Style for .counts .panel: inner spacing. */
 .counts .panel {
   padding: 26px 18px;
 }
 
+/* Style for .counts .panel::before: position (decorative extra element). */
 .counts .panel::before {
   left: 30%;
   right: 30%;
 }
 
+/* Style for .counts b: font size. */
 .counts b {
   font-size: 40px;
 }
 
+/* Style for .list li: rounded corners, background, smooth change. */
 .list li {
   border-radius: 12px;
   background: linear-gradient(
@@ -516,10 +592,12 @@ html[data-theme="light"] .tab.on {
     border-color 0.25s;
 }
 
+/* Style for html[data-theme="light"] .list li: background (light mode). */
 html[data-theme="light"] .list li {
   background: linear-gradient(165deg, #fff8e2, #f7e9bd);
 }
 
+/* Style for .list li:hover: movement/size (when the mouse is over it). */
 .list li:hover {
   transform: translateX(4px);
   border-color: rgba(198, 161, 91, 0.5);
@@ -535,6 +613,7 @@ html[data-theme="light"] .list li {
     0 0 0 1px rgba(198, 161, 91, 0.08);
 }
 
+/* Style for .auth-card::before: generated content, position, height, background (decorative extra element). */
 .auth-card::before {
   content: "";
   position: absolute;
@@ -545,10 +624,12 @@ html[data-theme="light"] .list li {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
+/* Style for .auth-card: position. */
 .auth-card {
   position: relative;
 }
 
+/* Style for .auth-tabs: border, background, rounded corners, inner spacing. */
 .auth-tabs {
   border: 0;
   background: rgba(198, 161, 91, 0.1);
@@ -557,17 +638,20 @@ html[data-theme="light"] .list li {
   gap: 4px;
 }
 
+/* Style for .auth-tabs button: rounded corners, border, inner spacing. */
 .auth-tabs button {
   border-radius: 26px;
   border: 0 !important;
   padding: 10px;
 }
 
+/* Style for .auth-tabs button.on: background, text color. */
 .auth-tabs button.on {
   background: var(--gold);
   color: #111214;
 }
 
+/* Style for html[data-theme="light"] .auth-tabs button.on: text color (light mode). */
 html[data-theme="light"] .auth-tabs button.on {
   color: #fff8e4;
 }
@@ -578,6 +662,7 @@ html[data-theme="light"] .auth-tabs button.on {
   letter-spacing: 1.6px;
 }
 
+/* Style for footer: position, inner spacing. */
 footer {
   border-top: 0;
   position: relative;
@@ -585,6 +670,7 @@ footer {
   margin-top: 70px;
 }
 
+/* Style for footer::before: generated content, position, height, background (decorative extra element). */
 footer::before {
   content: "";
   position: absolute;
@@ -596,22 +682,26 @@ footer::before {
   opacity: 0.6;
 }
 
+/* Style for footer p (and 1 more selector): outer spacing, transparency. */
 footer p,
 footer small {
   margin: 6px auto 0;
   opacity: 0.8;
 }
 
+/* Style for .toast: rounded corners, shadow. */
 .toast {
   border-radius: 12px;
   box-shadow: var(--shadow);
 }
 
+/* Style for .compare-bar: rounded corners, shadow. */
 .compare-bar {
   border-radius: 40px;
   box-shadow: var(--shadow);
 }
 
+/* Style for .chips span: blur behind. */
 .chips span {
   backdrop-filter: blur(6px);
 }
@@ -622,10 +712,12 @@ footer small {
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
 }
 
+/* Style for html[data-theme="light"] .hero img: shadow (light mode). */
 html[data-theme="light"] .hero img {
   box-shadow: 0 26px 60px rgba(110, 78, 15, 0.3);
 }
 
+/* Style for .cat: rounded corners, background. */
 .cat {
   border-radius: var(--radius);
   background: linear-gradient(
@@ -635,10 +727,12 @@ html[data-theme="light"] .hero img {
   );
 }
 
+/* Style for html[data-theme="light"] .cat: background (light mode). */
 html[data-theme="light"] .cat {
   background: linear-gradient(165deg, #fff8e2, #f7e9bd);
 }
 
+/* Style for .section.section-alt: background. */
 .section.section-alt {
   background: linear-gradient(
     180deg,
@@ -647,27 +741,34 @@ html[data-theme="light"] .cat {
   );
 }
 
+/* Style for html[data-theme="light"] .section.section-alt: background (light mode). */
 html[data-theme="light"] .section.section-alt {
   background: linear-gradient(180deg, #efdfae, #f1e2b4);
 }
 
+/* Style for html[data-theme="light"] .nav: background (light mode). */
 html[data-theme="light"] .nav {
   background: rgba(244, 231, 189, 0.9);
 }
 
+/* Style for html[data-theme="light"] td:first-child: background (light mode). */
 html[data-theme="light"] td:first-child {
   background: #f1e1ae;
 }
 
+/* Rules that only apply when: (max-width: 560px). */
 @media (max-width: 560px) {
+  /* Style for .panel: inner spacing. */
   .panel {
     padding: 24px 18px;
   }
 
+  /* Style for .section: inner spacing. */
   .section {
     padding: 64px 0;
   }
 
+  /* Style for .tabs: rounded corners. */
   .tabs {
     border-radius: 22px;
   }
@@ -684,23 +785,28 @@ html[data-theme="light"] td:first-child {
   text-transform: uppercase;
 }
 
+/* Style for h1.car-title: font size, outer spacing. */
 h1.car-title {
   font-size: 38px;
   margin: 8px 0;
 }
 
+/* Style for .price.car-price-big: font size. */
 .price.car-price-big {
   font-size: 28px;
 }
 
+/* Style for p.car-description. */
 p.car-description {
   margin-top: 14px;
 }
 
+/* Style for .empty.empty-not-found: outer spacing. */
 .empty.empty-not-found {
   margin: 60px 0;
 }
 
+/* Style for .btn.back-button. */
 .btn.back-button {
   margin-top: 16px;
 }
@@ -714,10 +820,12 @@ p.car-description {
   margin-bottom: 20px;
 }
 
+/* Style for select.compare-select: max width. */
 select.compare-select {
   max-width: 320px;
 }
 
+/* Style for .compare-card-buttons: layout, spacing between items. */
 .compare-card-buttons {
   margin-top: 10px;
   display: flex;
@@ -725,6 +833,7 @@ select.compare-select {
   flex-wrap: wrap;
 }
 
+/* Style for p.compare-note: font size. */
 p.compare-note {
   margin-top: 12px;
   font-size: 13px;
@@ -740,6 +849,7 @@ p.empty-text {
   grid-column: 1 / -1;
 }
 
+/* Style for .reset-row: text alignment. */
 .reset-row {
   text-align: right;
   margin-bottom: 16px;
@@ -750,20 +860,24 @@ p.empty-text {
   justify-content: flex-end;
 }
 
+/* Style for h2.about-title: font size. */
 h2.about-title {
   font-size: 38px;
   margin-bottom: 16px;
 }
 
+/* Style for p.about-note. */
 p.about-note {
   margin-top: 12px;
 }
 
+/* Style for img.about-image: border, rounded corners. */
 img.about-image {
   border: 1px solid var(--line);
   border-radius: 4px;
 }
 
+/* Style for h3.matches-title: outer spacing, text alignment. */
 h3.matches-title {
   margin: 34px 0 20px;
   text-align: center;
@@ -774,6 +888,7 @@ h3.matches-title {
   padding-bottom: 0;
 }
 
+/* Style for p.guest-link: text alignment, font size. */
 p.guest-link {
   text-align: center;
   font-size: 13px;
@@ -786,23 +901,27 @@ p.guest-link {
   left: 12%;
 }
 
+/* Style for .auth-bg .lights i:nth-child(2): position (light mode). */
 .auth-bg .lights i:nth-child(2) {
   left: 30%;
   top: 20%;
   animation-delay: 1s;
 }
 
+/* Style for .auth-bg .lights i:nth-child(3): position (light mode). */
 .auth-bg .lights i:nth-child(3) {
   left: 55%;
   top: 9%;
   animation-delay: 2s;
 }
 
+/* Style for .auth-bg .lights i:nth-child(4): position (light mode). */
 .auth-bg .lights i:nth-child(4) {
   left: 78%;
   top: 17%;
 }
 
+/* Style for .auth-bg .lights i:nth-child(5): position (light mode). */
 .auth-bg .lights i:nth-child(5) {
   left: 90%;
   top: 8%;
@@ -814,23 +933,28 @@ p.guest-link {
   text-align: left;
 }
 
+/* Style for .who.who-spread: horizontal alignment. */
 .who.who-spread {
   justify-content: space-between;
   flex-wrap: wrap;
 }
 
+/* Style for h1.profile-name: font size. */
 h1.profile-name {
   font-size: 32px;
 }
 
+/* Style for h3.activity-heading. */
 h3.activity-heading {
   margin-bottom: 14px;
 }
 
+/* Style for b.activity-title: text color. */
 b.activity-title {
   color: var(--white);
 }
 
+/* Style for .tag.tag-inline: position. */
 .tag.tag-inline {
   position: static;
 }
@@ -840,18 +964,22 @@ b.activity-title {
   margin-top: 50px;
 }
 
+/* Style for h2.booking-title. */
 h2.booking-title {
   margin-bottom: 6px;
 }
 
+/* Style for p.booking-selected. */
 p.booking-selected {
   margin-bottom: 20px;
 }
 
+/* Style for .rent-submit: outer spacing. */
 .rent-submit {
   margin: 22px 0;
 }
 
+/* Style for small.per-day: text color, font weight. */
 small.per-day {
   color: var(--silver);
   font-weight: 400;
@@ -868,6 +996,7 @@ small.per-day {
   margin-top: 40px;
 }
 
+/* Style for .panel.buy-panel.open: layout. */
 .panel.buy-panel.open {
   display: block;
 }
@@ -880,6 +1009,7 @@ small.per-day {
   animation: pulse-text 1.6s infinite;
 }
 
+/* Animation steps called pulse-text. */
 @keyframes pulse-text {
   0% {
     opacity: 1;
@@ -894,6 +1024,7 @@ small.per-day {
   }
 }
 
+/* Style for .scene .sound: position, stacking order. */
 .scene .sound {
   position: absolute;
   top: 20px;
@@ -908,6 +1039,7 @@ small.per-day {
   padding: 8px 14px;
 }
 
+/* Style for .scene.run .sound:hover: transparency (when the mouse is over it). */
 .scene.run .sound:hover {
   opacity: 1;
 }
@@ -931,6 +1063,7 @@ small.per-day {
   animation: pulse-text 1.6s infinite;
 }
 
+/* Style for .sound-prompt.show: layout. */
 .sound-prompt.show {
   display: block;
 }

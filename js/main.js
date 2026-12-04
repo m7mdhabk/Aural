@@ -88,6 +88,27 @@ AUREL.money = function (number) {
   return "$" + Number(number).toLocaleString("en-US");
 };
 
+// ---------- The AUREL service fee ----------
+
+// Selling through AUREL costs 1% from the buyer and 1% from the seller:
+// the buyer pays the price plus 1%, the seller receives the price minus 1%.
+AUREL.FEE_RATE = 0.01;
+
+// The 1% fee on one price (the same number for both sides).
+AUREL.feeOn = function (price) {
+  return Math.round(Number(price) * AUREL.FEE_RATE);
+};
+
+// What the buyer pays in total: the car price plus the 1% fee.
+AUREL.buyerTotal = function (price) {
+  return Math.round(Number(price)) + AUREL.feeOn(price);
+};
+
+// What the seller receives: the car price minus the 1% fee.
+AUREL.sellerNet = function (price) {
+  return Math.round(Number(price)) - AUREL.feeOn(price);
+};
+
 // Read a value from the page address, e.g. explore.html?type=SUV -> param("type") is "SUV"
 AUREL.param = function (name) {
   return new URLSearchParams(location.search).get(name);
@@ -166,6 +187,7 @@ function accountLink(currentPage) {
   return navLink("profile.html", avatar + firstName, currentPage);
 }
 
+// Draw the navbar (logo, links, login or profile button) in the header.
 AUREL.renderNav = function () {
   var nav = document.getElementById("nav");
   if (!nav) {
@@ -189,6 +211,11 @@ AUREL.renderNav = function () {
     '<ul class="nav-links">' + links + "</ul>" +
     "</div>";
 
+  // notifications.js adds the bell here (it needs the navbar to exist first)
+  if (AUREL.afterNav) {
+    AUREL.afterNav();
+  }
+
   // The burger button opens and closes the menu on small screens.
   nav.querySelector(".burger").onclick = function () {
     nav.querySelector(".nav-links").classList.toggle("open");
@@ -197,6 +224,7 @@ AUREL.renderNav = function () {
 
 // ---------- Footer ----------
 
+// Draw the footer at the bottom of the page.
 AUREL.renderFooter = function () {
   var footer = document.getElementById("foot");
   if (!footer) {

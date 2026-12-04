@@ -4,18 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Login | AUREL</title>
+    <!-- Fonts (Google Fonts) and icons (Font Awesome), loaded from the internet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- theme.js runs first in the head, so the saved dark or light mode is applied before the page shows -->
     <script src="js/theme.js"></script>
+    <!-- Style files. The order matters: later files change the earlier ones (style.css is the base, extras.css is last) -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/refine.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/pro.css" />
+    <link rel="stylesheet" href="css/extras.css" />
   </head>
   <body class="auth-body">
     <div class="auth-bg">
@@ -29,6 +33,7 @@
         </div>
         <img class="bgcar" id="bgcar" alt="" />
       </div>
+      <!-- Background video -->
       <video
         id="bgVideo"
         autoplay
@@ -43,7 +48,9 @@
       <div class="bg-overlay"></div>
     </div>
     <div class="auth-wrap">
+      <!-- Navbar: empty here, js/main.js draws it (logo, links, login button, theme and music buttons) -->
       <header id="nav"></header>
+      <!-- Main content of this page -->
       <main>
         <div class="container">
           <div class="page-head page-head-tight">
@@ -67,6 +74,7 @@
                 <button type="button" class="on" data-t="signupForm">Sign Up</button
                 ><button type="button" data-t="loginForm">Login</button>
               </div>
+              <!-- Form "signupForm". Its code is in the page script at the bottom -->
               <form class="pane on" id="signupForm" novalidate>
                 <div class="field">
                   <label>Full Name</label
@@ -95,8 +103,10 @@
                   />
                 </div>
                 <button class="btn" type="submit">Create Account</button>
+                <!-- Box "signupMsg" (filled or changed by JavaScript) -->
                 <div class="msg" id="signupMsg"></div>
               </form>
+              <!-- Form "loginForm". Its code is in the page script at the bottom -->
               <form class="pane" id="loginForm" novalidate>
                 <div class="field">
                   <label>Email</label
@@ -113,6 +123,7 @@
                 </div>
                 <label class="check field"><input type="checkbox" name="remember" /> Remember me</label>
                 <button class="btn" type="submit">Login</button>
+                <!-- Box "loginMsg" (filled or changed by JavaScript) -->
                 <div class="msg" id="loginMsg"></div>
               </form>
               <p class="guest-link">
@@ -122,20 +133,40 @@
           </div>
         </div>
       </main>
+      <!-- Footer: empty here, js/main.js draws it -->
       <footer id="foot"></footer>
     </div>
+    <!-- Scripts. The order matters: shared files first (data, helpers, effects), then the script of this page -->
+    <!-- cars-data.js: the list of cars -->
     <script src="js/cars-data.js"></script>
+    <!-- offer.js: the 50% offer box with the countdown -->
     <script src="js/offer.js"></script>
+    <!-- main.js: shared helpers: saved data, login session, toast messages, navbar, footer -->
     <script src="js/main.js"></script>
+    <!-- store.js: saved data (listings, requests) in LocalStorage -->
+    <script src="js/store.js"></script>
+    <!-- auth.js: login and sign up helpers -->
     <script src="js/auth.js"></script>
+    <!-- favorites.js: the heart (favorite) button -->
     <script src="js/favorites.js"></script>
+    <!-- compare.js: the compare list and the compare table -->
     <script src="js/compare.js"></script>
+    <!-- cars.js: finding cars, the car card, featured cars, categories -->
     <script src="js/cars.js"></script>
 
+    <!-- login.js: the login page -->
     <script src="js/login.js"></script>
+    <!-- fx.js: scroll reveal and the page fade -->
     <script src="js/fx.js"></script>
+    <!-- music.js: background music and the navbar music button -->
     <script src="js/music.js"></script>
+    <!-- particles.js: floating gold dots -->
     <script src="js/particles.js"></script>
+    <!-- polish.js: card tilt, counters, button ripple, scroll bar -->
     <script src="js/polish.js"></script>
+    <!-- notifications.js: the notification bell in the navbar (logged in users only) -->
+    <script src="js/notifications.js"></script>
+    <!-- extras.js: back to top button and recently viewed cars -->
+    <script src="js/extras.js"></script>
   </body>
 </html>

@@ -4,22 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Compare | AUREL</title>
+    <!-- Fonts (Google Fonts) and icons (Font Awesome), loaded from the internet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- theme.js runs first in the head, so the saved dark or light mode is applied before the page shows -->
     <script src="js/theme.js"></script>
+    <!-- Style files. The order matters: later files change the earlier ones (style.css is the base, extras.css is last) -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/refine.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/pro.css" />
+    <link rel="stylesheet" href="css/extras.css" />
   </head>
   <body>
+    <!-- Navbar: empty here, js/main.js draws it (logo, links, login button, theme and music buttons) -->
     <header id="nav"></header>
+    <!-- Main content of this page -->
     <main>
+      <!-- Hero banner: Side by side (class "page-hero hero-compare") -->
       <section class="page-hero hero-compare">
         <div class="container">
           <span class="eyebrow">Compare cars</span>
@@ -30,10 +37,15 @@
       <div class="container">
         <div class="compare-toolbar">
           <select id="addSel" class="compare-select"></select
-          ><button class="btn" id="saveCmp"><i class="fa-regular fa-bookmark"></i> Save comparison</button>
+          ><button class="btn" id="saveCmp"><i class="fa-regular fa-bookmark"></i> Save comparison</button
+          ><button class="btn outline" id="shareCmp"><i class="fa-solid fa-link"></i> Share</button
+          ><button class="btn outline" id="printCmp"><i class="fa-solid fa-print"></i> Print</button
+          ><button class="btn outline" id="clearCmp"><i class="fa-solid fa-trash"></i> Clear all</button>
         </div>
+        <!-- Box "cmpTable" (filled or changed by JavaScript) -->
         <div id="cmpTable"></div>
       </div>
+      <!-- Section: How to Compare (class "section section-alt") -->
       <section class="section section-alt">
         <div class="container">
           <div class="section-title">
@@ -47,26 +59,49 @@
           </div>
         </div>
       </section>
+      <!-- Section: Comparison Tips (class "section") -->
       <section class="section">
         <div class="container narrow">
           <div class="section-title"><span class="eyebrow">FAQ</span><h2>Comparison Tips</h2><p>Clear answers to the questions we hear most</p></div>
           <details class="faq-item"><summary>What do the ratings mean?</summary><p>Performance, luxury, comfort and economy are rated from 1 (low) to 5 (high).</p></details>
+          <details class="faq-item"><summary>What does the gold star mean?</summary><p>It marks the best value in that row: lowest price, highest power, fastest 0-100 and so on.</p></details>
+          <details class="faq-item"><summary>How is the winner chosen?</summary><p>The verdict counts the rows each car wins. The car with the most wins is the overall pick, and the price is shown next to it.</p></details>
+          <details class="faq-item"><summary>Can I share or print the comparison?</summary><p>Yes. Share copies a link with your cars in it. Print gives a clean page without the menu and the footer.</p></details>
           <details class="faq-item"><summary>Why is the 0-100 km/h time not exact?</summary><p>Some figures are approximate. Use them to compare cars, not as official numbers.</p></details>
         </div>
       </section>
     </main>
+    <!-- Footer: empty here, js/main.js draws it -->
     <footer id="foot"></footer>
+    <!-- Scripts. The order matters: shared files first (data, helpers, effects), then the script of this page -->
+    <!-- cars-data.js: the list of cars -->
     <script src="js/cars-data.js"></script>
+    <!-- offer.js: the 50% offer box with the countdown -->
     <script src="js/offer.js"></script>
+    <!-- main.js: shared helpers: saved data, login session, toast messages, navbar, footer -->
     <script src="js/main.js"></script>
+    <!-- store.js: saved data (listings, requests) in LocalStorage -->
+    <script src="js/store.js"></script>
+    <!-- auth.js: login and sign up helpers -->
     <script src="js/auth.js"></script>
+    <!-- favorites.js: the heart (favorite) button -->
     <script src="js/favorites.js"></script>
+    <!-- compare.js: the compare list and the compare table -->
     <script src="js/compare.js"></script>
+    <!-- cars.js: finding cars, the car card, featured cars, categories -->
     <script src="js/cars.js"></script>
 
+    <!-- fx.js: scroll reveal and the page fade -->
     <script src="js/fx.js"></script>
+    <!-- music.js: background music and the navbar music button -->
     <script src="js/music.js"></script>
+    <!-- particles.js: floating gold dots -->
     <script src="js/particles.js"></script>
+    <!-- polish.js: card tilt, counters, button ripple, scroll bar -->
     <script src="js/polish.js"></script>
+    <!-- notifications.js: the notification bell in the navbar (logged in users only) -->
+    <script src="js/notifications.js"></script>
+    <!-- extras.js: back to top button and recently viewed cars -->
+    <script src="js/extras.js"></script>
   </body>
 </html>

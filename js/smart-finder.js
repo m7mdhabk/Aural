@@ -63,7 +63,7 @@ Finder.score = function (car, answers) {
 // The 3 best cars for these answers.
 Finder.run = function (answers) {
   var results = [];
-  var allCars = Cars.all();
+  var allCars = Cars.forSale();
 
   for (var i = 0; i < allCars.length; i++) {
     // Cars without ratings (user listings) are skipped
@@ -80,6 +80,7 @@ Finder.run = function (answers) {
   return results.slice(0, 3);
 };
 
+// When the page is ready: connect the 'Find Your Perfect Car' form (only on the home page).
 document.addEventListener("DOMContentLoaded", function () {
   var form = document.getElementById("finderForm");
   if (!form) {

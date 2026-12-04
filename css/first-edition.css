@@ -1,0 +1,252 @@
+/* first-edition.css
+   The Home "First Edition" section: a large speedometer on one side that stays on screen while
+   the page scrolls, and the car panel on the other side. One car, the limited edition badge and
+   number, the specs and the button. Two screens of scroll drive the needle. */
+
+/* Style for .fe-section: two screens of scroll for one sticky stage. */
+.fe-section {
+  min-height: calc(100vh + 90vh);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Style for .fe-sticky: the stage that stays on screen while the section scrolls. */
+.fe-sticky {
+  position: sticky;
+  top: 74px;
+  min-height: calc(100vh - 74px);
+  display: flex;
+  align-items: center;
+  padding: 22px 0;
+}
+
+/* Style for .fe-stage: the gauge on the left, the car panel on the right. */
+.fe-stage {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 56px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* Style for the section title inside First Edition: kept compact so the stage fits one screen. */
+.fe-section .section-title {
+  margin-bottom: 0;
+}
+
+/* Style for the section title heading: smaller than the other sections. */
+.fe-section .section-title h2 {
+  margin: 6px 0 8px;
+  font-size: 34px;
+}
+
+/* Style for .fe-gauge-box: the gauge column, centred. */
+.fe-gauge-box {
+  text-align: center;
+}
+
+/* Style for .fe-badge: the gold "First Edition" pill. */
+.fe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  background: rgba(198, 161, 91, 0.07);
+}
+
+/* Style for .fe-number: the edition number under the badge. */
+.fe-number {
+  display: block;
+  margin-top: 14px;
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Style for .fe-number em: the " / 050" part, quieter. */
+.fe-number em {
+  color: var(--silver);
+  font-style: normal;
+  opacity: 0.7;
+}
+
+/* Style for .speedo-gauge: the gauge drawing. */
+.speedo-gauge {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 6px auto 0;
+}
+
+/* Style for .speedo-num: the big number under the gauge. */
+.speedo-num {
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Style for .speedo-unit: "km / h" under the number. */
+.speedo-unit {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* Style for .fe-panel: the car column. */
+.fe-panel {
+  display: grid;
+}
+
+/* Style for .fe-photo: the car photo, full width, never covered by anything. */
+.fe-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 31vh;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Style for .fe-name: the car name under the photo. */
+.fe-name {
+  margin: 12px 0 0;
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Style for .fe-name .gold: the model word in gold. */
+.fe-name .gold {
+  color: var(--gold);
+}
+
+/* Style for .fe-line: the short luxury line under the name. */
+.fe-line {
+  margin: 6px 0 12px;
+  max-width: 470px;
+  color: var(--silver);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Style for .fe-specs: the three numbers in a row. */
+.fe-specs {
+  display: flex;
+  gap: 34px;
+}
+
+/* Style for .fe-specs b: the number. */
+.fe-specs b {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Style for .fe-specs small: the label under the number. */
+.fe-specs small {
+  color: var(--silver);
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+/* Style for .fe-btn: the button to the car page. */
+.fe-btn {
+  margin-top: 16px;
+  justify-self: start;
+}
+
+/* Style for .fe-btn i: the arrow after the text. */
+.fe-btn i {
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+/* On narrow screens the section scrolls normally: text, photo, specs, button, then the gauge. */
+@media (max-width: 900px) {
+  .fe-section {
+    min-height: 0;
+    padding: 56px 0 64px;
+  }
+
+  .fe-sticky {
+    position: static;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .fe-stage {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 18px;
+  }
+
+  .fe-gauge-box {
+    order: 2;
+  }
+
+  .fe-panel {
+    order: 1;
+  }
+
+  .fe-photo {
+    max-height: 30vh;
+  }
+
+  .fe-name {
+    font-size: 24px;
+    margin-top: 12px;
+  }
+
+  .fe-line {
+    margin: 6px 0 12px;
+    font-size: 13px;
+  }
+
+  .fe-specs {
+    gap: 26px;
+  }
+
+  .fe-specs b {
+    font-size: 22px;
+  }
+
+  .fe-btn {
+    margin-top: 16px;
+  }
+
+  .speedo-gauge {
+    max-width: 250px;
+  }
+
+  .speedo-num {
+    font-size: 34px;
+  }
+
+  .fe-badge {
+    font-size: 11px;
+    padding: 5px 11px;
+  }
+
+  .fe-number {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+}

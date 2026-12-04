@@ -1,5 +1,5 @@
-/* intro-template.css
-   Styles and animation of intro-template.html (the intro recreated from the Lovable template). */
+/* intro.css
+   Styles and animation of index.html (the intro, recreated from the Lovable template). */
 
 /* AUREL - recreation of the Lovable template landing intro (plain CSS, no libraries) */
 :root {
@@ -12,23 +12,27 @@
   --white: #ffffff;
 }
 
+/* Style for *: outer spacing, inner spacing. */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Style for html (and 1 more selector): height. */
 html,
 body {
   height: 100%;
 }
 
+/* Style for body: background, font, overflow. */
 body {
   background: var(--ink);
   font-family: "Poppins", sans-serif;
   overflow: hidden;
 }
 
+/* Style for .stage: position, height, width, overflow. */
 .stage {
   position: relative;
   height: 100vh;
@@ -38,57 +42,7 @@ body {
   background: var(--ink);
 }
 
-.intro-car {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 2s;
-  /* --zoom, --tx and --ty are set by js/intro.js on every frame (push-in, mouse parallax, engine shake) */
-  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--zoom, 1.05));
-  will-change: transform;
-}
-
-.stage.step-1 .intro-car {
-  opacity: 1;
-}
-
-.stage.step-2 .intro-car {
-  opacity: 0.5;
-}
-
-.flare {
-  background:
-    radial-gradient(
-      6% 4% at 38% 54%,
-      rgba(255, 255, 255, 0.85),
-      transparent 70%
-    ),
-    radial-gradient(
-      6% 4% at 63% 54%,
-      rgba(255, 255, 255, 0.85),
-      transparent 70%
-    ),
-    radial-gradient(
-      40% 12% at 50% 55%,
-      rgba(201, 205, 212, 0.3),
-      transparent 70%
-    );
-  mix-blend-mode: screen;
-}
-
-.intro-flare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  /* --rev is the loudness of the engine sound (0 to 1), --fx lowers the effects near the end */
-  opacity: calc(var(--rev, 0) * var(--fx, 1));
-  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--zoom, 1.05));
-  will-change: transform, opacity;
-}
-
+/* Style for .smoke-layer: background, visual filter. */
 .smoke-layer {
   background:
     radial-gradient(
@@ -109,6 +63,7 @@ body {
   filter: blur(28px);
 }
 
+/* Style for .intro-smoke: position, click behavior, transparency. */
 .intro-smoke {
   position: absolute;
   top: -25%;
@@ -119,15 +74,13 @@ body {
   opacity: 0;
 }
 
-.stage.step-1 .intro-smoke {
-  animation: 13s ease-out forwards smoke-drift;
-}
-
+/* Style for .intro-smoke.rot: movement/size. */
 .intro-smoke.rot {
   transform: rotate(180deg);
   animation-delay: 3s;
 }
 
+/* Style for .bg-vignette: position, click behavior. */
 .bg-vignette {
   position: absolute;
   inset: 0;
@@ -139,6 +92,7 @@ body {
   );
 }
 
+/* Style for .ink-veil: position, click behavior, background, transparency. */
 .ink-veil {
   position: absolute;
   inset: 0;
@@ -148,10 +102,7 @@ body {
   transition: opacity 2s;
 }
 
-.stage.step-2 .ink-veil {
-  opacity: 0.6;
-}
-
+/* Style for .center: position, stacking order, layout, flex direction. */
 .center {
   position: relative;
   z-index: 10;
@@ -164,112 +115,7 @@ body {
   text-align: center;
 }
 
-.intro-logo {
-  display: none;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 300;
-  color: var(--gold);
-  font-size: 3.75rem;
-  line-height: 1;
-}
-
-.stage.step-2 .intro-logo {
-  display: block;
-  animation:
-    2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both logo-reveal,
-    3.5s ease-out both logo-glow;
-}
-
-@media (min-width: 640px) {
-  .intro-logo {
-    font-size: 6rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .intro-logo {
-    font-size: 8rem;
-  }
-}
-
-.intro-label {
-  display: none;
-  margin-top: 24px;
-  font-size: 0.6rem;
-  letter-spacing: 0.6em;
-  color: var(--silver);
-  text-indent: 0.6em;
-}
-
-.stage.step-2 .intro-label {
-  display: block;
-  animation: 1.2s both fade-in;
-}
-
-@media (min-width: 640px) {
-  .intro-label {
-    font-size: 0.75rem;
-  }
-}
-
-.gold-rule {
-  display: block;
-  margin-top: 40px;
-  background: var(--gold);
-  height: 1px;
-  width: 0;
-  opacity: 0;
-  transition: all 1s;
-}
-
-.stage.step-3 .gold-rule {
-  width: 6rem;
-  opacity: 1;
-}
-
-.intro-tag {
-  margin-top: 32px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-style: italic;
-  font-weight: 300;
-  font-size: 1.25rem;
-  color: var(--white);
-  opacity: 0;
-  transform: translateY(16px);
-  transition: all 1s;
-}
-
-.stage.step-3 .intro-tag {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (min-width: 640px) {
-  .intro-tag {
-    font-size: 1.5rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .intro-tag {
-    font-size: 1.875rem;
-  }
-}
-
-.intro-cta {
-  margin-top: 48px;
-  opacity: 0;
-  transform: translateY(16px);
-  transition: all 1s;
-  pointer-events: none;
-}
-
-.stage.step-4 .intro-cta {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
+/* Style for .gold-btn: layout, vertical alignment, spacing between items, background. */
 .gold-btn {
   display: inline-flex;
   align-items: center;
@@ -292,11 +138,13 @@ body {
     transform 0.25s;
 }
 
+/* Style for .gold-btn:hover: visual filter, movement/size (when the mouse is over it). */
 .gold-btn:hover {
   filter: brightness(1.1);
   transform: translateY(-2px);
 }
 
+/* Style for .or-line: font size, letter case, letter spacing, text color. */
 .or-line {
   margin-top: 24px;
   font-size: 0.65rem;
@@ -305,17 +153,20 @@ body {
   color: var(--muted);
 }
 
+/* Style for .or-line a: text color. */
 .or-line a {
   color: var(--silver);
   text-decoration: none;
   text-underline-offset: 4px;
 }
 
+/* Style for .or-line a:hover: text color (when the mouse is over it). */
 .or-line a:hover {
   color: var(--gold);
   text-decoration: underline;
 }
 
+/* Style for .sound-btn: position, stacking order, layout, vertical alignment. */
 .sound-btn {
   position: absolute;
   bottom: 32px;
@@ -335,10 +186,12 @@ body {
   transition: color 0.25s;
 }
 
+/* Style for .sound-btn:hover: text color (when the mouse is over it). */
 .sound-btn:hover {
   color: var(--gold);
 }
 
+/* Style for .sound-ring: layout, width, height, rounded corners. */
 .sound-ring {
   display: grid;
   place-items: center;
@@ -348,16 +201,20 @@ body {
   border: 1px solid rgba(201, 205, 212, 0.3);
 }
 
+/* Style for .sound-txt: layout. */
 .sound-txt {
   display: none;
 }
 
+/* Rules that only apply when: (min-width: 640px). */
 @media (min-width: 640px) {
+  /* Style for .sound-txt: layout. */
   .sound-txt {
     display: inline;
   }
 }
 
+/* Style for .skip-btn: position, stacking order, layout, vertical alignment. */
 .skip-btn {
   position: absolute;
   top: 32px;
@@ -377,14 +234,12 @@ body {
   transition: color 0.25s;
 }
 
+/* Style for .skip-btn:hover: text color (when the mouse is over it). */
 .skip-btn:hover {
   color: var(--gold);
 }
 
-.stage:not(.step-4) .skip-btn {
-  display: flex;
-}
-
+/* Animation steps called smoke-drift. */
 @keyframes smoke-drift {
   0% {
     opacity: 0;
@@ -401,20 +256,7 @@ body {
   }
 }
 
-@keyframes logo-reveal {
-  0% {
-    opacity: 0;
-    letter-spacing: 1.2em;
-    filter: blur(14px);
-  }
-
-  100% {
-    opacity: 1;
-    letter-spacing: 0.32em;
-    filter: blur(0);
-  }
-}
-
+/* Animation steps called fade-in. */
 @keyframes fade-in {
   0% {
     opacity: 0;
@@ -440,10 +282,12 @@ body {
   animation: hint-pulse 1.8s infinite;
 }
 
+/* Style for .stage.started .start-hint: layout. */
 .stage.started .start-hint {
   display: none;
 }
 
+/* Animation steps called hint-pulse. */
 @keyframes hint-pulse {
   0% {
     opacity: 1;
@@ -483,6 +327,7 @@ body {
   animation: hint-pulse 1.6s infinite;
 }
 
+/* Style for .sound-prompt.show: layout. */
 .sound-prompt.show {
   display: block;
 }
@@ -499,22 +344,6 @@ body {
   background: #000;
   pointer-events: none;
   transition: height 1.6s cubic-bezier(0.6, 0, 0.2, 1);
-}
-
-.bar-top {
-  top: 0;
-}
-
-.bar-bottom {
-  bottom: 0;
-}
-
-.stage.started .bar {
-  height: 9vh;
-}
-
-.stage.step-4 .bar {
-  height: 0;
 }
 
 /* The effects below start on every rev of the engine (js/intro.js adds the class "fire") */
@@ -541,10 +370,6 @@ body {
   transform: skewX(-18deg);
 }
 
-.light-sweep.fire {
-  animation: 1.3s ease-in forwards sweep;
-}
-
 /* A thin streak of light across the screen, like a cinema lens flare (replaces the old ring) */
 .streak {
   position: absolute;
@@ -555,29 +380,6 @@ body {
   z-index: 8;
   pointer-events: none;
   opacity: 0;
-}
-
-.streak span {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: -1px;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(223, 192, 136, 0.9) 25%,
-    #fff 50%,
-    rgba(223, 192, 136, 0.9) 75%,
-    transparent
-  );
-  box-shadow:
-    0 0 14px 3px rgba(223, 192, 136, 0.55),
-    0 0 60px 12px rgba(223, 192, 136, 0.2);
-}
-
-.streak.fire {
-  animation: 1.4s cubic-bezier(0.1, 0.6, 0.3, 1) forwards streak;
 }
 
 /* Soft beams of light fall from the top and sway slowly, like light in a dark studio.
@@ -592,6 +394,7 @@ body {
   mix-blend-mode: screen;
 }
 
+/* Style for .rays i: position, width, height, background. */
 .rays i {
   position: absolute;
   top: 0;
@@ -602,17 +405,20 @@ body {
   filter: blur(14px);
 }
 
+/* Style for .rays i:nth-child(1): position, animation. */
 .rays i:nth-child(1) {
   left: 18%;
   animation: 9s ease-in-out infinite alternate ray-sway-a;
 }
 
+/* Style for .rays i:nth-child(2): position, width, animation. */
 .rays i:nth-child(2) {
   left: 44%;
   width: 12%;
   animation: 11s ease-in-out infinite alternate ray-sway-b;
 }
 
+/* Style for .rays i:nth-child(3): position, animation. */
 .rays i:nth-child(3) {
   left: 68%;
   animation: 10s ease-in-out infinite alternate ray-sway-a;
@@ -645,10 +451,6 @@ body {
   mix-blend-mode: screen;
 }
 
-.glow-burst.fire {
-  animation: 1s ease-out forwards burst;
-}
-
 /* The smoke rushes up on every rev */
 .surge-smoke {
   position: absolute;
@@ -660,6 +462,7 @@ body {
   opacity: 0;
 }
 
+/* Style for .surge-smoke.fire: animation. */
 .surge-smoke.fire {
   animation: 1.8s ease-out forwards surge;
 }
@@ -679,53 +482,24 @@ body {
   transform: translate(var(--cx, 0px), var(--cy, 0px));
 }
 
+/* Style for .bg-vignette: transparency. */
 .bg-vignette {
   opacity: calc(1 - var(--rev, 0) * 0.3);
 }
 
-@keyframes sweep {
-  0% {
-    opacity: 0;
-    left: -60%;
-  }
-
-  15% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    left: 120%;
-  }
-}
-
-@keyframes streak {
-  0% {
-    opacity: 1;
-    transform: scaleX(0.05) scaleY(2);
-  }
-
-  30% {
-    opacity: 1;
-    transform: scaleX(1) scaleY(1.4);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scaleX(1.25) scaleY(0.2);
-  }
-}
-
+/* Animation steps called ray-sway-a. */
 @keyframes ray-sway-a {
   from { transform: rotate(-9deg); }
   to { transform: rotate(7deg); }
 }
 
+/* Animation steps called ray-sway-b. */
 @keyframes ray-sway-b {
   from { transform: rotate(8deg); }
   to { transform: rotate(-8deg); }
 }
 
+/* Animation steps called grain. */
 @keyframes grain {
   0% { transform: translate(0, 0); }
   20% { transform: translate(-4%, 3%); }
@@ -735,20 +509,7 @@ body {
   100% { transform: translate(0, 0); }
 }
 
-@keyframes burst {
-  0% {
-    opacity: 0;
-  }
-
-  12% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
+/* Animation steps called surge. */
 @keyframes surge {
   0% {
     opacity: 0;
@@ -756,15 +517,16 @@ body {
   }
 
   25% {
-    opacity: 0.85;
+    opacity: 1;
   }
 
   100% {
     opacity: 0;
-    transform: translateY(-12%) scale(1.25);
+    transform: translateY(-14%) scale(1.35);
   }
 }
 
+/* Animation steps called logo-glow. */
 @keyframes logo-glow {
   0% {
     text-shadow: 0 0 80px rgba(223, 192, 136, 1);
@@ -773,4 +535,327 @@ body {
   100% {
     text-shadow: 0 0 24px rgba(199, 162, 92, 0.35);
   }
+}
+
+
+/* ================= New landing (Dec 1): black start, headlights one by one, push-in, rim light, AUREL letter by letter ================= */
+
+/* The camera is as big as the picture (3:2) and covers the screen. Everything inside stays lined up with the car. */
+.camera {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 150vh);
+  height: max(66.667vw, 100vh);
+  /* --zoom, --tx, --ty are set by js/intro.js (slow push-in, small mouse parallax) */
+  transform: translate(-50%, -50%) translate(var(--tx, 0px), var(--ty, 0px)) perspective(1400px) rotateX(var(--tilt, 0deg)) scale(var(--zoom, 1));
+  will-change: transform;
+}
+
+/* Style for .camera: transparency, visual filter. */
+.camera {
+  /* js/intro.js sets these two while the car drives off: it gets blurry and fades out of the frame */
+  opacity: var(--car-opacity, 1);
+  filter: blur(var(--car-blur, 0px));
+}
+
+/* Style for .camera img (and 1 more selector): position, width, height, layout. */
+.camera img,
+.camera svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* the car in the dark: it appears slowly out of the black as soon as the intro starts */
+.car-dark {
+  opacity: 0;
+  transition: opacity 3.5s ease-in;
+}
+
+/* Style for .stage.started .car-dark: transparency. */
+.stage.started .car-dark {
+  opacity: 1;
+}
+
+/* the lit picture is only visible around one headlight (a soft round mask) */
+.car-lit {
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+
+/* Style for .lit-left. */
+.lit-left {
+  -webkit-mask-image: radial-gradient(ellipse 18% 24% at 35.4% 54.9%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 18% 24% at 35.4% 54.9%, #000 30%, transparent 100%);
+}
+
+/* Style for .lit-right. */
+.lit-right {
+  -webkit-mask-image: radial-gradient(ellipse 18% 24% at 65.1% 54.9%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 18% 24% at 65.1% 54.9%, #000 30%, transparent 100%);
+}
+
+/* the headlight flickers on (like a real xenon lamp), then follows the engine loudness */
+.stage.step-1 .lit-left,
+.stage.step-2 .lit-right {
+  opacity: calc(0.82 + var(--rev, 0) * 0.18);
+  animation: 0.9s linear both lamp-on;
+}
+
+/* the thin rim light that draws the shape of the car */
+.rim-light path {
+  fill: none;
+  stroke: #f3dcaa;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(223, 192, 136, 0.9)) drop-shadow(0 0 14px rgba(199, 162, 92, 0.5));
+}
+
+/* Style for .stage.step-3 .rim-light path: animation. */
+.stage.step-3 .rim-light path {
+  animation:
+    3s ease-in-out forwards rim-draw,
+    2.5s ease-out 3s forwards rim-fade;
+}
+
+/* when the logo comes, the picture goes a bit darker so the letters are clear */
+.stage.step-5 .ink-veil {
+  opacity: 0.55;
+}
+
+/* Style for .intro-logo: layout, font, font weight, text color. */
+.intro-logo {
+  display: flex;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 300;
+  color: var(--gold);
+  font-size: 3.75rem;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em; /* the last letter has the same space after it, this keeps the word centered */
+}
+
+/* every letter comes by itself: out of the blur, a little glow */
+.intro-logo span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px) scale(1.15);
+  filter: blur(12px);
+}
+
+/* Style for .stage.step-5 .intro-logo span: animation. */
+.stage.step-5 .intro-logo span {
+  animation: 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards letter-in;
+}
+
+.stage.step-5 .intro-logo span:nth-child(1) { animation-delay: 0s; }
+.stage.step-5 .intro-logo span:nth-child(2) { animation-delay: 0.35s; }
+.stage.step-5 .intro-logo span:nth-child(3) { animation-delay: 0.7s; }
+.stage.step-5 .intro-logo span:nth-child(4) { animation-delay: 1.05s; }
+.stage.step-5 .intro-logo span:nth-child(5) { animation-delay: 1.4s; }
+
+/* Rules that only apply when: (min-width: 640px). */
+@media (min-width: 640px) {
+  .intro-logo { font-size: 6rem; }
+}
+
+/* Rules that only apply when: (min-width: 768px). */
+@media (min-width: 768px) {
+  .intro-logo { font-size: 8rem; }
+}
+
+/* Style for .intro-label: font size, letter spacing, text color, transparency. */
+.intro-label {
+  margin-top: 24px;
+  font-size: 0.6rem;
+  letter-spacing: 0.6em;
+  color: var(--silver);
+  text-indent: 0.6em;
+  opacity: 0;
+}
+
+/* Style for .stage.step-6 .intro-label: animation. */
+.stage.step-6 .intro-label {
+  animation: 1.2s forwards fade-in;
+}
+
+/* Rules that only apply when: (min-width: 640px). */
+@media (min-width: 640px) {
+  .intro-label { font-size: 0.75rem; }
+}
+
+/* Style for .gold-rule: layout, background, height, width. */
+.gold-rule {
+  display: block;
+  margin-top: 40px;
+  background: var(--gold);
+  height: 1px;
+  width: 0;
+  opacity: 0;
+  transition: all 1s;
+}
+
+/* Style for .stage.step-6 .gold-rule: width, transparency. */
+.stage.step-6 .gold-rule {
+  width: 6rem;
+  opacity: 1;
+}
+
+/* Style for .intro-tag: font, font weight, font size, text color. */
+.intro-tag {
+  margin-top: 32px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.25rem;
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 1s;
+}
+
+/* Style for .stage.step-6 .intro-tag: transparency, movement/size. */
+.stage.step-6 .intro-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Rules that only apply when: (min-width: 640px). */
+@media (min-width: 640px) {
+  .intro-tag { font-size: 1.5rem; }
+}
+
+/* Rules that only apply when: (min-width: 768px). */
+@media (min-width: 768px) {
+  .intro-tag { font-size: 1.875rem; }
+}
+
+/* Style for .intro-cta: transparency, movement/size, smooth change, click behavior. */
+.intro-cta {
+  margin-top: 48px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 1s;
+  pointer-events: none;
+}
+
+/* Style for .stage.step-7 .intro-cta: transparency, movement/size, click behavior. */
+.stage.step-7 .intro-cta {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Style for .stage:not(.step-7) .skip-btn: layout. */
+.stage:not(.step-7) .skip-btn {
+  display: flex;
+}
+
+/* the cinema bars close in when the intro starts and open when Explore Now appears */
+.stage.started .bar {
+  height: 9vh;
+}
+
+/* Style for .stage.step-7 .bar: height. */
+.stage.step-7 .bar {
+  height: 0;
+}
+
+/* Animation steps called lamp-on. */
+@keyframes lamp-on {
+  0% { opacity: 0; }
+  12% { opacity: 0.9; }
+  22% { opacity: 0.15; }
+  40% { opacity: 1; }
+  52% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Animation steps called rim-draw. */
+@keyframes rim-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  15% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* Animation steps called rim-fade. */
+@keyframes rim-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+
+/* Animation steps called letter-in. */
+@keyframes letter-in {
+  0% { opacity: 0; transform: translateY(18px) scale(1.15); filter: blur(12px); text-shadow: 0 0 60px rgba(223, 192, 136, 1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); text-shadow: 0 0 24px rgba(199, 162, 92, 0.35); }
+}
+
+/* Style for .stage.started .intro-smoke: animation. */
+.stage.started .intro-smoke {
+  animation: 13s ease-out 0.8s forwards smoke-drift;
+}
+
+/* Style for .stage.started .intro-smoke.rot. */
+.stage.started .intro-smoke.rot {
+  animation-delay: 3s;
+}
+
+/* The start is pure black (not dark gray) */
+.stage,
+body {
+  background: #000;
+}
+
+/* Style for .bg-vignette. */
+.bg-vignette {
+  background-image: radial-gradient(ellipse at center, transparent 30%, #000 88%);
+}
+
+/* Style for .ink-veil: background. */
+.ink-veil {
+  background: #000;
+}
+
+/* ---------- Final background: the car picture behind the title once the intro is finished ---------- */
+.final-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 2.2s ease-out;
+}
+
+/* Style for .final-bg img: width, height, image fit, visual filter. */
+.final-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* dim and blurred so the text stays easy to read */
+  filter: blur(3px) brightness(0.75) saturate(1);
+  transform: scale(1.08);
+  animation: final-bg-zoom 30s ease-out forwards;
+  animation-play-state: paused;
+}
+
+/* Style for .stage.step-5 .final-bg: transparency. */
+.stage.step-5 .final-bg {
+  opacity: 1;
+}
+
+/* Style for .stage.step-5 .final-bg img. */
+.stage.step-5 .final-bg img {
+  animation-play-state: running;
+}
+
+/* Animation steps called final-bg-zoom. */
+@keyframes final-bg-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1.22); }
 }
